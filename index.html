@@ -1,157 +1,273 @@
+import os, zipfile, textwrap, json
+base="/mnt/data/Wifi5Games_Firebase"
+os.makedirs(base+"/functions", exist_ok=True)
 
-<!DOCTYPE html>
+index_html = r'''<!doctype html>
 <html lang="ar" dir="rtl">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Wifi5Games | عالم الألعاب</title>
+<meta name="description" content="Wifi5Games - مكتبة ألعاب الكمبيوتر">
 <style>
-*{box-sizing:border-box}
-body{margin:0;background:#070b18;color:white;font-family:Arial,sans-serif}
-header{background:#101a30;padding:18px 6%;display:flex;justify-content:space-between;align-items:center;position:sticky;top:0;z-index:5}
-.logo{font-size:25px;font-weight:bold;color:#00eaff}
-button{background:#00cfe8;border:0;padding:11px 18px;border-radius:9px;font-weight:bold;cursor:pointer}
-.hero{text-align:center;padding:65px 15px;background:radial-gradient(circle,#17345c,#070b18 70%)}
-.hero h1{font-size:48px;color:#00eaff;margin:10px}
-.hero p{color:#cbd5e1}
-.container{padding:25px 6%}
-.toolbar{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:20px}
-input{padding:12px;border-radius:9px;border:1px solid #334155;background:#111c30;color:white;flex:1;min-width:180px}
-.games{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:18px}
-.game{background:#111c30;border:1px solid #243954;border-radius:15px;overflow:hidden}
-.cover{height:145px;background:linear-gradient(135deg,#12345b,#07101e);display:flex;align-items:center;justify-content:center;font-size:55px}
-.info{padding:15px}
-.info h3{margin:5px 0 12px}
-.tag{color:#00eaff;font-size:12px}
-.download{display:block;text-align:center;text-decoration:none;color:#00131a;background:#00d9ef;padding:11px;border-radius:8px;font-weight:bold;margin-top:12px}
-#admin{display:none;background:#101c30;padding:20px;border-radius:15px;margin:20px 0}
-#admin input{width:100%;margin:7px 0}
-footer{text-align:center;padding:30px;color:#8192aa}
+:root{--bg:#070b16;--panel:#111a2e;--line:#243452;--cyan:#22d3ee;--muted:#9aabc4}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(circle at 50% -20%,#17345d,#070b16 55%);color:#f4f8ff;font-family:Tahoma,Arial,sans-serif}
+header{position:sticky;top:0;background:#080e1ddd;backdrop-filter:blur(12px);border-bottom:1px solid var(--line);z-index:5;padding:16px 5%;display:flex;justify-content:space-between;align-items:center}
+.logo{font-size:23px;font-weight:900;color:var(--cyan)}header small{color:var(--muted)}
+main{max-width:1200px;margin:auto;padding:35px 20px}.hero{text-align:center;padding:35px 10px 25px}.hero h1{font-size:clamp(32px,6vw,58px);margin:0 0 12px}.hero p{color:var(--muted)}
+.status{font-size:13px;color:var(--muted);text-align:center;margin:10px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:18px;margin-top:28px}
+.game{background:linear-gradient(145deg,#14213a,#0c1425);border:1px solid var(--line);border-radius:16px;overflow:hidden;min-height:310px;display:flex;flex-direction:column}
+.cover{height:145px;background:linear-gradient(135deg,#163b59,#111827);display:grid;place-items:center;color:#6b829f;font-size:42px;overflow:hidden}
+.cover img{width:100%;height:100%;object-fit:cover}.info{padding:15px;display:flex;flex-direction:column;gap:9px;flex:1}.slot{color:var(--cyan);font-size:11px;font-weight:bold}.info h3{margin:0;font-size:18px}.desc{color:var(--muted);font-size:13px;min-height:34px}
+button,.btn{border:0;border-radius:9px;padding:11px 14px;background:var(--cyan);color:#04202a;font-weight:bold;cursor:pointer;text-decoration:none;text-align:center}
+button:disabled{opacity:.4;cursor:not-allowed}.empty button{background:#263852;color:#d7e5f7}
+.admin{margin:45px auto 10px;background:#0d1729;border:1px solid var(--line);border-radius:16px;padding:20px;max-width:850px}
+.admin h2{margin-top:0}.formgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:12px}
+input,textarea{width:100%;padding:11px;border-radius:8px;border:1px solid var(--line);background:#080f1e;color:white;font:inherit}
+label{font-size:13px;color:#b8c8dd;display:grid;gap:6px}.actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:12px}.danger{background:#ef4444;color:white}.secondary{background:#263852;color:white}
+.hidden{display:none!important}footer{text-align:center;color:var(--muted);padding:30px;border-top:1px solid var(--line);margin-top:45px}
+#loginBox{display:flex;gap:10px;flex-wrap:wrap}#loginBox input{max-width:250px}
+.notice{background:#17253c;border:1px solid #29466a;padding:12px;border-radius:10px;color:#c9dcf4;font-size:13px;line-height:1.7}
 </style>
 </head>
 <body>
+<header><div class="logo">🎮 Wifi5Games</div><small>PC GAMES • عالم الألعاب بين إيديك</small></header>
+<main>
+<section class="hero"><h1>اختر لعبتك وانطلق</h1><p>مكتبة ألعاب الكمبيوتر — يتم تحديث الألعاب من لوحة المبرمج.</p></section>
+<div id="status" class="status">جاري الاتصال بقاعدة البيانات...</div>
+<section id="games" class="grid" aria-live="polite"></section>
 
-<header>
-<div class="logo">🎮 Wifi5Games</div>
-<button onclick="openAdmin()">دخول المبرمج</button>
-</header>
-
-<section class="hero">
-<h1>Wifi5Games</h1>
-<p>🔥 عالم الألعاب بين إيديك — ألعاب الكمبيوتر في مكان واحد</p>
-<p>PC ONLY | حصرياً للكمبيوتر</p>
+<section class="admin">
+<h2>🛠️ لوحة المبرمج</h2>
+<div class="notice">للدخول، أدخل رمز المبرمج الذي تضبطه في Firebase Functions. لا تضع الرمز داخل هذا الملف. بعد تسجيل الدخول يمكنك تعبئة الخانات العشر وإدارة الألعاب.</div>
+<div id="loginBox" style="margin-top:14px"><input id="adminCode" type="password" placeholder="رمز المبرمج"><button id="loginBtn">دخول المبرمج</button></div>
+<div id="adminPanel" class="hidden">
+<p class="status">اختر رقم الخانة. الخانات العشر تبقى ظاهرة دائماً.</p>
+<div class="formgrid">
+<label>رقم الخانة<select id="slot" style="padding:11px;background:#080f1e;color:white;border:1px solid #243452;border-radius:8px"></select></label>
+<label>اسم اللعبة<input id="gameName" placeholder="اسم اللعبة"></label>
+<label>رابط ملف اللعبة<input id="gameUrl" placeholder="رابط تنزيل مباشر https://..."></label>
+<label>رابط صورة الغلاف<input id="coverUrl" placeholder="رابط صورة الغلاف https://..."></label>
+<label style="grid-column:1/-1">وصف اللعبة<textarea id="gameDesc" rows="2" placeholder="وصف مختصر"></textarea></label>
+</div>
+<div class="actions"><button id="saveBtn">حفظ الخانة</button><button id="clearBtn" class="secondary">إفراغ الخانة</button><button id="logoutBtn" class="danger">تسجيل الخروج</button></div>
+<p class="status">ملاحظة: ارفع ملفات الألعاب إلى Firebase Storage أو استضافة ملفات تدعم التنزيل المباشر، ثم ضع رابط الملف هنا. لا تضع ملفات مقرصنة أو ملفات لا تملك حق توزيعها.</p>
+</div>
 </section>
-
-<main class="container">
-
-<div id="admin">
-<h2>🛠️ لوحة تحكم المبرمج</h2>
-<input id="adminCode" type="password" placeholder="رمز المبرمج">
-<button onclick="loginAdmin()">دخول</button>
-
-<div id="adminPanel" style="display:none">
-<hr>
-<h3>إضافة لعبة جديدة</h3>
-<input id="gameName" placeholder="اسم اللعبة">
-<input id="gameImage" type="file" accept="image/*">
-<input id="gameFile" type="file" accept=".zip,.exe,.rar">
-<button onclick="addGame()">إضافة اللعبة</button>
-<p>الألعاب المضافة تظهر في الموقع ويمكن تنزيل ملفاتها.</p>
-</div>
-</div>
-
-<div class="toolbar">
-<input id="search" placeholder="🔎 ابحث عن لعبة..." oninput="renderGames()">
-</div>
-
-<h2>🎮 مكتبة الألعاب</h2>
-<div class="games" id="games"></div>
-
 </main>
-
 <footer>© 2026 Wifi5Games — جميع الحقوق محفوظة</footer>
 
-<script>
-let games = [];
+<script type="module">
+import { initializeApp } from "https://www.gstatic.com/firebasejs/10.14.1/firebase-app.js";
+import { getFirestore, doc, getDoc, setDoc, onSnapshot } from "https://www.gstatic.com/firebasejs/10.14.1/firebase-firestore.js";
+import { getAuth, signInAnonymously } from "https://www.gstatic.com/firebasejs/10.14.1/firebase-auth.js";
+import { getFunctions, httpsCallable } from "https://www.gstatic.com/firebasejs/10.14.1/firebase-functions.js";
 
-function openAdmin(){
- document.getElementById("admin").style.display="block";
+/* ضع إعدادات مشروع Firebase من Project settings > Your apps هنا */
+const firebaseConfig = {
+  apiKey: "PASTE_API_KEY",
+  authDomain: "PASTE_PROJECT_ID.firebaseapp.com",
+  projectId: "PASTE_PROJECT_ID",
+  storageBucket: "PASTE_PROJECT_ID.firebasestorage.app",
+  messagingSenderId: "PASTE_MESSAGING_SENDER_ID",
+  appId: "PASTE_APP_ID"
+};
+
+const $ = id => document.getElementById(id);
+const statusEl = $("status");
+let db, auth, functions, adminToken = null;
+const blank = i => ({slot:i,name:"",description:"",coverUrl:"",gameUrl:""});
+let games = Array.from({length:10},(_,i)=>blank(i+1));
+
+function render(){
+  $("games").innerHTML = games.map((g,i)=>{
+    const empty = !g.name || !g.gameUrl;
+    const cover = g.coverUrl ? `<img src="${esc(g.coverUrl)}" alt="غلاف ${esc(g.name||"الخانة "+(i+1))}" onerror="this.remove()">` : "🎮";
+    return `<article class="game ${empty?"empty":""}">
+      <div class="cover">${cover}</div><div class="info">
+      <span class="slot">PC ONLY • الخانة ${i+1}</span>
+      <h3>${esc(g.name || "مكان لعبة فارغ")}</h3>
+      <div class="desc">${esc(g.description || (empty?"سيتم إضافة لعبة هنا قريباً":"لعبة كمبيوتر"))}</div>
+      ${empty?'<button disabled>اللعبة غير مضافة بعد</button>':`<a class="btn" href="${safeUrl(g.gameUrl)}" target="_blank" rel="noopener">تحميل اللعبة</a>`}
+      </div></article>`;
+  }).join("");
 }
+function esc(s){return String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));}
+function safeUrl(s){try{const u=new URL(s);return ["https:","http:"].includes(u.protocol)?esc(u.href):"#"}catch{return "#"}}
+function fillEditor(){const g=games[Number($("slot").value)-1]||blank(1);$("gameName").value=g.name||"";$("gameUrl").value=g.gameUrl||"";$("coverUrl").value=g.coverUrl||"";$("gameDesc").value=g.description||""}
+for(let i=1;i<=10;i++) $("slot").add(new Option("الخانة "+i,i));
+$("slot").addEventListener("change",fillEditor);
+render();
 
-function loginAdmin(){
- if(document.getElementById("adminCode").value==="50020"){
-  document.getElementById("adminPanel").style.display="block";
-  alert("تم فتح لوحة المبرمج");
- }else{
-  alert("رمز المبرمج غير صحيح");
- }
-}
-
-function addGame(){
- const name=document.getElementById("gameName").value.trim();
- const image=document.getElementById("gameImage").files[0];
- const file=document.getElementById("gameFile").files[0];
-
- if(!name || !file){
-  alert("أدخل اسم اللعبة واختر ملف اللعبة");
-  return;
- }
-
- const imageURL=image ? URL.createObjectURL(image) : "";
- const fileURL=URL.createObjectURL(file);
-
- games.push({name,imageURL,fileURL,fileName:file.name});
- renderGames();
-
- document.getElementById("gameName").value="";
- document.getElementById("gameImage").value="";
- document.getElementById("gameFile").value="";
-}
-
-function renderGames(){
- const query=document.getElementById("search").value.toLowerCase();
- const area=document.getElementById("games");
- area.innerHTML="";
-
- games.filter(g=>g.name.toLowerCase().includes(query)).forEach(g=>{
-  const card=document.createElement("article");
-  card.className="game";
-
-  const cover=document.createElement("div");
-  cover.className="cover";
-
-  if(g.imageURL){
-   const img=document.createElement("img");
-   img.src=g.imageURL;
-   img.style.width="100%";
-   img.style.height="100%";
-   img.style.objectFit="cover";
-   cover.appendChild(img);
-  }else{
-   cover.textContent="🎮";
+async function start(){
+  if(firebaseConfig.apiKey.startsWith("PASTE_") || firebaseConfig.projectId==="PASTE_PROJECT_ID"){
+    statusEl.textContent="أضف إعدادات Firebase داخل index.html ثم انشر الموقع على GitHub Pages.";
+    return;
   }
-
-  const info=document.createElement("div");
-  info.className="info";
-
-  const title=document.createElement("h3");
-  title.textContent=g.name;
-
-  const tag=document.createElement("span");
-  tag.className="tag";
-  tag.textContent="PC ONLY";
-
-  const link=document.createElement("a");
-  link.className="download";
-  link.href=g.fileURL;
-  link.download=g.fileName;
-  link.textContent="⬇ تحميل اللعبة";
-
-  info.append(title,tag,link);
-  card.append(cover,info);
-  area.appendChild(card);
- });
+  const app=initializeApp(firebaseConfig); db=getFirestore(app); auth=getAuth(app); functions=getFunctions(app);
+  await signInAnonymously(auth);
+  const ref=doc(db,"public","games");
+  onSnapshot(ref,snap=>{
+    const data=snap.exists()?snap.data().slots:{};
+    games=Array.from({length:10},(_,i)=>({...blank(i+1),...(data?.[String(i+1)]||{})}));
+    render();statusEl.textContent="متصل بـ Firebase • التغييرات تظهر لجميع الزوار";
+  },err=>{statusEl.textContent="تعذر تحميل الألعاب: "+err.message;});
 }
+$("loginBtn").onclick=async()=>{
+  try{
+    const fn=httpsCallable(functions,"verifyAdminCode");
+    const result=await fn({code:$("adminCode").value});
+    adminToken=result.data.token;
+    $("adminPanel").classList.remove("hidden");$("loginBox").classList.add("hidden");
+    fillEditor();
+  }catch(e){alert("فشل الدخول: "+e.message)}
+};
+$("saveBtn").onclick=async()=>{
+  if(!adminToken)return;
+  const n=Number($("slot").value);
+  const entry={slot:n,name:$("gameName").value.trim(),gameUrl:$("gameUrl").value.trim(),coverUrl:$("coverUrl").value.trim(),description:$("gameDesc").value.trim()};
+  if(entry.gameUrl && !/^https?:\/\//i.test(entry.gameUrl)){alert("رابط اللعبة يجب أن يبدأ بـ https:// أو http://");return}
+  if(entry.coverUrl && !/^https?:\/\//i.test(entry.coverUrl)){alert("رابط الغلاف غير صحيح");return}
+  try{
+    const fn=httpsCallable(functions,"saveGameSlot");
+    await fn({token:adminToken,slot:n,game:entry});
+    alert("تم حفظ الخانة على Firebase لجميع الزوار.");
+  }catch(e){alert("تعذر الحفظ: "+e.message)}
+};
+$("clearBtn").onclick=async()=>{
+  if(!adminToken)return;
+  const n=Number($("slot").value);
+  if(!confirm("هل تريد إفراغ هذه الخانة؟"))return;
+  try{const fn=httpsCallable(functions,"saveGameSlot");await fn({token:adminToken,slot:n,game:blank(n)});fillEditor();}
+  catch(e){alert("تعذر الإفراغ: "+e.message)}
+};
+$("logoutBtn").onclick=()=>{adminToken=null;$("adminPanel").classList.add("hidden");$("loginBox").classList.remove("hidden");$("adminCode").value=""};
+start().catch(e=>{statusEl.textContent="خطأ في إعداد Firebase: "+e.message});
 </script>
-</body>
-</html>
+</body></html>'''
+
+firestore_rules = r'''rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+    match /public/games {
+      allow read: if true;
+      // الكتابة محصورة بالخادم عبر Cloud Functions (Admin SDK).
+      allow write: if false;
+    }
+  }
+}'''
+
+storage_rules = r'''rules_version = '2';
+service firebase.storage {
+  match /b/{bucket}/o {
+    // اجعل الملفات التي ترفعها لوحة إدارة موثوقة عامة للقراءة.
+    // الرفع العام ممنوع؛ ارفع الملفات من Firebase Console أو أضف نظام رفع موثّق.
+    match /games/{allPaths=**} {
+      allow read: if true;
+      allow write: if false;
+    }
+  }
+}'''
+
+functions_index = r'''const {onCall, HttpsError} = require("firebase-functions/v2/https");
+const {initializeApp} = require("firebase-admin/app");
+const {getFirestore, FieldValue} = require("firebase-admin/firestore");
+const crypto = require("crypto");
+initializeApp();
+const db = getFirestore();
+
+// ضع الرمز كـ Secret من Firebase CLI، ولا تكتبه داخل ملفات الموقع.
+const ADMIN_CODE_SECRET = "SET_WITH_FIREBASE_SECRET";
+
+function makeToken(){return crypto.randomBytes(32).toString("hex");}
+const activeTokens = new Map();
+
+exports.verifyAdminCode = onCall(async (request) => {
+  const code = String(request.data?.code || "");
+  if (!ADMIN_CODE_SECRET || ADMIN_CODE_SECRET.startsWith("SET_") || code !== ADMIN_CODE_SECRET) {
+    throw new HttpsError("permission-denied", "رمز المبرمج غير صحيح.");
+  }
+  const token = makeToken();
+  activeTokens.set(token, Date.now() + 60*60*1000);
+  return {token};
+});
+
+exports.saveGameSlot = onCall(async (request) => {
+  const token = String(request.data?.token || "");
+  const expiry = activeTokens.get(token);
+  if (!expiry || expiry < Date.now()) throw new HttpsError("unauthenticated", "سجّل دخول المبرمج من جديد.");
+  const slot = Number(request.data?.slot);
+  if (!Number.isInteger(slot) || slot < 1 || slot > 10) throw new HttpsError("invalid-argument", "رقم الخانة غير صالح.");
+  const g = request.data?.game || {};
+  const game = {
+    slot,
+    name: String(g.name || "").slice(0,100),
+    description: String(g.description || "").slice(0,500),
+    coverUrl: String(g.coverUrl || "").slice(0,2000),
+    gameUrl: String(g.gameUrl || "").slice(0,2000),
+    updatedAt: FieldValue.serverTimestamp()
+  };
+  await db.doc("public/games").set({slots: {[String(slot)]: game}}, {merge:true});
+  return {ok:true};
+});
+'''
+
+package_json = {"name":"wifi5games-functions","private":True,"engines":{"node":"20"},"main":"index.js","dependencies":{"firebase-admin":"^12.7.0","firebase-functions":"^6.1.1"}}
+firebase_json = {"firestore":{"rules":"firestore.rules"},"storage":{"rules":"storage.rules"},"functions":[{"source":"functions","codebase":"default"}]}
+readme = r'''# Wifi5Games + Firebase
+
+## محتويات المشروع
+- `index.html`: واجهة الموقع، وتعرض 10 خانات ثابتة دائماً.
+- `firestore.rules`: قراءة عامة ومنع الكتابة المباشرة من الزوار.
+- `storage.rules`: قراءة عامة لمسار ملفات الألعاب ومنع الرفع العام.
+- `functions/index.js`: التحقق من رمز المبرمج وحفظ بيانات الخانات من الخادم.
+- `firebase.json`: إعدادات Firebase CLI.
+
+## قبل التشغيل
+هذا المشروع قالب جاهز للربط، لكنه لن يتصل بحسابك قبل إضافة إعدادات مشروع Firebase الخاص بك.
+
+1. أنشئ مشروعاً في Firebase Console.
+2. أضف Web App وانسخ إعدادات `firebaseConfig` إلى `index.html` مكان `PASTE_...`.
+3. فعّل Authentication > Sign-in method > Anonymous.
+4. أنشئ Firestore Database.
+5. نزّل Node.js وFirebase CLI، ثم من مجلد المشروع نفّذ:
+   - `npm install -g firebase-tools`
+   - `firebase login`
+   - `firebase init` (اختر Firestore وFunctions وStorage إذا طلبها، واربط مشروعك الحالي)
+6. داخل مجلد `functions` نفّذ `npm install`.
+7. عيّن رمز المبرمج كـ secret بطريقة آمنة. في Firebase Functions v2 استخدم Secret Manager:
+   - عدّل `functions/index.js` لاستخدام `defineSecret` واربط السر بالدالة، أو استخدم متغيراً سرياً وفق إصدار CLI لديك.
+   - لا ترفع رمز المبرمج الحقيقي إلى GitHub.
+8. انشر:
+   - `firebase deploy --only firestore:rules,storage`
+   - `firebase deploy --only functions`
+9. ارفع `index.html` إلى مستودع GitHub Pages.
+
+## ملاحظات مهمة
+- يجب ضبط `ADMIN_CODE_SECRET` كسر حقيقي قبل نشر الدوال؛ القيمة الافتراضية تمنع الدخول.
+- الواجهة حالياً تحفظ روابط تنزيل مباشرة وصور أغلفة. رفع ملفات EXE من المتصفح إلى Firebase Storage يحتاج إضافة نظام رفع موثق، وقد يتطلب مشروع Firebase خطة Blaze/فوترة بحسب إعدادات التخزين والبلد وحجم الاستخدام.
+- لا ترفع ألعاباً مقرصنة أو ملفات لا تملك حق توزيعها.
+- GitHub Pages يستضيف الواجهة فقط؛ Firestore/Functions هي التي تحفظ البيانات وتخدم جميع الزوار.
+- رمز المبرمج لا يوضع في `index.html`.
+'''
+files = {
+ "index.html": index_html,
+ "firestore.rules": firestore_rules,
+ "storage.rules": storage_rules,
+ "firebase.json": json.dumps(firebase_json,indent=2),
+ "functions/index.js": functions_index,
+ "functions/package.json": json.dumps(package_json,indent=2),
+ "README_AR.md": readme
+}
+for path, content in files.items():
+    full=os.path.join(base,path)
+    os.makedirs(os.path.dirname(full),exist_ok=True)
+    with open(full,"w",encoding="utf-8") as f:f.write(content)
+zip_path="/mnt/data/Wifi5Games_Firebase_Project.zip"
+with zipfile.ZipFile(zip_path,"w",zipfile.ZIP_DEFLATED) as z:
+    for path in files:
+        z.write(os.path.join(base,path),arcname="Wifi5Games_Firebase/"+path)
+print("Created:",zip_path)
+print("Files:", ", ".join(files.keys()))
+
+   
