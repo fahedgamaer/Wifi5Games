@@ -1,6 +1,755 @@
-    background-color: var(--canvas);
-    font-family: var
-"Readex Pro", "Readex Pro Fallback"
-(--font-readex-pro, "Readex Pro"), "IBM Plex Sans Arabic", Tahoma, sans-serif;
-    color: var(--ink);
-  
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>PC PULSE | أخبار قطع PC وألعاب الحاسب</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&display=swap" rel="stylesheet">
+
+  <style>
+    :root {
+      --nv-green: #76B900;
+      --nv-green-hover: #8AD600;
+      --nv-green-glow: rgba(118, 185, 0, 0.22);
+      --bg-main: #0A0C0E;
+      --bg-surface: #121519;
+      --bg-surface-2: #181C22;
+      --border-subtle: rgba(255, 255, 255, 0.09);
+      --border-green: rgba(118, 185, 0, 0.45);
+      --text-primary: #F5F7FA;
+      --text-secondary: #A6B0BE;
+      --text-muted: #6E7785;
+      --radius: 6px;
+      --transition: 0.22s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: 'Cairo', sans-serif;
+      background-color: var(--bg-main);
+      color: var(--text-primary);
+      line-height: 1.65;
+      overflow-x: hidden;
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    /* شريط التنقل العلوي بأسلوب NVIDIA */
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      background: rgba(10, 12, 14, 0.92);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--border-subtle);
+    }
+
+    .nav-container {
+      max-width: 1320px;
+      margin: 0 auto;
+      padding: 0 24px;
+      height: 72px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 20px;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      font-weight: 800;
+      font-size: 1.25rem;
+      letter-spacing: 0.5px;
+    }
+
+    .brand-mark {
+      width: 34px;
+      height: 34px;
+      background: var(--nv-green);
+      color: #000;
+      border-radius: 4px;
+      display: grid;
+      place-items: center;
+      font-weight: 900;
+      font-size: 1.1rem;
+      box-shadow: 0 0 18px var(--nv-green-glow);
+    }
+
+    .brand span.accent {
+      color: var(--nv-green);
+    }
+
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .nav-btn {
+      background: transparent;
+      border: 1px solid transparent;
+      color: var(--text-secondary);
+      font-family: inherit;
+      font-size: 0.95rem;
+      font-weight: 700;
+      padding: 8px 16px;
+      border-radius: var(--radius);
+      cursor: pointer;
+      transition: var(--transition);
+    }
+
+    .nav-btn:hover {
+      color: var(--text-primary);
+      background: var(--bg-surface-2);
+    }
+
+    .nav-btn.active {
+      color: #000;
+      background: var(--nv-green);
+      border-color: var(--nv-green);
+    }
+
+    .refresh-btn {
+      background: var(--bg-surface-2);
+      border: 1px solid var(--border-green);
+      color: var(--nv-green);
+      font-family: inherit;
+      font-size: 0.88rem;
+      font-weight: 700;
+      padding: 8px 14px;
+      border-radius: var(--radius);
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      transition: var(--transition);
+    }
+
+    .refresh-btn:hover {
+      background: var(--nv-green);
+      color: #000;
+    }
+
+    /* قسم البطل Hero */
+    .hero {
+      position: relative;
+      border-bottom: 1px solid var(--border-subtle);
+      background:
+        radial-gradient(circle at 80% 20%, rgba(118, 185, 0, 0.16), transparent 45%),
+        linear-gradient(180deg, #101418 0%, #0A0C0E 100%);
+      padding: 56px 24px 44px;
+    }
+
+    .hero-inner {
+      max-width: 1320px;
+      margin: 0 auto;
+      display: grid;
+      grid-template-columns: 1.4fr 1fr;
+      gap: 32px;
+      align-items: center;
+    }
+
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: rgba(118, 185, 0, 0.12);
+      border: 1px solid var(--border-green);
+      color: var(--nv-green);
+      padding: 5px 12px;
+      border-radius: 4px;
+      font-size: 0.82rem;
+      font-weight: 700;
+      margin-bottom: 16px;
+    }
+
+    .dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: var(--nv-green);
+      box-shadow: 0 0 10px var(--nv-green);
+    }
+
+    .hero h1 {
+      font-size: clamp(1.8rem, 3.4vw, 2.85rem);
+      font-weight: 800;
+      line-height: 1.25;
+      margin-bottom: 14px;
+    }
+
+    .hero h1 span {
+      color: var(--nv-green);
+    }
+
+    .hero p {
+      color: var(--text-secondary);
+      font-size: 1.02rem;
+      max-width: 640px;
+      margin-bottom: 24px;
+    }
+
+    .controls-bar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      align-items: center;
+    }
+
+    .search-box {
+      flex: 1;
+      min-width: 240px;
+      position: relative;
+    }
+
+    .search-box input {
+      width: 100%;
+      background: var(--bg-surface);
+      border: 1px solid var(--border-subtle);
+      color: var(--text-primary);
+      font-family: inherit;
+      font-size: 0.95rem;
+      padding: 11px 16px;
+      border-radius: var(--radius);
+      outline: none;
+      transition: var(--transition);
+    }
+
+    .search-box input:focus {
+      border-color: var(--nv-green);
+      box-shadow: 0 0 0 3px var(--nv-green-glow);
+    }
+
+    .status-panel {
+      background: var(--bg-surface);
+      border: 1px solid var(--border-subtle);
+      border-right: 3px solid var(--nv-green);
+      border-radius: var(--radius);
+      padding: 20px;
+      display: grid;
+      gap: 14px;
+    }
+
+    .status-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 0.92rem;
+      border-bottom: 1px solid var(--border-subtle);
+      padding-bottom: 10px;
+    }
+
+    .status-row:last-child {
+      border-bottom: none;
+      padding-bottom: 0;
+    }
+
+    .status-label {
+      color: var(--text-secondary);
+    }
+
+    .status-val {
+      font-weight: 700;
+      color: var(--nv-green);
+    }
+
+    /* المحتوى الرئيسي */
+    main {
+      max-width: 1320px;
+      margin: 0 auto;
+      padding: 36px 24px 70px;
+    }
+
+    .section-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 12px;
+      margin-bottom: 24px;
+    }
+
+    .section-title {
+      font-size: 1.35rem;
+      font-weight: 800;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .section-title::before {
+      content: "";
+      width: 5px;
+      height: 22px;
+      background: var(--nv-green);
+      border-radius: 2px;
+    }
+
+    .sources-pills {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .source-tag {
+      background: var(--bg-surface);
+      border: 1px solid var(--border-subtle);
+      color: var(--text-secondary);
+      font-size: 0.8rem;
+      padding: 4px 10px;
+      border-radius: 4px;
+    }
+
+    /* شبكة الأخبار */
+    .news-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(310px, 1fr));
+      gap: 22px;
+    }
+
+    .card {
+      background: var(--bg-surface);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius);
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      transition: var(--transition);
+    }
+
+    .card:hover {
+      transform: translateY(-4px);
+      border-color: var(--border-green);
+      box-shadow: 0 12px 28px rgba(0, 0, 0, 0.45);
+    }
+
+    .card-img-wrap {
+      position: relative;
+      height: 185px;
+      background: var(--bg-surface-2);
+      overflow: hidden;
+    }
+
+    .card-img-wrap img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      transition: transform 0.35s ease;
+    }
+
+    .card:hover .card-img-wrap img {
+      transform: scale(1.04);
+    }
+
+    .cat-badge {
+      position: absolute;
+      top: 12px;
+      right: 12px;
+      background: rgba(10, 12, 14, 0.88);
+      border: 1px solid var(--border-green);
+      color: var(--nv-green);
+      font-size: 0.76rem;
+      font-weight: 700;
+      padding: 4px 10px;
+      border-radius: 4px;
+    }
+
+    .card-body {
+      padding: 18px;
+      display: flex;
+      flex-direction: column;
+      flex: 1;
+      gap: 10px;
+    }
+
+    .card-meta {
+      display: flex;
+      justify-content: space-between;
+      font-size: 0.8rem;
+      color: var(--text-muted);
+    }
+
+    .card-source {
+      color: var(--nv-green);
+      font-weight: 700;
+    }
+
+    .card-title {
+      font-size: 1.05rem;
+      font-weight: 700;
+      line-height: 1.45;
+      color: var(--text-primary);
+    }
+
+    .card-desc {
+      font-size: 0.9rem;
+      color: var(--text-secondary);
+      display: -webkit-box;
+      -webkit-line-clamp: 3;
+      -webkit-box-orient: vertical;
+      overflow: hidden;
+      flex: 1;
+    }
+
+    .card-footer {
+      padding-top: 12px;
+      border-top: 1px solid var(--border-subtle);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .read-more {
+      font-size: 0.88rem;
+      font-weight: 700;
+      color: var(--nv-green);
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .read-more:hover {
+      color: var(--nv-green-hover);
+    }
+
+    .empty-state {
+      grid-column: 1 / -1;
+      text-align: center;
+      padding: 48px 20px;
+      background: var(--bg-surface);
+      border: 1px dashed var(--border-subtle);
+      border-radius: var(--radius);
+      color: var(--text-secondary);
+    }
+
+    footer {
+      border-top: 1px solid var(--border-subtle);
+      background: var(--bg-surface);
+      padding: 24px;
+      text-align: center;
+      color: var(--text-muted);
+      font-size: 0.88rem;
+    }
+
+    @media (max-width: 900px) {
+      .hero-inner {
+        grid-template-columns: 1fr;
+      }
+      .nav-links {
+        display: none;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <header>
+    <div class="nav-container">
+      <a href="#" class="brand">
+        <div class="brand-mark">PC</div>
+        <div>PC <span class="accent">PULSE</span></div>
+      </a>
+
+      <nav class="nav-links" aria-label="أقسام الأخبار">
+        <button class="nav-btn active" data-filter="all">جميع الأخبار</button>
+        <button class="nav-btn" data-filter="hardware">قطع PC</button>
+        <button class="nav-btn" data-filter="games">ألعاب PC القادمة</button>
+      </nav>
+
+      <button class="refresh-btn" id="refreshBtn" type="button">
+        <span>↻</span>
+        <span>تحديث الأخبار</span>
+      </button>
+    </div>
+  </header>
+
+  <section class="hero">
+    <div class="hero-inner">
+      <div>
+        <div class="badge">
+          <span class="dot"></span>
+          <span>تجميع تلقائي من مصادر العتاد والألعاب</span>
+        </div>
+        <h1>أخبار قطع <span>PC</span> وألعاب الحاسب في واجهة واحدة</h1>
+        <p>
+          يجمع الموقع أحدث الأخبار تلقائياً من خلاصات RSS لمواقع العتاد وألعاب الحاسب العالمية، مع إمكانية التصفية السريعة بين كروت الشاشة والمعالجات والألعاب المنتظرة.
+        </p>
+
+        <div class="controls-bar">
+          <div class="search-box">
+            <input type="search" id="searchInput" placeholder="ابحث عن كرت شاشة، معالج، أو لعبة PC..." />
+          </div>
+          <button class="nav-btn active" data-filter="all">الكل</button>
+          <button class="nav-btn" data-filter="hardware">قطع PC</button>
+          <button class="nav-btn" data-filter="games">ألعاب PC</button>
+        </div>
+      </div>
+
+      <aside class="status-panel">
+        <div class="status-row">
+          <span class="status-label">حالة التجميع</span>
+          <span class="status-val" id="syncStatus">جاري المزامنة...</span>
+        </div>
+        <div class="status-row">
+          <span class="status-label">عدد الأخبار المعروضة</span>
+          <span class="status-val" id="newsCount">0</span>
+        </div>
+        <div class="status-row">
+          <span class="status-label">آخر تحديث</span>
+          <span class="status-val" id="lastUpdated">--:--</span>
+        </div>
+      </aside>
+    </div>
+  </section>
+
+  <main>
+    <div class="section-header">
+      <h2 class="section-title" id="sectionHeading">أحدث الأخبار المجمّعة</h2>
+      <div class="sources-pills">
+        <span class="source-tag">Tom's Hardware</span>
+        <span class="source-tag">VideoCardz</span>
+        <span class="source-tag">PC Gamer</span>
+        <span class="source-tag">Rock Paper Shotgun</span>
+      </div>
+    </div>
+
+    <div class="news-grid" id="newsGrid"></div>
+  </main>
+
+  <footer>
+    واجهة مستوحاة من تصميم NVIDIA الداكن • يتم التجميع تلقائياً عبر خلاصات RSS مع دعم البحث والتصفية.
+  </footer>
+
+  <script>
+    // قائمة المصادر (RSS Feeds) المصنفة بين قطع PC وألعاب PC
+    const FEEDS = [
+      {
+        name: "Tom's Hardware",
+        category: "hardware",
+        url: "https://www.tomshardware.com/feeds/all"
+      },
+      {
+        name: "VideoCardz",
+        category: "hardware",
+        url: "https://videocardz.com/feed"
+      },
+      {
+        name: "PC Gamer",
+        category: "games",
+        url: "https://www.pcgamer.com/rss/"
+      },
+      {
+        name: "Rock Paper Shotgun",
+        category: "games",
+        url: "https://www.rockpapershotgun.com/feed"
+      }
+    ];
+
+    // أخبار احتياطية لضمان عمل الواجهة فوراً عند تعذر الوصول الخارجي
+    const FALLBACK_NEWS = [
+      {
+        title: "تسريبات ومواصفات الجيل الجديد من كروت الشاشة المخصصة لـ 4K وتتبع الأشعة",
+        description: "تفاصيل أولية حول زيادة عرض النطاق الترددي للذاكرة وتحسين كفاءة استهلاك الطاقة في معماريات الرسوميات القادمة.",
+        link: "https://videocardz.com",
+        source: "VideoCardz",
+        category: "hardware",
+        pubDate: new Date().toISOString(),
+        image: "https://images.unsplash.com/photo-1591488320449-011701bb6704?auto=format&fit=crop&w=900&q=80"
+      },
+      {
+        title: "مقارنة معالجات الألعاب الحديثة: ترددات أعلى وذاكرة كاش أوسع لتقليل عنق الزجاجة",
+        description: "اختبارات أداء في ألعاب تنافسية وعالم مفتوح توضح تأثير الذاكرة المخبأة ثلاثية الأبعاد على ثبات الإطارات.",
+        link: "https://www.tomshardware.com",
+        source: "Tom's Hardware",
+        category: "hardware",
+        pubDate: new Date(Date.now() - 3600 * 1000).toISOString(),
+        image: "https://images.unsplash.com/photo-1587202372775-e229f172b9d7?auto=format&fit=crop&w=900&q=80"
+      },
+      {
+        title: "أبرز ألعاب PC القادمة: دعم تقنيات Upscaling وFrame Generation منذ اليوم الأول",
+        description: "نظرة على قائمة الألعاب المنتظرة للحاسب الشخصي ومتطلبات التشغيل الموصى بها لتحقيق تجربة سلسة بمعدل إطارات مرتفع.",
+        link: "https://www.pcgamer.com",
+        source: "PC Gamer",
+        category: "games",
+        pubDate: new Date(Date.now() - 7200 * 1000).toISOString(),
+        image: "https://images.unsplash.com/photo-1542751371-adc38448a05e?auto=format&fit=crop&w=900&q=80"
+      },
+      {
+        title: "ألعاب أكشن وتقمص أدوار جديدة تعلن مواعيد إطلاقها على Steam وEpic Games",
+        description: "إعلانات رسمية وعروض أسلوب لعب جديدة لألعاب PC قادمة قريباً مع دعم كامل للشاشات فائقة العرض.",
+        link: "https://www.rockpapershotgun.com",
+        source: "Rock Paper Shotgun",
+        category: "games",
+        pubDate: new Date(Date.now() - 10800 * 1000).toISOString(),
+        image: "https://images.unsplash.com/photo-1538481199705-c710c4e965fc?auto=format&fit=crop&w=900&q=80"
+      }
+    ];
+
+    let allArticles = [];
+    let currentFilter = "all";
+    let searchQuery = "";
+
+    const newsGrid = document.getElementById("newsGrid");
+    const syncStatus = document.getElementById("syncStatus");
+    const newsCount = document.getElementById("newsCount");
+    const lastUpdated = document.getElementById("lastUpdated");
+    const sectionHeading = document.getElementById("sectionHeading");
+    const searchInput = document.getElementById("searchInput");
+    const refreshBtn = document.getElementById("refreshBtn");
+
+    function stripHtml(html = "") {
+      const tmp = document.createElement("div");
+      tmp.innerHTML = html;
+      return (tmp.textContent || tmp.innerText || "").trim();
+    }
+
+    function extractImage(item, category) {
+      if (item.thumbnail && item.thumbnail.startsWith("http")) return item.thumbnail;
+      if (item.enclosure && item.enclosure.link && item.enclosure.link.startsWith("http")) {
+        return item.enclosure.link;
+      }
+      const imgMatch = (item.description || item.content || "").match(/<img[^>]+src=["']([^"']+)["']/i);
+      if (imgMatch && imgMatch[1]) return imgMatch[1];
+
+      return category === "hardware"
+        ? "https://images.unsplash.com/photo-1591488320449-011701bb6704?auto=format&fit=crop&w=900&q=80"
+        : "https://images.unsplash.com/photo-1542751371-adc38448a05e?auto=format&fit=crop&w=900&q=80";
+    }
+
+    function formatTime(dateStr) {
+      const d = new Date(dateStr);
+      if (Number.isNaN(d.getTime())) return "حديث";
+      return d.toLocaleDateString("ar-EG", { day: "numeric", month: "short" });
+    }
+
+    async function fetchSingleFeed(feed) {
+      const apiUrl = `https://api.rss2json.com/v1/api.json?rss_url=${encodeURIComponent(feed.url)}`;
+      const res = await fetch(apiUrl);
+      if (!res.ok) throw new Error("Feed error");
+      const data = await res.json();
+      if (data.status !== "ok" || !Array.isArray(data.items)) throw new Error("Invalid RSS");
+
+      return data.items.slice(0, 8).map((item) => ({
+        title: stripHtml(item.title),
+        description: stripHtml(item.description || item.content || "اضغط لقراءة التفاصيل الكاملة للمقال."),
+        link: item.link,
+        source: feed.name,
+        category: feed.category,
+        pubDate: item.pubDate || new Date().toISOString(),
+        image: extractImage(item, feed.category)
+      }));
+    }
+
+    async function loadAllNews() {
+      syncStatus.textContent = "جاري جلب الأخبار...";
+      const results = await Promise.allSettled(FEEDS.map(fetchSingleFeed));
+
+      const fetched = [];
+      results.forEach((r) => {
+        if (r.status === "fulfilled") fetched.push(...r.value);
+      });
+
+      if (fetched.length > 0) {
+        fetched.sort((a, b) => new Date(b.pubDate) - new Date(a.pubDate));
+        allArticles = fetched;
+        syncStatus.textContent = "متصل (RSS مباشر)";
+      } else {
+        allArticles = FALLBACK_NEWS;
+        syncStatus.textContent = "وضع العرض المحلي";
+      }
+
+      const now = new Date();
+      lastUpdated.textContent = now.toLocaleTimeString("ar-EG", { hour: "2-digit", minute: "2-digit" });
+      renderNews();
+    }
+
+    function renderNews() {
+      const filtered = allArticles.filter((item) => {
+        const matchesCat = currentFilter === "all" || item.category === currentFilter;
+        const q = searchQuery.trim().toLowerCase();
+        const matchesSearch =
+          !q ||
+          item.title.toLowerCase().includes(q) ||
+          item.description.toLowerCase().includes(q) ||
+          item.source.toLowerCase().includes(q);
+        return matchesCat && matchesSearch;
+      });
+
+      newsCount.textContent = filtered.length;
+
+      if (currentFilter === "hardware") {
+        sectionHeading.textContent = "أخبار قطع PC والعتاد";
+      } else if (currentFilter === "games") {
+        sectionHeading.textContent = "أخبار ألعاب PC القادمة";
+      } else {
+        sectionHeading.textContent = "أحدث الأخبار المجمّعة";
+      }
+
+      if (filtered.length === 0) {
+        newsGrid.innerHTML = `<div class="empty-state">لا توجد أخبار مطابقة للبحث أو الفلتر الحالي.</div>`;
+        return;
+      }
+
+      newsGrid.innerHTML = filtered
+        .map(
+          (item) => `
+          <article class="card">
+            <div class="card-img-wrap">
+              <img src="${item.image}" alt="${item.title.replace(/"/g, "&quot;")}" loading="lazy" onerror="this.src='https://images.unsplash.com/photo-1587202372775-e229f172b9d7?auto=format&fit=crop&w=900&q=80'" />
+              <span class="cat-badge">${item.category === "hardware" ? "قطع PC" : "ألعاب PC"}</span>
+            </div>
+            <div class="card-body">
+              <div class="card-meta">
+                <span class="card-source">${item.source}</span>
+                <span>${formatTime(item.pubDate)}</span>
+              </div>
+              <h3 class="card-title">
+                <a href="${item.link}" target="_blank" rel="noopener noreferrer">${item.title}</a>
+              </h3>
+              <p class="card-desc">${item.description}</p>
+              <div class="card-footer">
+                <a class="read-more" href="${item.link}" target="_blank" rel="noopener noreferrer">
+                  <span>قراءة المصدر</span>
+                  <span>←</span>
+                </a>
+              </div>
+            </div>
+          </article>
+        `
+        )
+        .join("");
+    }
+
+    document.querySelectorAll("[data-filter]").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        currentFilter = btn.dataset.filter;
+        document.querySelectorAll("[data-filter]").forEach((b) => {
+          b.classList.toggle("active", b.dataset.filter === currentFilter);
+        });
+        renderNews();
+      });
+    });
+
+    searchInput.addEventListener("input", (e) => {
+      searchQuery = e.target.value;
+      renderNews();
+    });
+
+    refreshBtn.addEventListener("click", loadAllNews);
+
+    loadAllNews();
+  </script>
+</body>
+</html>
