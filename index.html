@@ -44,6 +44,88 @@
       text-decoration: none;
     }
 
+    /* نافذة اختيار اللغة عند الدخول */
+    .lang-modal-backdrop {
+      position: fixed;
+      inset: 0;
+      z-index: 999;
+      background: rgba(6, 8, 10, 0.88);
+      backdrop-filter: blur(10px);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+    }
+
+    .lang-modal-backdrop.open {
+      display: flex;
+    }
+
+    .lang-modal {
+      width: 100%;
+      max-width: 520px;
+      background: var(--bg-surface);
+      border: 1px solid var(--border-green);
+      border-radius: 10px;
+      padding: 28px;
+      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.65);
+    }
+
+    .lang-modal h2 {
+      font-size: 1.4rem;
+      font-weight: 800;
+      margin-bottom: 8px;
+    }
+
+    .lang-modal h2 span {
+      color: var(--nv-green);
+    }
+
+    .lang-modal p {
+      color: var(--text-secondary);
+      font-size: 0.95rem;
+      margin-bottom: 16px;
+    }
+
+    .lang-search-input,
+    .lang-modal select {
+      width: 100%;
+      background: var(--bg-surface-2);
+      border: 1px solid var(--border-subtle);
+      color: var(--text-primary);
+      font-family: inherit;
+      font-size: 0.98rem;
+      padding: 11px 14px;
+      border-radius: var(--radius);
+      margin-bottom: 14px;
+      outline: none;
+      transition: var(--transition);
+    }
+
+    .lang-search-input:focus,
+    .lang-modal select:focus {
+      border-color: var(--nv-green);
+      box-shadow: 0 0 0 3px var(--nv-green-glow);
+    }
+
+    .lang-confirm-btn {
+      width: 100%;
+      background: var(--nv-green);
+      color: #000;
+      border: none;
+      font-family: inherit;
+      font-size: 1rem;
+      font-weight: 800;
+      padding: 12px 18px;
+      border-radius: var(--radius);
+      cursor: pointer;
+      transition: var(--transition);
+    }
+
+    .lang-confirm-btn:hover {
+      background: var(--nv-green-hover);
+    }
+
     /* شريط التنقل العلوي بأسلوب NVIDIA */
     header {
       position: sticky;
@@ -58,11 +140,12 @@
       max-width: 1320px;
       margin: 0 auto;
       padding: 0 24px;
-      height: 72px;
+      min-height: 72px;
       display: flex;
       align-items: center;
       justify-content: space-between;
-      gap: 20px;
+      flex-wrap: wrap;
+      gap: 14px;
     }
 
     .brand {
@@ -95,6 +178,14 @@
       display: flex;
       align-items: center;
       gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .nav-actions {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
     }
 
     .nav-btn {
@@ -102,9 +193,9 @@
       border: 1px solid transparent;
       color: var(--text-secondary);
       font-family: inherit;
-      font-size: 0.95rem;
+      font-size: 0.92rem;
       font-weight: 700;
-      padding: 8px 16px;
+      padding: 8px 14px;
       border-radius: var(--radius);
       cursor: pointer;
       transition: var(--transition);
@@ -121,23 +212,23 @@
       border-color: var(--nv-green);
     }
 
-    .refresh-btn {
+    .action-btn {
       background: var(--bg-surface-2);
       border: 1px solid var(--border-green);
       color: var(--nv-green);
       font-family: inherit;
-      font-size: 0.88rem;
+      font-size: 0.86rem;
       font-weight: 700;
-      padding: 8px 14px;
+      padding: 8px 13px;
       border-radius: var(--radius);
       cursor: pointer;
       display: inline-flex;
       align-items: center;
-      gap: 8px;
+      gap: 6px;
       transition: var(--transition);
     }
 
-    .refresh-btn:hover {
+    .action-btn:hover {
       background: var(--nv-green);
       color: #000;
     }
@@ -149,7 +240,7 @@
       background:
         radial-gradient(circle at 80% 20%, rgba(118, 185, 0, 0.16), transparent 45%),
         linear-gradient(180deg, #101418 0%, #0A0C0E 100%);
-      padding: 56px 24px 44px;
+      padding: 52px 24px 42px;
     }
 
     .hero-inner {
@@ -184,7 +275,7 @@
     }
 
     .hero h1 {
-      font-size: clamp(1.8rem, 3.4vw, 2.85rem);
+      font-size: clamp(1.75rem, 3.3vw, 2.8rem);
       font-weight: 800;
       line-height: 1.25;
       margin-bottom: 14px;
@@ -196,22 +287,21 @@
 
     .hero p {
       color: var(--text-secondary);
-      font-size: 1.02rem;
+      font-size: 1rem;
       max-width: 640px;
-      margin-bottom: 24px;
+      margin-bottom: 22px;
     }
 
     .controls-bar {
       display: flex;
       flex-wrap: wrap;
-      gap: 12px;
+      gap: 10px;
       align-items: center;
     }
 
     .search-box {
       flex: 1;
-      min-width: 240px;
-      position: relative;
+      min-width: 230px;
     }
 
     .search-box input {
@@ -221,7 +311,7 @@
       color: var(--text-primary);
       font-family: inherit;
       font-size: 0.95rem;
-      padding: 11px 16px;
+      padding: 10px 15px;
       border-radius: var(--radius);
       outline: none;
       transition: var(--transition);
@@ -235,7 +325,7 @@
     .status-panel {
       background: var(--bg-surface);
       border: 1px solid var(--border-subtle);
-      border-right: 3px solid var(--nv-green);
+      border-inline-start: 3px solid var(--nv-green);
       border-radius: var(--radius);
       padding: 20px;
       display: grid;
@@ -249,6 +339,7 @@
       font-size: 0.92rem;
       border-bottom: 1px solid var(--border-subtle);
       padding-bottom: 10px;
+      gap: 12px;
     }
 
     .status-row:last-child {
@@ -356,7 +447,7 @@
     .cat-badge {
       position: absolute;
       top: 12px;
-      right: 12px;
+      inset-inline-start: 12px;
       background: rgba(10, 12, 14, 0.88);
       border: 1px solid var(--border-green);
       color: var(--nv-green);
@@ -424,6 +515,95 @@
       color: var(--nv-green-hover);
     }
 
+    /* قسم مواعيد إصدار ألعاب PC القادمة ومتطلبات التشغيل */
+    .upcoming-section {
+      margin-top: 56px;
+      padding-top: 36px;
+      border-top: 1px solid var(--border-subtle);
+    }
+
+    .games-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(340px, 1fr));
+      gap: 20px;
+    }
+
+    .game-card {
+      background: var(--bg-surface);
+      border: 1px solid var(--border-subtle);
+      border-top: 3px solid var(--nv-green);
+      border-radius: var(--radius);
+      padding: 20px;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      transition: var(--transition);
+    }
+
+    .game-card:hover {
+      border-color: var(--border-green);
+      transform: translateY(-3px);
+    }
+
+    .game-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 12px;
+    }
+
+    .game-title {
+      font-size: 1.1rem;
+      font-weight: 800;
+      color: var(--text-primary);
+    }
+
+    .release-pill {
+      background: rgba(118, 185, 0, 0.14);
+      border: 1px solid var(--border-green);
+      color: var(--nv-green);
+      font-size: 0.78rem;
+      font-weight: 800;
+      padding: 4px 10px;
+      border-radius: 4px;
+      white-space: nowrap;
+    }
+
+    .game-genre {
+      font-size: 0.85rem;
+      color: var(--text-secondary);
+    }
+
+    .specs-box {
+      background: var(--bg-surface-2);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius);
+      padding: 12px 14px;
+      display: grid;
+      gap: 8px;
+      font-size: 0.85rem;
+    }
+
+    .spec-line {
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+    }
+
+    .spec-label {
+      color: var(--nv-green);
+      font-weight: 700;
+      font-size: 0.8rem;
+    }
+
+    .spec-val {
+      color: var(--text-primary);
+      direction: ltr;
+      text-align: start;
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+      font-size: 0.8rem;
+    }
+
     .empty-state {
       grid-column: 1 / -1;
       text-align: center;
@@ -455,6 +635,23 @@
 </head>
 <body>
 
+  <!-- نافذة اختيار اللغة عند الدخول -->
+  <div class="lang-modal-backdrop" id="langModal" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+    <div class="lang-modal">
+      <h2 id="modalTitle">اختر لغتك / Select <span>Language</span></h2>
+      <p>ابحث عن لغتك أو اخترها من القائمة لقراءة الواجهة والأخبار بها (يمكنك تغييرها لاحقاً من أعلى الصفحة).</p>
+      <input
+        type="search"
+        id="langSearchInput"
+        class="lang-search-input"
+        placeholder="ابحث عن لغة (مثلاً: العربية، English، Deutsch، 日本語)..."
+        aria-label="ابحث عن لغة"
+      />
+      <select id="modalLangSelect" aria-label="اختر اللغة"></select>
+      <button type="button" class="lang-confirm-btn" id="confirmLangBtn">دخول وتطبيق اللغة</button>
+    </div>
+  </div>
+
   <header>
     <div class="nav-container">
       <a href="#" class="brand">
@@ -463,15 +660,22 @@
       </a>
 
       <nav class="nav-links" aria-label="أقسام الأخبار">
-        <button class="nav-btn active" data-filter="all">جميع الأخبار</button>
-        <button class="nav-btn" data-filter="hardware">قطع PC</button>
-        <button class="nav-btn" data-filter="games">ألعاب PC القادمة</button>
+        <button class="nav-btn active" data-filter="all" data-i18n="navAll">جميع الأخبار</button>
+        <button class="nav-btn" data-filter="hardware" data-i18n="navHardware">قطع PC</button>
+        <button class="nav-btn" data-filter="games" data-i18n="navGames">ألعاب PC القادمة</button>
+        <a class="nav-btn" href="#upcomingGamesSection" data-i18n="upcomingNav">مواعيد ومتطلبات التشغيل</a>
       </nav>
 
-      <button class="refresh-btn" id="refreshBtn" type="button">
-        <span>↻</span>
-        <span>تحديث الأخبار</span>
-      </button>
+      <div class="nav-actions">
+        <button class="action-btn" id="changeLangBtn" type="button">
+          <span>🌐</span>
+          <span id="currentLangLabel">العربية (AR)</span>
+        </button>
+        <button class="refresh-btn action-btn" id="refreshBtn" type="button">
+          <span>↻</span>
+          <span data-i18n="refreshBtn">تحديث الأخبار</span>
+        </button>
+      </div>
     </div>
   </header>
 
@@ -480,34 +684,34 @@
       <div>
         <div class="badge">
           <span class="dot"></span>
-          <span>تجميع تلقائي من مصادر العتاد والألعاب</span>
+          <span data-i18n="badgeText">تجميع تلقائي من مصادر العتاد والألعاب</span>
         </div>
-        <h1>أخبار قطع <span>PC</span> وألعاب الحاسب في واجهة واحدة</h1>
-        <p>
-          يجمع الموقع أحدث الأخبار تلقائياً من خلاصات RSS لمواقع العتاد وألعاب الحاسب العالمية، مع إمكانية التصفية السريعة بين كروت الشاشة والمعالجات والألعاب المنتظرة.
+        <h1 data-i18n="heroTitle">أخبار قطع <span>PC</span> وألعاب الحاسب في واجهة واحدة</h1>
+        <p data-i18n="heroDesc">
+          يجمع الموقع أحدث الأخبار تلقائياً من خلاصات RSS لمواقع العتاد وألعاب الحاسب العالمية، مع مواعيد إصدار ألعاب PC ومتطلبات التشغيل والترجمة الفورية.
         </p>
 
         <div class="controls-bar">
           <div class="search-box">
-            <input type="search" id="searchInput" placeholder="ابحث عن كرت شاشة، معالج، أو لعبة PC..." />
+            <input type="search" id="searchInput" data-i18n-placeholder="searchPlaceholder" placeholder="ابحث عن كرت شاشة، معالج، أو لعبة PC..." />
           </div>
-          <button class="nav-btn active" data-filter="all">الكل</button>
-          <button class="nav-btn" data-filter="hardware">قطع PC</button>
-          <button class="nav-btn" data-filter="games">ألعاب PC</button>
+          <button class="nav-btn active" data-filter="all" data-i18n="filterAll">الكل</button>
+          <button class="nav-btn" data-filter="hardware" data-i18n="navHardware">قطع PC</button>
+          <button class="nav-btn" data-filter="games" data-i18n="filterGames">ألعاب PC</button>
         </div>
       </div>
 
       <aside class="status-panel">
         <div class="status-row">
-          <span class="status-label">حالة التجميع</span>
-          <span class="status-val" id="syncStatus">جاري المزامنة...</span>
+          <span class="status-label" data-i18n="statusLabel">حالة التجميع</span>
+          <span class="status-val" id="syncStatus">...</span>
         </div>
         <div class="status-row">
-          <span class="status-label">عدد الأخبار المعروضة</span>
+          <span class="status-label" data-i18n="countLabel">عدد الأخبار المعروضة</span>
           <span class="status-val" id="newsCount">0</span>
         </div>
         <div class="status-row">
-          <span class="status-label">آخر تحديث</span>
+          <span class="status-label" data-i18n="updatedLabel">آخر تحديث</span>
           <span class="status-val" id="lastUpdated">--:--</span>
         </div>
       </aside>
@@ -526,42 +730,176 @@
     </div>
 
     <div class="news-grid" id="newsGrid"></div>
+
+    <!-- قسم مواعيد إصدار ألعاب PC القادمة ومتطلبات التشغيل -->
+    <section class="upcoming-section" id="upcomingGamesSection" aria-labelledby="upcomingHeading">
+      <div class="section-header">
+        <h2 class="section-title" id="upcomingHeading" data-i18n="upcomingHeading">مواعيد إصدار ألعاب PC القادمة ومتطلبات التشغيل</h2>
+        <span class="source-tag" data-i18n="upcomingNote">PC Release Calendar & Specs</span>
+      </div>
+      <div class="games-grid" id="upcomingGamesGrid"></div>
+    </section>
   </main>
 
-  <footer>
-    واجهة مستوحاة من تصميم NVIDIA الداكن • يتم التجميع تلقائياً عبر خلاصات RSS مع دعم البحث والتصفية.
+  <footer data-i18n="footerText">
+    واجهة مستوحاة من تصميم NVIDIA الداكن • يتم التجميع تلقائياً عبر خلاصات RSS مع ترجمة متعددة اللغات.
   </footer>
 
   <script>
-    // قائمة المصادر (RSS Feeds) المصنفة بين قطع PC وألعاب PC
-    const FEEDS = [
+    const WORLD_LANGUAGES = [
+      { code: "ar", name: "العربية (Arabic)", rtl: true },
+      { code: "en", name: "English (الإنجليزية)", rtl: false },
+      { code: "es", name: "Español (الإسبانية)", rtl: false },
+      { code: "fr", name: "Français (الفرنسية)", rtl: false },
+      { code: "de", name: "Deutsch (الألمانية)", rtl: false },
+      { code: "it", name: "Italiano (الإيطالية)", rtl: false },
+      { code: "pt", name: "Português (البرتغالية)", rtl: false },
+      { code: "ru", name: "Русский (الروسية)", rtl: false },
+      { code: "ja", name: "日本語 (اليابانية)", rtl: false },
+      { code: "ko", name: "한국어 (الكورية)", rtl: false },
+      { code: "zh-CN", name: "简体中文 (الصينية المبسطة)", rtl: false },
+      { code: "zh-TW", name: "繁體中文 (الصينية التقليدية)", rtl: false },
+      { code: "tr", name: "Türkçe (التركية)", rtl: false },
+      { code: "fa", name: "فارسی (الفارسية)", rtl: true },
+      { code: "ur", name: "اردو (الأردية)", rtl: true },
+      { code: "hi", name: "हिन्दी (الهندية)", rtl: false },
+      { code: "bn", name: "বাংলা (البنغالية)", rtl: false },
+      { code: "id", name: "Bahasa Indonesia (الإندونيسية)", rtl: false },
+      { code: "ms", name: "Bahasa Melayu (الماليزية)", rtl: false },
+      { code: "th", name: "ไทย (التايلاندية)", rtl: false },
+      { code: "vi", name: "Tiếng Việt (الفيتنامية)", rtl: false },
+      { code: "nl", name: "Nederlands (الهولندية)", rtl: false },
+      { code: "pl", name: "Polski (البولندية)", rtl: false },
+      { code: "uk", name: "Українська (الأوكرانية)", rtl: false },
+      { code: "el", name: "Ελληνικά (اليونانية)", rtl: false },
+      { code: "he", name: "עברית (العبرية)", rtl: true },
+      { code: "sv", name: "Svenska (السويدية)", rtl: false },
+      { code: "no", name: "Norsk (النرويجية)", rtl: false },
+      { code: "da", name: "Dansk (الدنماركية)", rtl: false },
+      { code: "fi", name: "Suomi (الفنلندية)", rtl: false },
+      { code: "cs", name: "Čeština (التشيكية)", rtl: false },
+      { code: "ro", name: "Română (الرومانية)", rtl: false },
+      { code: "hu", name: "Magyar (المجرية)", rtl: false },
+      { code: "sw", name: "Kiswahili (السواحيلية)", rtl: false }
+    ];
+
+    const UI_STRINGS = {
+      ar: {
+        navAll: "جميع الأخبار",
+        filterAll: "الكل",
+        navHardware: "قطع PC",
+        navGames: "ألعاب PC القادمة",
+        filterGames: "ألعاب PC",
+        upcomingNav: "مواعيد ومتطلبات التشغيل",
+        upcomingHeading: "مواعيد إصدار ألعاب PC القادمة ومتطلبات التشغيل",
+        upcomingNote: "مواعيد الإصدار والمواصفات التقريبية للحاسب",
+        minSpecLabel: "الحد الأدنى للتشغيل (Minimum)",
+        recSpecLabel: "المواصفات الموصى بها (Recommended)",
+        releaseDateLabel: "موعد الإصدار",
+        refreshBtn: "تحديث الأخبار",
+        badgeText: "تجميع تلقائي من مصادر العتاد والألعاب",
+        heroTitle: 'أخبار قطع <span>PC</span> وألعاب الحاسب في واجهة واحدة',
+        heroDesc: "يجمع الموقع أحدث الأخبار تلقائياً من خلاصات RSS لمواقع العتاد وألعاب الحاسب العالمية، مع مواعيد إصدار ألعاب PC ومتطلبات التشغيل والترجمة الفورية.",
+        searchPlaceholder: "ابحث عن كرت شاشة، معالج، أو لعبة PC...",
+        statusLabel: "حالة التجميع",
+        countLabel: "عدد الأخبار المعروضة",
+        updatedLabel: "آخر تحديث",
+        headingAll: "أحدث الأخبار المجمّعة",
+        headingHardware: "أخبار قطع PC والعتاد",
+        headingGames: "أخبار ألعاب PC القادمة",
+        readMore: "قراءة المصدر",
+        emptyState: "لا توجد أخبار مطابقة للبحث أو الفلتر الحالي.",
+        syncLive: "متصل (RSS مباشر)",
+        syncFallback: "وضع العرض المحلي",
+        footerText: "واجهة مستوحاة من تصميم NVIDIA الداكن • يتم التجميع تلقائياً عبر خلاصات RSS مع ترجمة متعددة اللغات."
+      },
+      en: {
+        navAll: "All News",
+        filterAll: "All",
+        navHardware: "PC Hardware",
+        navGames: "Upcoming PC Games",
+        filterGames: "PC Games",
+        upcomingNav: "Release Dates & Specs",
+        upcomingHeading: "Upcoming PC Game Release Dates & System Requirements",
+        upcomingNote: "PC Release Schedule & Target Specs",
+        minSpecLabel: "Minimum Requirements",
+        recSpecLabel: "Recommended Requirements",
+        releaseDateLabel: "Release Date",
+        refreshBtn: "Refresh News",
+        badgeText: "Auto-aggregated from hardware & gaming feeds",
+        heroTitle: '<span>PC</span> Hardware & Gaming News in One Hub',
+        heroDesc: "Automatically aggregates recent articles from hardware and PC gaming RSS feeds with upcoming PC release dates, system specs, and instant translation.",
+        searchPlaceholder: "Search GPU, CPU, or upcoming PC game...",
+        statusLabel: "Feed Status",
+        countLabel: "Displayed Articles",
+        updatedLabel: "Last Updated",
+        headingAll: "Latest Aggregated News",
+        headingHardware: "PC Hardware & Components",
+        headingGames: "Upcoming PC Games",
+        readMore: "Read Source",
+        emptyState: "No articles match your current filter or search.",
+        syncLive: "Live (RSS)",
+        syncFallback: "Local Fallback",
+        footerText: "NVIDIA-inspired dark UI • Auto-aggregated via RSS feeds with multi-language translation."
+      }
+    };
+
+    const UPCOMING_PC_GAMES = [
       {
-        name: "Tom's Hardware",
-        category: "hardware",
-        url: "https://www.tomshardware.com/feeds/all"
+        title: "Lost Hellden",
+        releaseDate: "2026-12-30",
+        genre: "Action RPG",
+        minSpecs: "i5-8400 / Ryzen 5 2600 • 8 GB RAM • GTX 1060 6GB / RX 580 • 40 GB SSD",
+        recSpecs: "i7-10700K / Ryzen 7 3700X • 16 GB RAM • RTX 3060 Ti / RX 6700 XT • 40 GB NVMe SSD"
       },
       {
-        name: "VideoCardz",
-        category: "hardware",
-        url: "https://videocardz.com/feed"
+        title: "Armatus",
+        releaseDate: "2027-01-07",
+        genre: "Third-Person Shooter / Roguelite",
+        minSpecs: "i5-9400F / Ryzen 5 3600 • 12 GB RAM • GTX 1660 Super / RX 5600 XT • 55 GB SSD",
+        recSpecs: "i5-12600K / Ryzen 5 7600 • 16 GB RAM • RTX 4060 / RX 7600 • 55 GB NVMe SSD"
       },
       {
-        name: "PC Gamer",
-        category: "games",
-        url: "https://www.pcgamer.com/rss/"
+        title: "Ananta",
+        releaseDate: "2027-01-15",
+        genre: "Open-World Action RPG",
+        minSpecs: "i7-9700 / Ryzen 7 3700X • 16 GB RAM • RTX 2060 Super / RX 5700 XT • 75 GB SSD",
+        recSpecs: "i7-13700F / Ryzen 7 7800X3D • 32 GB RAM • RTX 4070 Super / RX 7800 XT • 75 GB NVMe SSD"
       },
       {
-        name: "Rock Paper Shotgun",
-        category: "games",
-        url: "https://www.rockpapershotgun.com/feed"
+        title: "Tomb Raider: Legacy of Atlantis",
+        releaseDate: "2027-02-12",
+        genre: "Action Adventure",
+        minSpecs: "i5-10400F / Ryzen 5 3600 • 16 GB RAM • RTX 2060 / RX 6600 • 65 GB SSD",
+        recSpecs: "i7-12700H / Ryzen 7 5800X3D • 16 GB RAM • RTX 4070 / RX 7800 XT • 65 GB NVMe SSD"
+      },
+      {
+        title: "Fable",
+        releaseDate: "2027-02-23",
+        genre: "Action RPG",
+        minSpecs: "i5-10600K / Ryzen 5 3600X • 16 GB RAM • RTX 2070 / RX 6650 XT • 80 GB SSD",
+        recSpecs: "i7-13700K / Ryzen 7 7700X • 24 GB RAM • RTX 4070 Ti / RX 7900 GRE • 80 GB NVMe SSD"
+      },
+      {
+        title: "EXODUS",
+        releaseDate: "2027-04-07",
+        genre: "Sci-Fi Action RPG",
+        minSpecs: "i7-9700K / Ryzen 7 3800X • 16 GB RAM • RTX 2080 / RX 6700 • 90 GB SSD",
+        recSpecs: "i7-14700K / Ryzen 9 7900X • 32 GB RAM • RTX 4080 Super / RX 7900 XTX • 90 GB NVMe SSD"
       }
     ];
 
-    // أخبار احتياطية لضمان عمل الواجهة فوراً عند تعذر الوصول الخارجي
+    const FEEDS = [
+      { name: "Tom's Hardware", category: "hardware", url: "https://www.tomshardware.com/feeds/all" },
+      { name: "VideoCardz", category: "hardware", url: "https://videocardz.com/feed" },
+      { name: "PC Gamer", category: "games", url: "https://www.pcgamer.com/rss/" },
+      { name: "Rock Paper Shotgun", category: "games", url: "https://www.rockpapershotgun.com/feed" }
+    ];
+
     const FALLBACK_NEWS = [
       {
-        title: "تسريبات ومواصفات الجيل الجديد من كروت الشاشة المخصصة لـ 4K وتتبع الأشعة",
-        description: "تفاصيل أولية حول زيادة عرض النطاق الترددي للذاكرة وتحسين كفاءة استهلاك الطاقة في معماريات الرسوميات القادمة.",
+        title: "Next-Gen 4K GPUs Rumored With Wider Memory Bus and Ray Tracing Gains",
+        description: "Early details highlight higher memory bandwidth and improved power efficiency for upcoming desktop graphics architectures.",
         link: "https://videocardz.com",
         source: "VideoCardz",
         category: "hardware",
@@ -569,8 +907,8 @@
         image: "https://images.unsplash.com/photo-1591488320449-011701bb6704?auto=format&fit=crop&w=900&q=80"
       },
       {
-        title: "مقارنة معالجات الألعاب الحديثة: ترددات أعلى وذاكرة كاش أوسع لتقليل عنق الزجاجة",
-        description: "اختبارات أداء في ألعاب تنافسية وعالم مفتوح توضح تأثير الذاكرة المخبأة ثلاثية الأبعاد على ثبات الإطارات.",
+        title: "Gaming CPUs Compared: Higher Clocks and Larger Cache for Smoother Frame Times",
+        description: "Benchmarks across competitive and open-world titles show how expanded cache helps reduce CPU bottlenecks.",
         link: "https://www.tomshardware.com",
         source: "Tom's Hardware",
         category: "hardware",
@@ -578,8 +916,8 @@
         image: "https://images.unsplash.com/photo-1587202372775-e229f172b9d7?auto=format&fit=crop&w=900&q=80"
       },
       {
-        title: "أبرز ألعاب PC القادمة: دعم تقنيات Upscaling وFrame Generation منذ اليوم الأول",
-        description: "نظرة على قائمة الألعاب المنتظرة للحاسب الشخصي ومتطلبات التشغيل الموصى بها لتحقيق تجربة سلسة بمعدل إطارات مرتفع.",
+        title: "Upcoming PC Games Spotlight: Day-One Upscaling and Frame Generation Support",
+        description: "A look at anticipated PC releases and recommended specs aimed at high frame rates on modern displays.",
         link: "https://www.pcgamer.com",
         source: "PC Gamer",
         category: "games",
@@ -587,8 +925,8 @@
         image: "https://images.unsplash.com/photo-1542751371-adc38448a05e?auto=format&fit=crop&w=900&q=80"
       },
       {
-        title: "ألعاب أكشن وتقمص أدوار جديدة تعلن مواعيد إطلاقها على Steam وEpic Games",
-        description: "إعلانات رسمية وعروض أسلوب لعب جديدة لألعاب PC قادمة قريباً مع دعم كامل للشاشات فائقة العرض.",
+        title: "Action and RPG Releases Announce PC Launch Windows and Ultrawide Support",
+        description: "New gameplay trailers and launch details for upcoming PC titles arriving on Steam and major storefronts.",
         link: "https://www.rockpapershotgun.com",
         source: "Rock Paper Shotgun",
         category: "games",
@@ -598,158 +936,4 @@
     ];
 
     let allArticles = [];
-    let currentFilter = "all";
-    let searchQuery = "";
-
-    const newsGrid = document.getElementById("newsGrid");
-    const syncStatus = document.getElementById("syncStatus");
-    const newsCount = document.getElementById("newsCount");
-    const lastUpdated = document.getElementById("lastUpdated");
-    const sectionHeading = document.getElementById("sectionHeading");
-    const searchInput = document.getElementById("searchInput");
-    const refreshBtn = document.getElementById("refreshBtn");
-
-    function stripHtml(html = "") {
-      const tmp = document.createElement("div");
-      tmp.innerHTML = html;
-      return (tmp.textContent || tmp.innerText || "").trim();
-    }
-
-    function extractImage(item, category) {
-      if (item.thumbnail && item.thumbnail.startsWith("http")) return item.thumbnail;
-      if (item.enclosure && item.enclosure.link && item.enclosure.link.startsWith("http")) {
-        return item.enclosure.link;
-      }
-      const imgMatch = (item.description || item.content || "").match(/<img[^>]+src=["']([^"']+)["']/i);
-      if (imgMatch && imgMatch[1]) return imgMatch[1];
-
-      return category === "hardware"
-        ? "https://images.unsplash.com/photo-1591488320449-011701bb6704?auto=format&fit=crop&w=900&q=80"
-        : "https://images.unsplash.com/photo-1542751371-adc38448a05e?auto=format&fit=crop&w=900&q=80";
-    }
-
-    function formatTime(dateStr) {
-      const d = new Date(dateStr);
-      if (Number.isNaN(d.getTime())) return "حديث";
-      return d.toLocaleDateString("ar-EG", { day: "numeric", month: "short" });
-    }
-
-    async function fetchSingleFeed(feed) {
-      const apiUrl = `https://api.rss2json.com/v1/api.json?rss_url=${encodeURIComponent(feed.url)}`;
-      const res = await fetch(apiUrl);
-      if (!res.ok) throw new Error("Feed error");
-      const data = await res.json();
-      if (data.status !== "ok" || !Array.isArray(data.items)) throw new Error("Invalid RSS");
-
-      return data.items.slice(0, 8).map((item) => ({
-        title: stripHtml(item.title),
-        description: stripHtml(item.description || item.content || "اضغط لقراءة التفاصيل الكاملة للمقال."),
-        link: item.link,
-        source: feed.name,
-        category: feed.category,
-        pubDate: item.pubDate || new Date().toISOString(),
-        image: extractImage(item, feed.category)
-      }));
-    }
-
-    async function loadAllNews() {
-      syncStatus.textContent = "جاري جلب الأخبار...";
-      const results = await Promise.allSettled(FEEDS.map(fetchSingleFeed));
-
-      const fetched = [];
-      results.forEach((r) => {
-        if (r.status === "fulfilled") fetched.push(...r.value);
-      });
-
-      if (fetched.length > 0) {
-        fetched.sort((a, b) => new Date(b.pubDate) - new Date(a.pubDate));
-        allArticles = fetched;
-        syncStatus.textContent = "متصل (RSS مباشر)";
-      } else {
-        allArticles = FALLBACK_NEWS;
-        syncStatus.textContent = "وضع العرض المحلي";
-      }
-
-      const now = new Date();
-      lastUpdated.textContent = now.toLocaleTimeString("ar-EG", { hour: "2-digit", minute: "2-digit" });
-      renderNews();
-    }
-
-    function renderNews() {
-      const filtered = allArticles.filter((item) => {
-        const matchesCat = currentFilter === "all" || item.category === currentFilter;
-        const q = searchQuery.trim().toLowerCase();
-        const matchesSearch =
-          !q ||
-          item.title.toLowerCase().includes(q) ||
-          item.description.toLowerCase().includes(q) ||
-          item.source.toLowerCase().includes(q);
-        return matchesCat && matchesSearch;
-      });
-
-      newsCount.textContent = filtered.length;
-
-      if (currentFilter === "hardware") {
-        sectionHeading.textContent = "أخبار قطع PC والعتاد";
-      } else if (currentFilter === "games") {
-        sectionHeading.textContent = "أخبار ألعاب PC القادمة";
-      } else {
-        sectionHeading.textContent = "أحدث الأخبار المجمّعة";
-      }
-
-      if (filtered.length === 0) {
-        newsGrid.innerHTML = `<div class="empty-state">لا توجد أخبار مطابقة للبحث أو الفلتر الحالي.</div>`;
-        return;
-      }
-
-      newsGrid.innerHTML = filtered
-        .map(
-          (item) => `
-          <article class="card">
-            <div class="card-img-wrap">
-              <img src="${item.image}" alt="${item.title.replace(/"/g, "&quot;")}" loading="lazy" onerror="this.src='https://images.unsplash.com/photo-1587202372775-e229f172b9d7?auto=format&fit=crop&w=900&q=80'" />
-              <span class="cat-badge">${item.category === "hardware" ? "قطع PC" : "ألعاب PC"}</span>
-            </div>
-            <div class="card-body">
-              <div class="card-meta">
-                <span class="card-source">${item.source}</span>
-                <span>${formatTime(item.pubDate)}</span>
-              </div>
-              <h3 class="card-title">
-                <a href="${item.link}" target="_blank" rel="noopener noreferrer">${item.title}</a>
-              </h3>
-              <p class="card-desc">${item.description}</p>
-              <div class="card-footer">
-                <a class="read-more" href="${item.link}" target="_blank" rel="noopener noreferrer">
-                  <span>قراءة المصدر</span>
-                  <span>←</span>
-                </a>
-              </div>
-            </div>
-          </article>
-        `
-        )
-        .join("");
-    }
-
-    document.querySelectorAll("[data-filter]").forEach((btn) => {
-      btn.addEventListener("click", () => {
-        currentFilter = btn.dataset.filter;
-        document.querySelectorAll("[data-filter]").forEach((b) => {
-          b.classList.toggle("active", b.dataset.filter === currentFilter);
-        });
-        renderNews();
-      });
-    });
-
-    searchInput.addEventListener("input", (e) => {
-      searchQuery = e.target.value;
-      renderNews();
-    });
-
-    refreshBtn.addEventListener("click", loadAllNews);
-
-    loadAllNews();
-  </script>
-</body>
-</html>
+    let currentFilter = "
