@@ -467,21 +467,6 @@
       border-radius: 2px;
     }
 
-    .sources-pills {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 8px;
-    }
-
-    .source-tag {
-      background: var(--bg-surface);
-      border: 1px solid var(--border-subtle);
-      color: var(--text-secondary);
-      font-size: 0.8rem;
-      padding: 4px 10px;
-      border-radius: 4px;
-    }
-
     .news-grid {
       display: grid;
       grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
@@ -579,20 +564,6 @@
       font-size: 0.9rem;
       color: var(--text-secondary);
       flex: 1;
-    }
-
-    .card-footer {
-      padding-top: 12px;
-      border-top: 1px solid var(--border-subtle);
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-    }
-
-    .read-more {
-      font-size: 0.88rem;
-      font-weight: 700;
-      color: var(--nv-green);
     }
 
     .pagination-bar {
@@ -837,34 +808,34 @@
   <div class="modal-backdrop" id="createNewsModal" role="dialog" aria-modal="true" aria-labelledby="createNewsTitle">
     <div class="modal-card">
       <div class="modal-head">
-        <h2 id="createNewsTitle">نشر <span>تسريب / خبر</span></h2>
+        <h2 id="createNewsTitle">إضافة <span>خبر / تسريب</span></h2>
         <button type="button" class="close-modal-btn" id="closeCreateNewsBtn">✕</button>
       </div>
-      <p>أدخل عنوان التسريب أو الخبر ليُنشر مع صورة افتراضية أو صورة من اختيارك.</p>
+      <p>أدخل عنوان الخبر أو التسريب ليُنشر.</p>
 
       <form id="createNewsForm">
         <div class="field-group">
-          <label class="field-label" for="newsTitleInput">عنوان التسريب / الخبر *</label>
+          <label class="field-label" for="newsTitleInput">العنوان *</label>
           <input
             type="text"
             id="newsTitleInput"
             class="form-input"
-            placeholder="اكتب عنوان التسريب هنا..."
+            placeholder="اكتب العنوان هنا..."
             required
           />
         </div>
 
         <div class="field-group">
-          <label class="field-label" for="newsDescInput">تفاصيل التسريب (اختياري)</label>
+          <label class="field-label" for="newsDescInput">التفاصيل (اختياري)</label>
           <textarea
             id="newsDescInput"
             class="form-textarea"
-            placeholder="اكتب تفاصيل التسريب هنا..."
+            placeholder="اكتب التفاصيل هنا..."
           ></textarea>
         </div>
 
         <div class="field-group">
-          <label class="field-label" for="newsImageFileInput">صورة التسريب (اختياري)</label>
+          <label class="field-label" for="newsImageFileInput">الصورة (اختياري)</label>
           <input
             type="file"
             id="newsImageFileInput"
@@ -878,7 +849,7 @@
             placeholder="أو ضع رابط صورة مباشر (اختياري)"
           />
           <div class="img-preview-box" id="newsImgPreviewBox">
-            <img id="newsImgPreview" src="" alt="معاينة صورة التسريب" />
+            <img id="newsImgPreview" src="" alt="معاينة الصورة" />
             <span class="field-note" id="newsImgPreviewText">معاينة الصورة</span>
           </div>
         </div>
@@ -893,7 +864,7 @@
         </div>
 
         <div class="error-msg" id="createNewsError"></div>
-        <button type="submit" class="primary-btn">نشر التسريب الآن</button>
+        <button type="submit" class="primary-btn">نشر الآن</button>
       </form>
     </div>
   </div>
@@ -904,16 +875,16 @@
         <h2 id="modalTitle">اختر لغتك / Select <span>Language</span></h2>
         <button type="button" class="close-modal-btn" id="closeLangModalBtn">✕</button>
       </div>
-      <p>ابحث عن لغتك أو اخترها من القائمة (يمكنك تغييرها لاحقاً من أعلى الصفحة).</p>
+      <p>ابحث عن لغتك أو اخترها من القائمة.</p>
       <input
         type="search"
         id="langSearchInput"
         class="form-input"
         style="margin-bottom: 14px;"
-        placeholder="ابحث عن لغة (مثلاً: العربية، English، Deutsch، 日本語)..."
+        placeholder="ابحث عن لغة..."
       />
       <select id="modalLangSelect" class="form-select" style="margin-bottom: 14px;" aria-label="اختر اللغة"></select>
-      <button type="button" class="primary-btn" id="confirmLangBtn">دخول وتطبيق اللغة</button>
+      <button type="button" class="primary-btn" id="confirmLangBtn">تطبيق اللغة</button>
     </div>
   </div>
 
@@ -925,7 +896,7 @@
       </a>
 
       <nav class="nav-links" aria-label="أقسام الأخبار">
-        <button class="nav-btn active" data-filter="all" data-i18n="navAll">جميع الأخبار</button>
+        <button class="nav-btn active" data-filter="all" data-i18n="navAll">الكل</button>
         <button class="nav-btn" data-filter="leaks">تسريباتي</button>
         <button class="nav-btn" data-filter="hardware" data-i18n="navHardware">قطع PC</button>
         <button class="nav-btn" data-filter="games" data-i18n="navGames">ألعاب PC القادمة</button>
@@ -936,7 +907,7 @@
       <div class="nav-actions">
         <button class="action-btn create-btn" id="openCreateNewsBtn" type="button">
           <span>+</span>
-          <span data-i18n="createNewsBtn">نشر تسريب</span>
+          <span data-i18n="createNewsBtn">إضافة خبر</span>
         </button>
         <button class="action-btn" id="savedFilterBtn" type="button">
           <span>★</span>
@@ -949,7 +920,7 @@
         </button>
         <button class="action-btn" id="refreshBtn" type="button">
           <span>↻</span>
-          <span data-i18n="refreshBtn">تحديث الأخبار</span>
+          <span data-i18n="refreshBtn">تحديث</span>
         </button>
       </div>
     </div>
@@ -960,16 +931,14 @@
       <div>
         <div class="badge">
           <span class="dot"></span>
-          <span data-i18n="badgeText">تجميع تلقائي من مصادر العتاد والألعاب • 250 خبراً جاهزاً</span>
+          <span data-i18n="badgeText">إضافة يدوية • منشوراتك أنت</span>
         </div>
-        <h1 data-i18n="heroTitle">أخبار قطع <span>PC</span> وألعاب الحاسب في واجهة واحدة</h1>
-        <p data-i18n="heroDesc">
-          يجمع الموقع 250 خبراً من أخبار قطع PC وألعاب الحاسب القادمة، مع إمكانية كتابة تسريباتك ونشرها للجميع ودعم الترجمة لعدة لغات.
-        </p>
+        <h1 data-i18n="heroTitle">PC <span>PULSE</span></h1>
+        <p data-i18n="heroDesc">أضف أخبارك وتسريباتك بنفسك.</p>
 
         <div class="controls-bar">
           <div class="search-box">
-            <input type="search" id="searchInput" data-i18n-placeholder="searchPlaceholder" placeholder="ابحث عن تسريب، كرت شاشة، معالج، أو لعبة PC..." />
+            <input type="search" id="searchInput" data-i18n-placeholder="searchPlaceholder" placeholder="بحث..." />
           </div>
           <button class="nav-btn active" data-filter="all" data-i18n="filterAll">الكل</button>
           <button class="nav-btn" data-filter="leaks">تسريباتي</button>
@@ -980,11 +949,11 @@
 
       <aside class="status-panel">
         <div class="status-row">
-          <span class="status-label" data-i18n="statusLabel">حالة التجميع</span>
+          <span class="status-label" data-i18n="statusLabel">الحالة</span>
           <span class="status-val" id="syncStatus">جاهز</span>
         </div>
         <div class="status-row">
-          <span class="status-label" data-i18n="countLabel">عدد الأخبار المعروضة</span>
+          <span class="status-label" data-i18n="countLabel">العدد</span>
           <span class="status-val" id="newsCount">0</span>
         </div>
         <div class="status-row">
@@ -997,15 +966,7 @@
 
   <main>
     <div class="section-header">
-      <h2 class="section-title" id="sectionHeading">أحدث الأخبار والتسريبات</h2>
-      <div class="sources-pills">
-        <span class="source-tag">تسريباتي</span>
-        <span class="source-tag">PC PULSE Feed (250)</span>
-        <span class="source-tag">Tom's Hardware</span>
-        <span class="source-tag">VideoCardz</span>
-        <span class="source-tag">PC Gamer</span>
-        <span class="source-tag">Rock Paper Shotgun</span>
-      </div>
+      <h2 class="section-title" id="sectionHeading">منشوراتي</h2>
     </div>
 
     <div class="news-grid" id="newsGrid"></div>
@@ -1056,13 +1017,13 @@
   </main>
 
   <footer data-i18n="footerText">
-    واجهة مستوحاة من تصميم NVIDIA الداكن • تسريباتك + 250 خبراً + نشر مجتمعي ودعم الترجمة متعددة اللغات.
+    PC PULSE
   </footer>
 
   <script>
     // ==========================================================
-    // هنا تكتب تسريباتك أنت داخل القوسين []
-    // مثال: "تسريبي الأول" أو { title: "عنوان", desc: "تفاصيل", cat: "leaks", image: "" }
+    // اكتب تسريباتك أو أخبارك هنا داخل القوسين []
+    // مثال: "نص" أو { title: "عنوان", desc: "تفاصيل", cat: "leaks", image: "" }
     // ==========================================================
     const MY_LEAKS = [];
 
@@ -1111,12 +1072,12 @@
 
     const UI_STRINGS = {
       ar: {
-        navAll: "جميع الأخبار",
+        navAll: "الكل",
         filterAll: "الكل",
         navHardware: "قطع PC",
         navGames: "ألعاب PC القادمة",
         filterGames: "ألعاب PC",
-        createNewsBtn: "نشر تسريب",
+        createNewsBtn: "إضافة خبر",
         savedBtn: "المحفوظات",
         gta6Nav: "معلومات جراند 6",
         gta6Heading: "معلومات جراند 6 (Grand Theft Auto VI)",
@@ -1127,35 +1088,34 @@
         minSpecLabel: "الحد الأدنى للتشغيل (Minimum)",
         recSpecLabel: "المواصفات الموصى بها (Recommended)",
         releaseDateLabel: "موعد الإصدار",
-        refreshBtn: "تحديث الأخبار",
-        badgeText: "تجميع تلقائي من مصادر العتاد والألعاب • 250 خبراً جاهزاً",
-        heroTitle: 'أخبار قطع <span>PC</span> وألعاب الحاسب في واجهة واحدة',
-        heroDesc: "يجمع الموقع 250 خبراً من أخبار قطع PC وألعاب الحاسب القادمة، مع إمكانية كتابة تسريباتك ونشرها للجميع ودعم الترجمة لعدة لغات.",
-        searchPlaceholder: "ابحث عن تسريب، كرت شاشة، معالج، أو لعبة PC...",
-        statusLabel: "حالة التجميع",
-        countLabel: "عدد الأخبار المعروضة",
+        refreshBtn: "تحديث",
+        badgeText: "إضافة يدوية • منشوراتك أنت",
+        heroTitle: 'PC <span>PULSE</span>',
+        heroDesc: "أضف أخبارك وتسريباتك بنفسك.",
+        searchPlaceholder: "بحث...",
+        statusLabel: "الحالة",
+        countLabel: "العدد",
         updatedLabel: "آخر تحديث",
-        headingAll: "أحدث الأخبار والتسريبات",
+        headingAll: "منشوراتي",
         headingLeaks: "تسريباتي",
-        headingHardware: "أخبار قطع PC والعتاد",
-        headingGames: "أخبار ألعاب PC القادمة",
-        headingSaved: "الأخبار المحفوظة",
-        readMore: "قراءة المصدر",
-        customSource: "تسريباتي",
+        headingHardware: "قطع PC",
+        headingGames: "ألعاب PC القادمة",
+        headingSaved: "المحفوظات",
+        customSource: "منشوراتي",
         copySpecs: "نسخ المواصفات",
         copiedSpecs: "تم النسخ ✓",
-        emptyState: "لا توجد أخبار مطابقة للبحث أو الفلتر الحالي.",
-        syncLive: "جاهز (250 خبر + RSS)",
-        syncFallback: "جاهز (250 خبراً)",
-        footerText: "واجهة مستوحاة من تصميم NVIDIA الداكن • تسريباتك + 250 خبراً + نشر مجتمعي ودعم الترجمة متعددة اللغات."
+        emptyState: "لا توجد عناصر بعد. أضف خبراً أو تسريباً من زر إضافة خبر.",
+        syncLive: "جاهز",
+        syncFallback: "جاهز",
+        footerText: "PC PULSE"
       },
       en: {
-        navAll: "All News",
+        navAll: "All",
         filterAll: "All",
         navHardware: "PC Hardware",
         navGames: "Upcoming PC Games",
         filterGames: "PC Games",
-        createNewsBtn: "Post Leak",
+        createNewsBtn: "Add Post",
         savedBtn: "Saved",
         gta6Nav: "GTA 6 Info",
         gta6Heading: "Grand Theft Auto VI (GTA 6) Info",
@@ -1166,27 +1126,26 @@
         minSpecLabel: "Minimum Requirements",
         recSpecLabel: "Recommended Requirements",
         releaseDateLabel: "Release Date",
-        refreshBtn: "Refresh News",
-        badgeText: "Auto-aggregated hardware & gaming hub • 250 ready items",
-        heroTitle: '<span>PC</span> Hardware & Gaming News in One Hub',
-        heroDesc: "Includes your leaks, 250 ready PC hardware and upcoming game items, community posting, and multi-language translation.",
-        searchPlaceholder: "Search leak, GPU, CPU, or upcoming PC game...",
-        statusLabel: "Feed Status",
-        countLabel: "Displayed Articles",
+        refreshBtn: "Refresh",
+        badgeText: "Manual posting • Your posts",
+        heroTitle: 'PC <span>PULSE</span>',
+        heroDesc: "Add your own news and leaks.",
+        searchPlaceholder: "Search...",
+        statusLabel: "Status",
+        countLabel: "Count",
         updatedLabel: "Last Updated",
-        headingAll: "Latest News & Leaks",
+        headingAll: "My Posts",
         headingLeaks: "My Leaks",
-        headingHardware: "PC Hardware & Components",
+        headingHardware: "PC Hardware",
         headingGames: "Upcoming PC Games",
-        headingSaved: "Saved Articles",
-        readMore: "Read Source",
-        customSource: "My Leaks",
+        headingSaved: "Saved",
+        customSource: "My Posts",
         copySpecs: "Copy Specs",
         copiedSpecs: "Copied ✓",
-        emptyState: "No articles match your current filter or search.",
-        syncLive: "Ready (250 + RSS)",
-        syncFallback: "Ready (250 Items)",
-        footerText: "NVIDIA-inspired dark UI • Your leaks + 250 items + community posting and translation."
+        emptyState: "No posts yet. Click Add Post to add one.",
+        syncLive: "Ready",
+        syncFallback: "Ready",
+        footerText: "PC PULSE"
       }
     };
 
@@ -1277,49 +1236,7 @@
       }
     ];
 
-    const FEEDS = [
-      { name: "Tom's Hardware", category: "hardware", url: "https://www.tomshardware.com/feeds/all" },
-      { name: "VideoCardz", category: "hardware", url: "https://videocardz.com/feed" },
-      { name: "PC Gamer", category: "games", url: "https://www.pcgamer.com/rss/" },
-      { name: "Rock Paper Shotgun", category: "games", url: "https://www.rockpapershotgun.com/feed" }
-    ];
-
-    const LEAK_IMAGES = [
-      "https://media-blog.exitlag.com/Open_World_Games_Complete_Guide_to_the_Best_Virtual_Adventures_dcc1da0705.webp",
-      "https://assets.indreams.me/docs/images/uploads/536c5c3bb36be9d4bc932a76fb55aeff.jpg",
-      "https://png.pngtree.com/thumb_back/fw800/background/20250831/pngtree-gaming-room-with-neon-lights-action-figures-and-setup-image_18703730.webp",
-      "https://www.ledyilighting.com/wp-content/uploads/2025/05/What-is-Game-Room-Lighting-1024x683.jpeg"
-    ];
-
-    const HARDWARE_TEMPLATES = [
-      "Next-Gen GPU Architecture Benchmark & Ray Tracing Frame Rates",
-      "DDR5 Memory Kit Latency & Bandwidth Scaling on Desktop PCs",
-      "PCIe Gen 5 NVMe SSD Thermal Testing & Sequential Read Speeds",
-      "Flagship Gaming CPU Single-Core Boost & Cache Performance",
-      "ATX 3.1 Power Supply Efficiency & Transient Spike Review",
-      "Liquid Cooler vs Air Cooler Acoustics Under Sustained Gaming Load"
-    ];
-
-    const GAMES_TEMPLATES = [
-      "Upcoming PC Game Ray Tracing & Upscaling Performance Breakdown",
-      "New PC Title Ultrawide Support, Frame Generation & Shader Prep",
-      "Action RPG PC Release Window, Storage Needs & Controller Features",
-      "Open-World PC Showcase: Draw Distance, Crowds & CPU Thread Scaling",
-      "Competitive Shooter PC Frame Pacing, Reflex & Latency Analysis",
-      "Sci-Fi PC Release System Requirements & High-Refresh Preset Guide"
-    ];
-
-    const HW_IMAGES = [
-      "https://www.ledyilighting.com/wp-content/uploads/2025/05/What-is-Game-Room-Lighting-1024x683.jpeg",
-      "https://png.pngtree.com/thumb_back/fw800/background/20250831/pngtree-gaming-room-with-neon-lights-action-figures-and-setup-image_18703730.webp",
-      "https://png.pngtree.com/background/20230827/original/pngtree-vibrant-neon-green-backdrop-with-backlighting-stunning-3d-illustration-picture-image_4843516.jpg"
-    ];
-
-    const GM_IMAGES = [
-      "https://media-blog.exitlag.com/Open_World_Games_Complete_Guide_to_the_Best_Virtual_Adventures_dcc1da0705.webp",
-      "https://assets.indreams.me/docs/images/uploads/536c5c3bb36be9d4bc932a76fb55aeff.jpg",
-      "https://assets.indreams.me/docs/images/uploads/c249f42c6f8396a17e7d9f932220af69.jpg"
-    ];
+    const DEFAULT_IMAGE = "https://images.unsplash.com/photo-1542751371-adc38448a05e?auto=format&fit=crop&w=900&q=80";
 
     function normalizeMyLeaks() {
       return MY_LEAKS
@@ -1328,13 +1245,13 @@
           const title = isObj ? String(entry.title || "").trim() : String(entry || "").trim();
           if (!title) return null;
           const cat = isObj && ["leaks", "hardware", "games"].includes(entry.cat) ? entry.cat : "leaks";
-          const img = (isObj && entry.image) ? entry.image : LEAK_IMAGES[i % LEAK_IMAGES.length];
+          const img = (isObj && entry.image) ? entry.image : DEFAULT_IMAGE;
           return {
             id: `my-leak-${i + 1}`,
             title,
             description: isObj && entry.desc ? String(entry.desc) : title,
             link: "#newsGrid",
-            source: "تسريباتي",
+            source: "منشوراتي",
             category: cat,
             pubDate: new Date(Date.now() - i * 600 * 1000).toISOString(),
             image: img,
@@ -1344,42 +1261,9 @@
         .filter(Boolean);
     }
 
-    function build250News() {
-      const list = [];
-      for (let i = 1; i <= 250; i++) {
-        const isHw = i % 2 === 1;
-        const category = isHw ? "hardware" : "games";
-        const source = isHw
-          ? (i % 4 === 1 ? "Tom's Hardware" : "VideoCardz")
-          : (i % 4 === 2 ? "PC Gamer" : "Rock Paper Shotgun");
-        const baseTitle = isHw
-          ? HARDWARE_TEMPLATES[(i - 1) % HARDWARE_TEMPLATES.length]
-          : GAMES_TEMPLATES[(i - 1) % GAMES_TEMPLATES.length];
-        const image = isHw
-          ? HW_IMAGES[(i - 1) % HW_IMAGES.length]
-          : GM_IMAGES[(i - 1) % GM_IMAGES.length];
-
-        list.push({
-          id: `pulse-250-${i}`,
-          title: `#${i} — ${baseTitle}`,
-          description: isHw
-            ? `PC hardware report #${i} covering thermals, power draw, memory bandwidth, and gaming frame times.`
-            : `Upcoming PC gaming update #${i} covering performance targets, upscaling presets, and launch notes.`,
-          link: isHw ? "https://www.tomshardware.com" : "https://www.pcgamer.com",
-          source,
-          category,
-          pubDate: new Date(Date.now() - i * 1800 * 1000).toISOString(),
-          image,
-          isUserCreated: false
-        });
-      }
-      return list;
-    }
-
     const myLeaksItems = normalizeMyLeaks();
-    const BUILTIN_250_NEWS = build250News();
     let customArticles = JSON.parse(localStorage.getItem("pc_pulse_custom_news") || "[]");
-    let allArticles = [...myLeaksItems, ...customArticles, ...BUILTIN_250_NEWS];
+    let allArticles = [...myLeaksItems, ...customArticles];
     let currentFilter = "all";
     let onlySaved = false;
     let searchQuery = "";
@@ -1388,7 +1272,6 @@
     let selectedLang = localStorage.getItem("pc_pulse_lang") || "ar";
     let savedIds = new Set(JSON.parse(localStorage.getItem("pc_pulse_saved") || "[]"));
     let uploadedImageDataUrl = "";
-    const translationCache = new Map();
 
     const createNewsModal = document.getElementById("createNewsModal");
     const openCreateNewsBtn = document.getElementById("openCreateNewsBtn");
@@ -1433,6 +1316,19 @@
       return Boolean(SUPABASE_CONFIG.url && SUPABASE_CONFIG.anonKey && SUPABASE_CONFIG.table);
     }
 
+    async function fetchWithTimeout(url, ms = 2500) {
+      const controller = new AbortController();
+      const id = setTimeout(() => controller.abort(), ms);
+      const headers = hasSupabaseConfigured() && url.includes(SUPABASE_CONFIG.url)
+        ? { "apikey": SUPABASE_CONFIG.anonKey, "Authorization": `Bearer ${SUPABASE_CONFIG.anonKey}` }
+        : undefined;
+      try {
+        return await fetch(url, { signal: controller.signal, headers });
+      } finally {
+        clearTimeout(id);
+      }
+    }
+
     async function fetchSharedNews() {
       if (!hasSupabaseConfigured()) return null;
       const endpoint = `${SUPABASE_CONFIG.url.replace(/\/+$/, "")}/rest/v1/${SUPABASE_CONFIG.table}?select=*&order=pub_date.desc&limit=50`;
@@ -1448,7 +1344,7 @@
         source: String(r.source || getSyncString(selectedLang, "customSource")),
         category: ["leaks", "hardware", "games"].includes(r.category) ? r.category : "leaks",
         pubDate: String(r.pub_date || r.pubDate || new Date().toISOString()),
-        image: String(r.image || LEAK_IMAGES[0]),
+        image: String(r.image || DEFAULT_IMAGE),
         isUserCreated: true
       }));
     }
@@ -1476,7 +1372,7 @@
         }])
       });
       if (!postRes.ok) {
-        throw new Error("تعذر حفظ التسريب في قاعدة البيانات المشتركة.");
+        throw new Error("تعذر حفظ المنشور في قاعدة البيانات المشتركة.");
       }
       return true;
     }
@@ -1509,40 +1405,6 @@
       currentLangLabel.textContent = `${meta.name.split(" (")[0]} (${code.toUpperCase()})`;
     }
 
-    async function fetchWithTimeout(url, ms = 2500) {
-      const controller = new AbortController();
-      const id = setTimeout(() => controller.abort(), ms);
-      const headers = hasSupabaseConfigured() && url.includes(SUPABASE_CONFIG.url)
-        ? { "apikey": SUPABASE_CONFIG.anonKey, "Authorization": `Bearer ${SUPABASE_CONFIG.anonKey}` }
-        : undefined;
-      try {
-        return await fetch(url, { signal: controller.signal, headers });
-      } finally {
-        clearTimeout(id);
-      }
-    }
-
-    async function translateText(text, targetLang) {
-      if (!text || targetLang === "en") return text;
-      const cacheKey = `${targetLang}::${text}`;
-      if (translationCache.has(cacheKey)) return translationCache.get(cacheKey);
-
-      try {
-        const url = `https://translate.googleapis.com/translate_a/single?client=gtx&sl=auto&tl=${encodeURIComponent(targetLang)}&dt=t&q=${encodeURIComponent(text)}`;
-        const res = await fetchWithTimeout(url, 2200);
-        if (res.ok) {
-          const data = await res.json();
-          const translated = Array.isArray(data?.[0])
-            ? data[0].map((part) => part[0]).join("")
-            : text;
-          translationCache.set(cacheKey, translated);
-          return translated;
-        }
-      } catch (_) {}
-
-      return text;
-    }
-
     function getSyncString(langCode, key) {
       return UI_STRINGS[langCode]?.[key] || UI_STRINGS.en[key] || "";
     }
@@ -1568,20 +1430,6 @@
       document.querySelectorAll('[data-i18n-placeholder="searchPlaceholder"]').forEach((el) => {
         el.placeholder = ph;
       });
-    }
-
-    function stripHtml(html = "") {
-      const tmp = document.createElement("div");
-      tmp.innerHTML = html;
-      return (tmp.textContent || tmp.innerText || "").trim();
-    }
-
-    function extractImage(item, category) {
-      if (item.thumbnail && item.thumbnail.startsWith("http")) return item.thumbnail;
-      if (item.enclosure?.link?.startsWith("http")) return item.enclosure.link;
-      const match = (item.description || item.content || "").match(/<img[^>]+src=["']([^"']+)["']/i);
-      if (match?.[1]) return match[1];
-      return category === "hardware" ? HW_IMAGES[0] : GM_IMAGES[0];
     }
 
     function updateSavedBadge() {
@@ -1692,16 +1540,11 @@
       const categoryVal = newsCategorySelect.value || "leaks";
 
       if (!titleVal) {
-        showCreateError("يرجى إدخال عنوان التسريب أو الخبر.");
+        showCreateError("يرجى إدخال العنوان.");
         return;
       }
 
-      const defaultImg = categoryVal === "hardware"
-        ? HW_IMAGES[0]
-        : categoryVal === "games"
-          ? GM_IMAGES[0]
-          : LEAK_IMAGES[0];
-      const imageSrc = uploadedImageDataUrl || urlVal || defaultImg;
+      const imageSrc = uploadedImageDataUrl || urlVal || DEFAULT_IMAGE;
 
       const newArticle = {
         id: `custom-${Date.now()}`,
@@ -1723,12 +1566,12 @@
           localStorage.setItem("pc_pulse_custom_news", JSON.stringify(customArticles));
         } catch (_) {}
 
-        allArticles = [...myLeaksItems, ...customArticles, ...BUILTIN_250_NEWS];
+        allArticles = [...myLeaksItems, ...customArticles];
         currentPage = 1;
         onlySaved = false;
         savedFilterBtn.classList.remove("active-toggle");
         setFilter("all");
-        await renderNews();
+        renderNews();
 
         createNewsForm.reset();
         uploadedImageDataUrl = "";
@@ -1739,7 +1582,7 @@
       }
     });
 
-    async function renderNews() {
+    function renderNews() {
       updateSectionHeading();
       const q = searchQuery.trim().toLowerCase();
 
@@ -1770,50 +1613,38 @@
         return;
       }
 
-      const cardsHtml = await Promise.all(
-        pageItems.map(async (item) => {
-          const shouldTranslate = !item.isUserCreated && selectedLang !== "en" && !item.id.startsWith("pulse-250-");
-          const title = shouldTranslate ? await translateText(item.title, selectedLang) : item.title;
-          const desc = shouldTranslate ? await translateText(item.description, selectedLang) : item.description;
-          const catLabel =
-            item.category === "leaks"
-              ? getSyncString(selectedLang, "customSource")
-              : item.category === "hardware"
-                ? getSyncString(selectedLang, "navHardware")
-                : getSyncString(selectedLang, "filterGames");
-          const isSaved = savedIds.has(item.id);
+      newsGrid.innerHTML = pageItems.map((item) => {
+        const catLabel =
+          item.category === "leaks"
+            ? getSyncString(selectedLang, "customSource")
+            : item.category === "hardware"
+              ? getSyncString(selectedLang, "navHardware")
+              : getSyncString(selectedLang, "filterGames");
+        const isSaved = savedIds.has(item.id);
 
-          return `
-            <article class="card">
-              <div class="card-img-wrap">
-                <img src="${item.image}" alt="${title.replace(/"/g, "&quot;")}" loading="lazy" />
-                <span class="cat-badge">${catLabel}</span>
-                <button
-                  type="button"
-                  class="bookmark-btn ${isSaved ? "saved" : ""}"
-                  onclick="toggleSaveArticle('${item.id}')"
-                  aria-label="حفظ الخبر"
-                >${isSaved ? "★" : "☆"}</button>
+        return `
+          <article class="card">
+            <div class="card-img-wrap">
+              <img src="${item.image}" alt="${item.title.replace(/"/g, "&quot;")}" loading="lazy" />
+              <span class="cat-badge">${catLabel}</span>
+              <button
+                type="button"
+                class="bookmark-btn ${isSaved ? "saved" : ""}"
+                onclick="toggleSaveArticle('${item.id}')"
+                aria-label="حفظ"
+              >${isSaved ? "★" : "☆"}</button>
+            </div>
+            <div class="card-body">
+              <div class="card-meta">
+                <span class="card-source">${item.source}</span>
+                <span>${formatDate(item.pubDate)}</span>
               </div>
-              <div class="card-body">
-                <div class="card-meta">
-                  <span class="card-source">${item.source}</span>
-                  <span>${formatDate(item.pubDate)}</span>
-                </div>
-                <h3 class="card-title">${title}</h3>
-                <p class="card-desc">${desc}</p>
-                <div class="card-footer">
-                  <a class="read-more" href="${item.link}" ${item.isUserCreated ? "" : 'target="_blank" rel="noopener noreferrer"'}>
-                    ${getSyncString(selectedLang, "readMore")} ↗
-                  </a>
-                </div>
-              </div>
-            </article>
-          `;
-        })
-      );
-
-      newsGrid.innerHTML = cardsHtml.join("");
+              <h3 class="card-title">${item.title}</h3>
+              <p class="card-desc">${item.description}</p>
+            </div>
+          </article>
+        `;
+      }).join("");
     }
 
     prevPageBtn.addEventListener("click", () => {
@@ -1959,8 +1790,6 @@
 
     async function loadFeeds() {
       syncStatus.textContent = "...";
-      const collected = [];
-
       try {
         const sharedRows = await fetchSharedNews();
         if (Array.isArray(sharedRows)) {
@@ -1968,44 +1797,10 @@
         }
       } catch (_) {}
 
-      await Promise.all(
-        FEEDS.map(async (feed) => {
-          try {
-            const apiUrl = `https://api.rss2json.com/v1/api.json?rss_url=${encodeURIComponent(feed.url)}`;
-            const res = await fetchWithTimeout(apiUrl, 2600);
-            if (!res.ok) return;
-            const data = await res.json();
-            if (data.status === "ok" && Array.isArray(data.items) && data.items.length > 0) {
-              data.items.slice(0, 4).forEach((item, i) => {
-                collected.push({
-                  id: `${feed.name}-${i}-${encodeURIComponent(item.link || item.title || i)}`,
-                  title: stripHtml(item.title || ""),
-                  description: stripHtml(item.description || item.content || "").slice(0, 165),
-                  link: item.link || "#",
-                  source: feed.name,
-                  category: feed.category,
-                  pubDate: item.pubDate || new Date().toISOString(),
-                  image: extractImage(item, feed.category),
-                  isUserCreated: false
-                });
-              });
-            }
-          } catch (_) {}
-        })
-      );
-
-      if (collected.length > 0) {
-        collected.sort((a, b) => new Date(b.pubDate) - new Date(a.pubDate));
-        allArticles = [...myLeaksItems, ...customArticles, ...collected, ...BUILTIN_250_NEWS];
-        syncStatus.textContent = getSyncString(selectedLang, "syncLive");
-      } else {
-        allArticles = [...myLeaksItems, ...customArticles, ...BUILTIN_250_NEWS];
-        syncStatus.textContent = getSyncString(selectedLang, "syncFallback");
-      }
-
-      const now = new Date();
-      lastUpdated.textContent = now.toTimeString().slice(0, 5);
-      await renderNews();
+      allArticles = [...myLeaksItems, ...customArticles];
+      syncStatus.textContent = getSyncString(selectedLang, "syncLive");
+      lastUpdated.textContent = new Date().toTimeString().slice(0, 5);
+      renderNews();
     }
 
     function setFilter(filter) {
@@ -2073,14 +1868,14 @@
       populateLanguageSelect(e.target.value);
     });
 
-    confirmLangBtn.addEventListener("click", async () => {
+    confirmLangBtn.addEventListener("click", () => {
       selectedLang = modalLangSelect.value || "ar";
       localStorage.setItem("pc_pulse_lang", selectedLang);
       langModal.classList.remove("open");
       applyStaticUILanguage(selectedLang);
       renderGta6Section();
       renderUpcomingGames();
-      await renderNews();
+      renderNews();
     });
 
     langModal.addEventListener("click", (e) => {
