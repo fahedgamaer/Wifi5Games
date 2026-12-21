@@ -1,10 +1,9 @@
-
 <!DOCTYPE html>
 <html lang="ar" dir="rtl">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>PC PULSE | أخبار قطع PC ألعاب </title>
+  <title>PC PULSE | أخبار قطع PC ألعاب</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&display=swap" rel="stylesheet">
@@ -89,7 +88,8 @@
     }
 
     .lang-search-input,
-    .lang-modal select {
+    .lang-modal select,
+    .checker-select {
       width: 100%;
       background: var(--bg-surface-2);
       border: 1px solid var(--border-subtle);
@@ -98,12 +98,17 @@
       font-size: 0.96rem;
       padding: 11px 14px;
       border-radius: var(--radius);
-      margin-bottom: 14px;
       outline: none;
     }
 
+    .lang-search-input,
+    .lang-modal select {
+      margin-bottom: 14px;
+    }
+
     .lang-search-input:focus,
-    .lang-modal select:focus {
+    .lang-modal select:focus,
+    .checker-select:focus {
       border-color: var(--nv-green);
       box-shadow: 0 0 0 3px var(--nv-green-glow);
     }
@@ -220,7 +225,8 @@
       transition: var(--transition);
     }
 
-    .action-btn:hover {
+    .action-btn:hover,
+    .action-btn.active-toggle {
       background: var(--nv-green);
       color: #000;
     }
@@ -440,6 +446,26 @@
       border-radius: 4px;
     }
 
+    .bookmark-btn {
+      position: absolute;
+      top: 10px;
+      inset-inline-end: 10px;
+      background: rgba(10, 12, 14, 0.88);
+      border: 1px solid var(--border-subtle);
+      color: var(--text-primary);
+      border-radius: 4px;
+      padding: 4px 8px;
+      font-size: 0.82rem;
+      cursor: pointer;
+      transition: var(--transition);
+    }
+
+    .bookmark-btn:hover,
+    .bookmark-btn.saved {
+      border-color: var(--nv-green);
+      color: var(--nv-green);
+    }
+
     .card-body {
       padding: 18px;
       display: flex;
@@ -475,6 +501,9 @@
     .card-footer {
       padding-top: 12px;
       border-top: 1px solid var(--border-subtle);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
     }
 
     .read-more {
@@ -488,6 +517,18 @@
       margin-top: 52px;
       padding-top: 34px;
       border-top: 1px solid var(--border-subtle);
+    }
+
+    .checker-bar {
+      background: var(--bg-surface);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius);
+      padding: 16px;
+      margin-bottom: 22px;
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 12px;
+      align-items: center;
     }
 
     .games-grid {
@@ -535,6 +576,31 @@
       color: var(--text-secondary);
     }
 
+    .readiness-badge {
+      display: inline-block;
+      font-size: 0.8rem;
+      font-weight: 700;
+      padding: 4px 10px;
+      border-radius: 4px;
+      background: var(--bg-surface-2);
+      border: 1px solid var(--border-subtle);
+    }
+
+    .readiness-rec {
+      color: var(--nv-green);
+      border-color: var(--border-green);
+    }
+
+    .readiness-min {
+      color: #FACC15;
+      border-color: rgba(250, 204, 21, 0.45);
+    }
+
+    .readiness-low {
+      color: #F87171;
+      border-color: rgba(248, 113, 113, 0.45);
+    }
+
     .specs-box {
       background: var(--bg-surface-2);
       border: 1px solid var(--border-subtle);
@@ -558,6 +624,25 @@
       font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
       font-size: 0.79rem;
       display: block;
+    }
+
+    .copy-specs-btn {
+      align-self: flex-start;
+      background: transparent;
+      border: 1px solid var(--border-subtle);
+      color: var(--text-secondary);
+      font-family: inherit;
+      font-size: 0.78rem;
+      font-weight: 700;
+      padding: 5px 10px;
+      border-radius: 4px;
+      cursor: pointer;
+      transition: var(--transition);
+    }
+
+    .copy-specs-btn:hover {
+      border-color: var(--nv-green);
+      color: var(--nv-green);
     }
 
     .empty-state {
@@ -622,6 +707,11 @@
       </nav>
 
       <div class="nav-actions">
+        <button class="action-btn" id="savedFilterBtn" type="button">
+          <span>★</span>
+          <span data-i18n="savedBtn">المحفوظات</span>
+          <span id="savedCountBadge">(0)</span>
+        </button>
         <button class="action-btn" id="changeLangBtn" type="button">
           <span>🌐</span>
           <span id="currentLangLabel">العربية (AR)</span>
@@ -689,8 +779,30 @@
     <section class="upcoming-section" id="upcomingGamesSection" aria-labelledby="upcomingHeading">
       <div class="section-header">
         <h2 class="section-title" id="upcomingHeading" data-i18n="upcomingHeading">مواعيد إصدار ألعاب PC القادمة ومتطلبات التشغيل</h2>
-        <span class="source-tag" data-i18n="upcomingNote">PC Release Calendar & Specs</span>
+        <span class="source-tag" data-i18n="upcomingNote">مواعيد الإصدار والمواصفات التقريبية للحاسب</span>
       </div>
+
+      <!-- فاحص جاهزية الجهاز للألعاب القادمة -->
+      <div class="checker-bar" aria-label="فاحص جاهزية الحاسب">
+        <select id="gpuTierSelect" class="checker-select">
+          <option value="0">فئة كرت الشاشة: اختر فئة GPU</option>
+          <option value="1">اقتصادية (GTX 1060 / RX 580 / GTX 1660)</option>
+          <option value="2">متوسطة (RTX 2060-3060 Ti / RX 6600-6700 XT)</option>
+          <option value="3">عليا (RTX 4070-4070 Ti / RX 7800 XT-7900 GRE)</option>
+          <option value="4">رائدة (RTX 4080 Super+ / RX 7900 XTX+)</option>
+        </select>
+
+        <select id="ramTierSelect" class="checker-select">
+          <option value="0">الذاكرة العشوائية (RAM): الكل</option>
+          <option value="8">8 GB RAM</option>
+          <option value="16">16 GB RAM</option>
+          <option value="24">24 GB RAM</option>
+          <option value="32">32 GB RAM+</option>
+        </select>
+
+        <button type="button" class="action-btn" id="resetCheckerBtn">إعادة ضبط الفاحص</button>
+      </div>
+
       <div class="games-grid" id="upcomingGamesGrid"></div>
     </section>
   </main>
@@ -744,6 +856,7 @@
         navHardware: "قطع PC",
         navGames: "ألعاب PC القادمة",
         filterGames: "ألعاب PC",
+        savedBtn: "المحفوظات",
         upcomingNav: "مواعيد ومتطلبات التشغيل",
         upcomingHeading: "مواعيد إصدار ألعاب PC القادمة ومتطلبات التشغيل",
         upcomingNote: "مواعيد الإصدار والمواصفات التقريبية للحاسب",
@@ -761,7 +874,10 @@
         headingAll: "أحدث الأخبار المجمّعة",
         headingHardware: "أخبار قطع PC والعتاد",
         headingGames: "أخبار ألعاب PC القادمة",
+        headingSaved: "الأخبار المحفوظة",
         readMore: "قراءة المصدر",
+        copySpecs: "نسخ المواصفات",
+        copiedSpecs: "تم النسخ ✓",
         emptyState: "لا توجد أخبار مطابقة للبحث أو الفلتر الحالي.",
         syncLive: "متصل (RSS مباشر)",
         syncFallback: "وضع العرض الفوري",
@@ -773,6 +889,7 @@
         navHardware: "PC Hardware",
         navGames: "Upcoming PC Games",
         filterGames: "PC Games",
+        savedBtn: "Saved",
         upcomingNav: "Release Dates & Specs",
         upcomingHeading: "Upcoming PC Game Release Dates & System Requirements",
         upcomingNote: "PC Release Schedule & Target Specs",
@@ -790,7 +907,10 @@
         headingAll: "Latest Aggregated News",
         headingHardware: "PC Hardware & Components",
         headingGames: "Upcoming PC Games",
+        headingSaved: "Saved Articles",
         readMore: "Read Source",
+        copySpecs: "Copy Specs",
+        copiedSpecs: "Copied ✓",
         emptyState: "No articles match your current filter or search.",
         syncLive: "Live (RSS)",
         syncFallback: "Instant Feed",
@@ -803,6 +923,10 @@
         title: "Lost Hellden",
         releaseDate: "2026-12-30",
         genre: "Action RPG",
+        minGpuTier: 1,
+        recGpuTier: 2,
+        minRam: 8,
+        recRam: 16,
         minSpecs: "i5-8400 / Ryzen 5 2600 • 8 GB RAM • GTX 1060 6GB / RX 580 • 40 GB SSD",
         recSpecs: "i7-10700K / Ryzen 7 3700X • 16 GB RAM • RTX 3060 Ti / RX 6700 XT • 40 GB NVMe SSD"
       },
@@ -810,6 +934,10 @@
         title: "Armatus",
         releaseDate: "2027-01-07",
         genre: "Third-Person Shooter / Roguelite",
+        minGpuTier: 1,
+        recGpuTier: 2,
+        minRam: 12,
+        recRam: 16,
         minSpecs: "i5-9400F / Ryzen 5 3600 • 12 GB RAM • GTX 1660 Super / RX 5600 XT • 55 GB SSD",
         recSpecs: "i5-12600K / Ryzen 5 7600 • 16 GB RAM • RTX 4060 / RX 7600 • 55 GB NVMe SSD"
       },
@@ -817,6 +945,10 @@
         title: "Ananta",
         releaseDate: "2027-01-15",
         genre: "Open-World Action RPG",
+        minGpuTier: 2,
+        recGpuTier: 3,
+        minRam: 16,
+        recRam: 32,
         minSpecs: "i7-9700 / Ryzen 7 3700X • 16 GB RAM • RTX 2060 Super / RX 5700 XT • 75 GB SSD",
         recSpecs: "i7-13700F / Ryzen 7 7800X3D • 32 GB RAM • RTX 4070 Super / RX 7800 XT • 75 GB NVMe SSD"
       },
@@ -824,6 +956,10 @@
         title: "Tomb Raider: Legacy of Atlantis",
         releaseDate: "2027-02-12",
         genre: "Action Adventure",
+        minGpuTier: 2,
+        recGpuTier: 3,
+        minRam: 16,
+        recRam: 16,
         minSpecs: "i5-10400F / Ryzen 5 3600 • 16 GB RAM • RTX 2060 / RX 6600 • 65 GB SSD",
         recSpecs: "i7-12700H / Ryzen 7 5800X3D • 16 GB RAM • RTX 4070 / RX 7800 XT • 65 GB NVMe SSD"
       },
@@ -831,6 +967,10 @@
         title: "Fable",
         releaseDate: "2027-02-23",
         genre: "Action RPG",
+        minGpuTier: 2,
+        recGpuTier: 3,
+        minRam: 16,
+        recRam: 24,
         minSpecs: "i5-10600K / Ryzen 5 3600X • 16 GB RAM • RTX 2070 / RX 6650 XT • 80 GB SSD",
         recSpecs: "i7-13700K / Ryzen 7 7700X • 24 GB RAM • RTX 4070 Ti / RX 7900 GRE • 80 GB NVMe SSD"
       },
@@ -838,6 +978,10 @@
         title: "EXODUS",
         releaseDate: "2027-04-07",
         genre: "Sci-Fi Action RPG",
+        minGpuTier: 2,
+        recGpuTier: 4,
+        minRam: 16,
+        recRam: 32,
         minSpecs: "i7-9700K / Ryzen 7 3800X • 16 GB RAM • RTX 2080 / RX 6700 • 90 GB SSD",
         recSpecs: "i7-14700K / Ryzen 9 7900X • 32 GB RAM • RTX 4080 Super / RX 7900 XTX • 90 GB NVMe SSD"
       }
@@ -852,6 +996,7 @@
 
     const FALLBACK_NEWS = [
       {
+        id: "fb-1",
         title: "Next-Gen 4K GPUs Rumored With Wider Memory Bus and Ray Tracing Gains",
         description: "Early details highlight higher memory bandwidth and improved power efficiency for upcoming desktop graphics architectures.",
         link: "https://videocardz.com",
@@ -861,6 +1006,7 @@
         image: "https://images.unsplash.com/photo-1591488320449-011701bb6704?auto=format&fit=crop&w=900&q=80"
       },
       {
+        id: "fb-2",
         title: "Gaming CPUs Compared: Higher Clocks and Larger Cache for Smoother Frame Times",
         description: "Benchmarks across competitive and open-world titles show how expanded cache helps reduce CPU bottlenecks.",
         link: "https://www.tomshardware.com",
@@ -870,6 +1016,7 @@
         image: "https://images.unsplash.com/photo-1587202372775-e229f172b9d7?auto=format&fit=crop&w=900&q=80"
       },
       {
+        id: "fb-3",
         title: "Upcoming PC Games Spotlight: Day-One Upscaling and Frame Generation Support",
         description: "A look at anticipated PC releases and recommended specs aimed at high frame rates on modern displays.",
         link: "https://www.pcgamer.com",
@@ -879,6 +1026,7 @@
         image: "https://images.unsplash.com/photo-1542751371-adc38448a05e?auto=format&fit=crop&w=900&q=80"
       },
       {
+        id: "fb-4",
         title: "Action and RPG Releases Announce PC Launch Windows and Ultrawide Support",
         description: "New gameplay trailers and launch details for upcoming PC titles arriving on Steam and major storefronts.",
         link: "https://www.rockpapershotgun.com",
@@ -891,8 +1039,10 @@
 
     let allArticles = [...FALLBACK_NEWS];
     let currentFilter = "all";
+    let onlySaved = false;
     let searchQuery = "";
-    let selectedLang = localStorage.getItem("pc_pulse_lang") || "";
+    let selectedLang = localStorage.getItem("pc_pulse_lang") || "ar";
+    let savedIds = new Set(JSON.parse(localStorage.getItem("pc_pulse_saved") || "[]"));
     const translationCache = new Map();
 
     const langModal = document.getElementById("langModal");
@@ -901,6 +1051,8 @@
     const confirmLangBtn = document.getElementById("confirmLangBtn");
     const changeLangBtn = document.getElementById("changeLangBtn");
     const currentLangLabel = document.getElementById("currentLangLabel");
+    const savedFilterBtn = document.getElementById("savedFilterBtn");
+    const savedCountBadge = document.getElementById("savedCountBadge");
     const newsGrid = document.getElementById("newsGrid");
     const upcomingGamesGrid = document.getElementById("upcomingGamesGrid");
     const syncStatus = document.getElementById("syncStatus");
@@ -909,6 +1061,9 @@
     const sectionHeading = document.getElementById("sectionHeading");
     const searchInput = document.getElementById("searchInput");
     const refreshBtn = document.getElementById("refreshBtn");
+    const gpuTierSelect = document.getElementById("gpuTierSelect");
+    const ramTierSelect = document.getElementById("ramTierSelect");
+    const resetCheckerBtn = document.getElementById("resetCheckerBtn");
 
     function populateLanguageSelect(query = "") {
       const q = query.trim().toLowerCase();
@@ -949,7 +1104,7 @@
     }
 
     async function translateText(text, targetLang) {
-      if (!text) return text;
+      if (!text || targetLang === "en") return text;
       const cacheKey = `${targetLang}::${text}`;
       if (translationCache.has(cacheKey)) return translationCache.get(cacheKey);
 
@@ -977,7 +1132,7 @@
       applyDirectionAndLabel(langCode);
       const keys = [
         "navAll", "filterAll", "navHardware", "navGames", "filterGames",
-        "upcomingNav", "upcomingHeading", "upcomingNote",
+        "savedBtn", "upcomingNav", "upcomingHeading", "upcomingNote",
         "refreshBtn", "badgeText", "heroTitle", "heroDesc",
         "statusLabel", "countLabel", "updatedLabel", "footerText"
       ];
@@ -1011,215 +1166,290 @@
         : "https://images.unsplash.com/photo-1542751371-adc38448a05e?auto=format&fit=crop&w=900&q=80";
     }
 
-    function formatTime(dateStr, langCode) {
-      const d = new Date(dateStr);
+    function updateSavedBadge() {
+      savedCountBadge.textContent = `(${savedIds.size})`;
+      localStorage.setItem("pc_pulse_saved", JSON.stringify([...savedIds]));
+    }
+
+    function toggleSaveArticle(id) {
+      if (savedIds.has(id)) savedIds.delete(id);
+      else savedIds.add(id);
+      updateSavedBadge();
+      renderNews();
+    }
+
+    function formatDate(isoStr) {
+      const d = new Date(isoStr);
       if (Number.isNaN(d.getTime())) return "";
       try {
-        return d.toLocaleDateString(langCode, { day: "numeric", month: "short" });
-      } catch {
-        return d.toLocaleDateString("en", { day: "numeric", month: "short" });
+        return d.toLocaleDateString(selectedLang, { month: "short", day: "numeric" });
+      } catch (_) {
+        return d.toISOString().slice(0, 10);
       }
     }
 
-    async function fetchSingleFeed(feed) {
-      const apiUrl = `https://api.rss2json.com/v1/api.json?rss_url=${encodeURIComponent(feed.url)}`;
-      const res = await fetchWithTimeout(apiUrl, 3500);
-      if (!res.ok) throw new Error("Feed error");
-      const data = await res.json();
-      if (data.status !== "ok" || !Array.isArray(data.items)) throw new Error("Invalid RSS");
-
-      return data.items.slice(0, 6).map((item) => ({
-        title: stripHtml(item.title),
-        description: stripHtml(item.description || item.content || ""),
-        link: item.link,
-        source: feed.name,
-        category: feed.category,
-        pubDate: item.pubDate || new Date().toISOString(),
-        image: extractImage(item, feed.category)
-      }));
+    function updateSectionHeading() {
+      if (onlySaved) {
+        sectionHeading.textContent = getSyncString(selectedLang, "headingSaved");
+      } else if (currentFilter === "hardware") {
+        sectionHeading.textContent = getSyncString(selectedLang, "headingHardware");
+      } else if (currentFilter === "games") {
+        sectionHeading.textContent = getSyncString(selectedLang, "headingGames");
+      } else {
+        sectionHeading.textContent = getSyncString(selectedLang, "headingAll");
+      }
     }
 
-    function renderImmediate() {
-      const langCode = selectedLang || "ar";
-      applyStaticUILanguage(langCode);
+    async function renderNews() {
+      updateSectionHeading();
+      const q = searchQuery.trim().toLowerCase();
 
       const filtered = allArticles.filter((item) => {
-        const matchesCat = currentFilter === "all" || item.category === currentFilter;
-        const q = searchQuery.trim().toLowerCase();
-        const matchesSearch =
-          !q ||
+        if (onlySaved && !savedIds.has(item.id)) return false;
+        if (!onlySaved && currentFilter !== "all" && item.category !== currentFilter) return false;
+        if (!q) return true;
+        return (
           item.title.toLowerCase().includes(q) ||
           item.description.toLowerCase().includes(q) ||
-          item.source.toLowerCase().includes(q);
-        return matchesCat && matchesSearch;
+          item.source.toLowerCase().includes(q)
+        );
       });
 
-      newsCount.textContent = filtered.length;
-      const headingKey =
-        currentFilter === "hardware"
-          ? "headingHardware"
-          : currentFilter === "games"
-          ? "headingGames"
-          : "headingAll";
-      sectionHeading.textContent = getSyncString(langCode, headingKey);
-
-      const readMoreLabel = getSyncString(langCode, "readMore");
-      const hwLabel = getSyncString(langCode, "navHardware");
-      const gmLabel = getSyncString(langCode, "filterGames");
+      newsCount.textContent = String(filtered.length);
 
       if (filtered.length === 0) {
-        newsGrid.innerHTML = `<div class="empty-state">${getSyncString(langCode, "emptyState")}</div>`;
-      } else {
-        newsGrid.innerHTML = filtered
-          .map((item) => {
-            const tTitle = translationCache.get(`${langCode}::${item.title}`) || item.title;
-            const tDesc = translationCache.get(`${langCode}::${item.description}`) || item.description;
-            return `
-              <article class="card">
-                <div class="card-img-wrap">
-                  <img src="${item.image}" alt="${tTitle.replace(/"/g, "&quot;")}" loading="lazy" onerror="this.src='https://images.unsplash.com/photo-1587202372775-e229f172b9d7?auto=format&fit=crop&w=900&q=80'" />
-                  <span class="cat-badge">${item.category === "hardware" ? hwLabel : gmLabel}</span>
-                </div>
-                <div class="card-body">
-                  <div class="card-meta">
-                    <span class="card-source">${item.source}</span>
-                    <span>${formatTime(item.pubDate, langCode)}</span>
-                  </div>
-                  <h3 class="card-title">
-                    <a href="${item.link}" target="_blank" rel="noopener noreferrer">${tTitle}</a>
-                  </h3>
-                  <p class="card-desc">${tDesc}</p>
-                  <div class="card-footer">
-                    <a class="read-more" href="${item.link}" target="_blank" rel="noopener noreferrer">${readMoreLabel} →</a>
-                  </div>
-                </div>
-              </article>
-            `;
-          })
-          .join("");
+        newsGrid.innerHTML = `<div class="empty-state">${getSyncString(selectedLang, "emptyState")}</div>`;
+        return;
       }
 
-      const q = searchQuery.trim().toLowerCase();
-      const filteredGames = UPCOMING_PC_GAMES.filter(
-        (g) =>
-          !q ||
-          g.title.toLowerCase().includes(q) ||
-          g.genre.toLowerCase().includes(q) ||
-          g.releaseDate.toLowerCase().includes(q) ||
-          g.minSpecs.toLowerCase().includes(q) ||
-          g.recSpecs.toLowerCase().includes(q)
-      );
+      const cardsHtml = await Promise.all(
+        filtered.map(async (item) => {
+          const title = selectedLang === "en" ? item.title : await translateText(item.title, selectedLang);
+          const desc = selectedLang === "en" ? item.description : await translateText(item.description, selectedLang);
+          const catLabel =
+            item.category === "hardware"
+              ? getSyncString(selectedLang, "navHardware")
+              : getSyncString(selectedLang, "filterGames");
+          const isSaved = savedIds.has(item.id);
 
-      const minLabel = getSyncString(langCode, "minSpecLabel");
-      const recLabel = getSyncString(langCode, "recSpecLabel");
-      const relLabel = getSyncString(langCode, "releaseDateLabel");
-
-      upcomingGamesGrid.innerHTML = filteredGames
-        .map((game) => {
-          const tGenre = translationCache.get(`${langCode}::${game.genre}`) || game.genre;
           return `
-            <article class="game-card">
-              <div class="game-top">
-                <h3 class="game-title">${game.title}</h3>
-                <span class="release-pill">${relLabel}: ${game.releaseDate}</span>
+            <article class="card">
+              <div class="card-img-wrap">
+                <img src="${item.image}" alt="${title.replace(/"/g, "&quot;")}" loading="lazy" />
+                <span class="cat-badge">${catLabel}</span>
+                <button
+                  type="button"
+                  class="bookmark-btn ${isSaved ? "saved" : ""}"
+                  onclick="toggleSaveArticle('${item.id}')"
+                  aria-label="حفظ الخبر"
+                >${isSaved ? "★" : "☆"}</button>
               </div>
-              <div class="game-genre">${tGenre}</div>
-              <div class="specs-box">
-                <div>
-                  <span class="spec-label">${minLabel}</span>
-                  <span class="spec-val">${game.minSpecs}</span>
+              <div class="card-body">
+                <div class="card-meta">
+                  <span class="card-source">${item.source}</span>
+                  <span>${formatDate(item.pubDate)}</span>
                 </div>
-                <div>
-                  <span class="spec-label">${recLabel}</span>
-                  <span class="spec-val">${game.recSpecs}</span>
+                <h3 class="card-title">${title}</h3>
+                <p class="card-desc">${desc}</p>
+                <div class="card-footer">
+                  <a class="read-more" href="${item.link}" target="_blank" rel="noopener noreferrer">
+                    ${getSyncString(selectedLang, "readMore")} ↗
+                  </a>
                 </div>
               </div>
             </article>
           `;
         })
-        .join("");
+      );
+
+      newsGrid.innerHTML = cardsHtml.join("");
     }
 
-    async function translateVisibleInBackground() {
-      const langCode = selectedLang || "ar";
-      if (langCode === "en") return;
+    function evaluateReadiness(game) {
+      const gpuTier = Number(gpuTierSelect.value);
+      const ramTier = Number(ramTierSelect.value);
+      if (!gpuTier && !ramTier) return "";
 
-      for (const item of allArticles) {
-        await translateText(item.title, langCode);
-        await translateText(item.description, langCode);
+      const gpuPassRec = !gpuTier || gpuTier >= game.recGpuTier;
+      const gpuPassMin = !gpuTier || gpuTier >= game.minGpuTier;
+      const ramPassRec = !ramTier || ramTier >= game.recRam;
+      const ramPassMin = !ramTier || ramTier >= game.minRam;
+
+      if (gpuPassRec && ramPassRec) {
+        return `<span class="readiness-badge readiness-rec">${selectedLang === "en" ? "Recommended Ready" : "جاهز للمواصفات الموصى بها ✓"}</span>`;
       }
-      for (const game of UPCOMING_PC_GAMES) {
-        await translateText(game.genre, langCode);
+      if (gpuPassMin && ramPassMin) {
+        return `<span class="readiness-badge readiness-min">${selectedLang === "en" ? "Minimum Ready" : "يفي بالحد الأدنى للتشغيل"}</span>`;
       }
-      renderImmediate();
+      return `<span class="readiness-badge readiness-low">${selectedLang === "en" ? "Below Minimum" : "أقل من الحد الأدنى"}</span>`;
     }
 
-    async function loadAllNews() {
-      const langCode = selectedLang || "ar";
-      renderImmediate();
+    function renderUpcomingGames() {
+      const minLabel = getSyncString(selectedLang, "minSpecLabel");
+      const recLabel = getSyncString(selectedLang, "recSpecLabel");
+      const relLabel = getSyncString(selectedLang, "releaseDateLabel");
+      const copyLabel = getSyncString(selectedLang, "copySpecs");
 
-      const results = await Promise.allSettled(FEEDS.map(fetchSingleFeed));
-      const fetched = [];
-      results.forEach((r) => {
-        if (r.status === "fulfilled") fetched.push(...r.value);
-      });
+      upcomingGamesGrid.innerHTML = UPCOMING_PC_GAMES.map((g, idx) => {
+        const badgeHtml = evaluateReadiness(g);
+        return `
+          <article class="game-card">
+            <div class="game-top">
+              <div>
+                <h3 class="game-title">${g.title}</h3>
+                <div class="game-genre">${g.genre}</div>
+              </div>
+              <span class="release-pill">${relLabel}: ${g.releaseDate}</span>
+            </div>
+            ${badgeHtml}
+            <div class="specs-box">
+              <div>
+                <span class="spec-label">${minLabel}</span>
+                <span class="spec-val">${g.minSpecs}</span>
+              </div>
+              <div>
+                <span class="spec-label">${recLabel}</span>
+                <span class="spec-val">${g.recSpecs}</span>
+              </div>
+            </div>
+            <button type="button" class="copy-specs-btn" onclick="copyGameSpecs(${idx}, this)">${copyLabel}</button>
+          </article>
+        `;
+      }).join("");
+    }
 
-      if (fetched.length > 0) {
-        fetched.sort((a, b) => new Date(b.pubDate) - new Date(a.pubDate));
-        allArticles = fetched;
-        syncStatus.textContent = getSyncString(langCode, "syncLive");
+    window.copyGameSpecs = function (index, btnEl) {
+      const g = UPCOMING_PC_GAMES[index];
+      if (!g) return;
+      const text = `${g.title} (${g.releaseDate})\nMin: ${g.minSpecs}\nRec: ${g.recSpecs}`;
+      navigator.clipboard?.writeText(text).then(() => {
+        const prev = btnEl.textContent;
+        btnEl.textContent = getSyncString(selectedLang, "copiedSpecs");
+        setTimeout(() => {
+          btnEl.textContent = prev;
+        }, 1600);
+      }).catch(() => {});
+    };
+
+    window.toggleSaveArticle = toggleSaveArticle;
+
+    async function loadFeeds() {
+      syncStatus.textContent = "...";
+      const collected = [];
+      let liveSuccess = 0;
+
+      await Promise.all(
+        FEEDS.map(async (feed) => {
+          try {
+            const apiUrl = `https://api.rss2json.com/v1/api.json?rss_url=${encodeURIComponent(feed.url)}`;
+            const res = await fetchWithTimeout(apiUrl, 3200);
+            if (!res.ok) return;
+            const data = await res.json();
+            if (data.status === "ok" && Array.isArray(data.items) && data.items.length > 0) {
+              liveSuccess++;
+              data.items.slice(0, 4).forEach((item, i) => {
+                collected.push({
+                  id: `${feed.name}-${i}-${encodeURIComponent(item.link || item.title || i)}`,
+                  title: stripHtml(item.title || ""),
+                  description: stripHtml(item.description || item.content || "").slice(0, 165),
+                  link: item.link || "#",
+                  source: feed.name,
+                  category: feed.category,
+                  pubDate: item.pubDate || new Date().toISOString(),
+                  image: extractImage(item, feed.category)
+                });
+              });
+            }
+          } catch (_) {}
+        })
+      );
+
+      if (collected.length > 0) {
+        collected.sort((a, b) => new Date(b.pubDate) - new Date(a.pubDate));
+        allArticles = collected;
+        syncStatus.textContent = getSyncString(selectedLang, "syncLive");
       } else {
-        allArticles = FALLBACK_NEWS;
-        syncStatus.textContent = getSyncString(langCode, "syncFallback");
+        allArticles = [...FALLBACK_NEWS];
+        syncStatus.textContent = getSyncString(selectedLang, "syncFallback");
       }
 
       const now = new Date();
-      lastUpdated.textContent = now.toLocaleTimeString(langCode, { hour: "2-digit", minute: "2-digit" });
-      renderImmediate();
-      translateVisibleInBackground();
+      lastUpdated.textContent = now.toTimeString().slice(0, 5);
+      await renderNews();
     }
 
-    document.querySelectorAll("[data-filter]").forEach((btn) => {
-      btn.addEventListener("click", () => {
-        currentFilter = btn.dataset.filter;
-        document.querySelectorAll("[data-filter]").forEach((b) => {
-          b.classList.toggle("active", b.dataset.filter === currentFilter);
-        });
-        renderImmediate();
+    function setFilter(filter) {
+      onlySaved = false;
+      savedFilterBtn.classList.remove("active-toggle");
+      currentFilter = filter;
+      document.querySelectorAll("button[data-filter]").forEach((btn) => {
+        btn.classList.toggle("active", btn.dataset.filter === filter);
       });
+      renderNews();
+    }
+
+    document.querySelectorAll("button[data-filter]").forEach((btn) => {
+      btn.addEventListener("click", () => setFilter(btn.dataset.filter));
+    });
+
+    savedFilterBtn.addEventListener("click", () => {
+      onlySaved = !onlySaved;
+      savedFilterBtn.classList.toggle("active-toggle", onlySaved);
+      if (onlySaved) {
+        document.querySelectorAll("button[data-filter]").forEach((b) => b.classList.remove("active"));
+      } else {
+        document.querySelectorAll(`button[data-filter="${currentFilter}"]`).forEach((b) => b.classList.add("active"));
+      }
+      renderNews();
     });
 
     searchInput.addEventListener("input", (e) => {
       searchQuery = e.target.value;
-      renderImmediate();
+      renderNews();
     });
 
-    refreshBtn.addEventListener("click", loadAllNews);
+    refreshBtn.addEventListener("click", () => {
+      loadFeeds();
+    });
+
+    gpuTierSelect.addEventListener("change", renderUpcomingGames);
+    ramTierSelect.addEventListener("change", renderUpcomingGames);
+    resetCheckerBtn.addEventListener("click", () => {
+      gpuTierSelect.value = "0";
+      ramTierSelect.value = "0";
+      renderUpcomingGames();
+    });
+
+    changeLangBtn.addEventListener("click", () => {
+      populateLanguageSelect(langSearchInput.value);
+      langModal.classList.add("open");
+    });
 
     langSearchInput.addEventListener("input", (e) => {
       populateLanguageSelect(e.target.value);
     });
 
-    changeLangBtn.addEventListener("click", () => {
-      langSearchInput.value = "";
-      populateLanguageSelect("");
-      langModal.classList.add("open");
-      langSearchInput.focus();
-    });
-
-    confirmLangBtn.addEventListener("click", () => {
-      selectedLang = modalLangSelect.value;
+    confirmLangBtn.addEventListener("click", async () => {
+      selectedLang = modalLangSelect.value || "ar";
       localStorage.setItem("pc_pulse_lang", selectedLang);
       langModal.classList.remove("open");
-      renderImmediate();
-      translateVisibleInBackground();
+      applyStaticUILanguage(selectedLang);
+      renderUpcomingGames();
+      await renderNews();
     });
 
-    populateLanguageSelect("");
-    if (!selectedLang) {
-      langModal.classList.add("open");
-    }
-    loadAllNews();
+    langModal.addEventListener("click", (e) => {
+      if (e.target === langModal) {
+        langModal.classList.remove("open");
+      }
+    });
+
+    // التهيئة الأولية
+    updateSavedBadge();
+    populateLanguageSelect();
+    applyStaticUILanguage(selectedLang);
+    renderUpcomingGames();
+    loadFeeds();
   </script>
 </body>
 </html>
