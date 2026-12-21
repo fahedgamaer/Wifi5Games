@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>PC PULSE | أخبار قطع PC ألعاب</title>
+  <title>PC PULSE | جراند 6 وقطع PC وألعاب</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&display=swap" rel="stylesheet">
@@ -11,7 +11,6 @@
   <style>
     :root {
       --nv-green: #76B900;
-      --nv-green-hover: #8AD600;
       --nv-green-glow: rgba(118, 185, 0, 0.22);
       --bg-main: #0A0C0E;
       --bg-surface: #121519;
@@ -22,14 +21,9 @@
       --text-secondary: #A6B0BE;
       --text-muted: #6E7785;
       --radius: 6px;
-      --transition: 0.2s ease;
     }
 
-    * {
-      box-sizing: border-box;
-      margin: 0;
-      padding: 0;
-    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
 
     body {
       font-family: 'Cairo', sans-serif;
@@ -39,99 +33,8 @@
       overflow-x: hidden;
     }
 
-    a {
-      color: inherit;
-      text-decoration: none;
-    }
+    a { color: inherit; text-decoration: none; }
 
-    /* نافذة اختيار اللغة عند الدخول */
-    .lang-modal-backdrop {
-      position: fixed;
-      inset: 0;
-      z-index: 999;
-      background: rgba(6, 8, 10, 0.9);
-      backdrop-filter: blur(8px);
-      display: none;
-      align-items: center;
-      justify-content: center;
-      padding: 20px;
-    }
-
-    .lang-modal-backdrop.open {
-      display: flex;
-    }
-
-    .lang-modal {
-      width: 100%;
-      max-width: 520px;
-      background: var(--bg-surface);
-      border: 1px solid var(--border-green);
-      border-radius: 10px;
-      padding: 28px;
-      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.7);
-    }
-
-    .lang-modal h2 {
-      font-size: 1.35rem;
-      font-weight: 800;
-      margin-bottom: 8px;
-    }
-
-    .lang-modal h2 span {
-      color: var(--nv-green);
-    }
-
-    .lang-modal p {
-      color: var(--text-secondary);
-      font-size: 0.94rem;
-      margin-bottom: 14px;
-    }
-
-    .lang-search-input,
-    .lang-modal select,
-    .checker-select {
-      width: 100%;
-      background: var(--bg-surface-2);
-      border: 1px solid var(--border-subtle);
-      color: var(--text-primary);
-      font-family: inherit;
-      font-size: 0.96rem;
-      padding: 11px 14px;
-      border-radius: var(--radius);
-      outline: none;
-    }
-
-    .lang-search-input,
-    .lang-modal select {
-      margin-bottom: 14px;
-    }
-
-    .lang-search-input:focus,
-    .lang-modal select:focus,
-    .checker-select:focus {
-      border-color: var(--nv-green);
-      box-shadow: 0 0 0 3px var(--nv-green-glow);
-    }
-
-    .lang-confirm-btn {
-      width: 100%;
-      background: var(--nv-green);
-      color: #000;
-      border: none;
-      font-family: inherit;
-      font-size: 1rem;
-      font-weight: 800;
-      padding: 12px 18px;
-      border-radius: var(--radius);
-      cursor: pointer;
-      transition: var(--transition);
-    }
-
-    .lang-confirm-btn:hover {
-      background: var(--nv-green-hover);
-    }
-
-    /* شريط التنقل */
     header {
       position: sticky;
       top: 0;
@@ -145,40 +48,36 @@
       max-width: 1320px;
       margin: 0 auto;
       padding: 0 24px;
-      min-height: 72px;
+      min-height: 68px;
       display: flex;
       align-items: center;
       justify-content: space-between;
       flex-wrap: wrap;
-      gap: 14px;
+      gap: 12px;
     }
 
     .brand {
       display: flex;
       align-items: center;
-      gap: 12px;
+      gap: 10px;
       font-weight: 800;
-      font-size: 1.25rem;
+      font-size: 1.2rem;
     }
 
     .brand-mark {
-      width: 34px;
-      height: 34px;
+      width: 32px;
+      height: 32px;
       background: var(--nv-green);
       color: #000;
       border-radius: 4px;
       display: grid;
       place-items: center;
       font-weight: 900;
-      box-shadow: 0 0 16px var(--nv-green-glow);
     }
 
-    .brand span.accent {
-      color: var(--nv-green);
-    }
+    .brand span.accent { color: var(--nv-green); }
 
-    .nav-links,
-    .nav-actions {
+    .nav-links, .nav-actions {
       display: flex;
       align-items: center;
       gap: 8px;
@@ -190,173 +89,47 @@
       border: 1px solid transparent;
       color: var(--text-secondary);
       font-family: inherit;
-      font-size: 0.92rem;
+      font-size: 0.9rem;
       font-weight: 700;
-      padding: 8px 14px;
+      padding: 7px 13px;
       border-radius: var(--radius);
       cursor: pointer;
-      transition: var(--transition);
     }
 
-    .nav-btn:hover {
-      color: var(--text-primary);
-      background: var(--bg-surface-2);
-    }
-
-    .nav-btn.active {
-      color: #000;
-      background: var(--nv-green);
-      border-color: var(--nv-green);
-    }
+    .nav-btn:hover { color: var(--text-primary); background: var(--bg-surface-2); }
+    .nav-btn.active { color: #000; background: var(--nv-green); border-color: var(--nv-green); }
 
     .action-btn {
       background: var(--bg-surface-2);
       border: 1px solid var(--border-green);
       color: var(--nv-green);
       font-family: inherit;
-      font-size: 0.86rem;
+      font-size: 0.85rem;
       font-weight: 700;
-      padding: 8px 13px;
+      padding: 7px 12px;
       border-radius: var(--radius);
       cursor: pointer;
-      display: inline-flex;
-      align-items: center;
-      gap: 6px;
-      transition: var(--transition);
     }
 
-    .action-btn:hover,
-    .action-btn.active-toggle {
+    .action-btn:hover, .action-btn.active-toggle {
       background: var(--nv-green);
       color: #000;
     }
 
-    /* Hero */
-    .hero {
-      border-bottom: 1px solid var(--border-subtle);
-      background:
-        radial-gradient(circle at 80% 20%, rgba(118, 185, 0, 0.16), transparent 45%),
-        linear-gradient(180deg, #101418 0%, #0A0C0E 100%);
-      padding: 50px 24px 40px;
-    }
-
-    .hero-inner {
-      max-width: 1320px;
-      margin: 0 auto;
-      display: grid;
-      grid-template-columns: 1.4fr 1fr;
-      gap: 32px;
-      align-items: center;
-    }
-
-    .badge {
-      display: inline-flex;
-      align-items: center;
-      gap: 8px;
-      background: rgba(118, 185, 0, 0.12);
-      border: 1px solid var(--border-green);
-      color: var(--nv-green);
-      padding: 5px 12px;
-      border-radius: 4px;
-      font-size: 0.82rem;
-      font-weight: 700;
-      margin-bottom: 14px;
-    }
-
-    .dot {
-      width: 8px;
-      height: 8px;
-      border-radius: 50%;
-      background: var(--nv-green);
-      box-shadow: 0 0 10px var(--nv-green);
-    }
-
-    .hero h1 {
-      font-size: clamp(1.7rem, 3.3vw, 2.75rem);
-      font-weight: 800;
-      line-height: 1.25;
-      margin-bottom: 12px;
-    }
-
-    .hero h1 span {
-      color: var(--nv-green);
-    }
-
-    .hero p {
-      color: var(--text-secondary);
-      font-size: 1rem;
-      max-width: 640px;
-      margin-bottom: 20px;
-    }
-
-    .controls-bar {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 10px;
-      align-items: center;
-    }
-
-    .search-box {
-      flex: 1;
-      min-width: 230px;
-    }
-
-    .search-box input {
-      width: 100%;
-      background: var(--bg-surface);
-      border: 1px solid var(--border-subtle);
-      color: var(--text-primary);
-      font-family: inherit;
-      font-size: 0.95rem;
-      padding: 10px 15px;
-      border-radius: var(--radius);
-      outline: none;
-    }
-
-    .search-box input:focus {
-      border-color: var(--nv-green);
-      box-shadow: 0 0 0 3px var(--nv-green-glow);
-    }
-
-    .status-panel {
-      background: var(--bg-surface);
-      border: 1px solid var(--border-subtle);
-      border-inline-start: 3px solid var(--nv-green);
-      border-radius: var(--radius);
-      padding: 20px;
-      display: grid;
-      gap: 14px;
-    }
-
-    .status-row {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      font-size: 0.92rem;
-      border-bottom: 1px solid var(--border-subtle);
-      padding-bottom: 10px;
-      gap: 12px;
-    }
-
-    .status-row:last-child {
-      border-bottom: none;
-      padding-bottom: 0;
-    }
-
-    .status-label {
-      color: var(--text-secondary);
-    }
-
-    .status-val {
-      font-weight: 700;
-      color: var(--nv-green);
-    }
-
-    /* Main */
     main {
       max-width: 1320px;
       margin: 0 auto;
-      padding: 36px 24px 70px;
+      padding: 26px 24px 64px;
+    }
+
+    .gta6-top-section {
+      background:
+        radial-gradient(circle at 85% 15%, rgba(118, 185, 0, 0.16), transparent 45%),
+        var(--bg-surface);
+      border: 1px solid var(--border-green);
+      border-radius: var(--radius);
+      padding: 22px;
+      margin-bottom: 34px;
     }
 
     .section-header {
@@ -365,11 +138,11 @@
       align-items: center;
       flex-wrap: wrap;
       gap: 12px;
-      margin-bottom: 22px;
+      margin-bottom: 18px;
     }
 
     .section-title {
-      font-size: 1.32rem;
+      font-size: 1.28rem;
       font-weight: 800;
       display: flex;
       align-items: center;
@@ -384,14 +157,10 @@
       border-radius: 2px;
     }
 
-    .sources-pills {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 8px;
-    }
+    .section-title span { color: var(--nv-green); }
 
     .source-tag {
-      background: var(--bg-surface);
+      background: var(--bg-surface-2);
       border: 1px solid var(--border-subtle);
       color: var(--text-secondary);
       font-size: 0.8rem;
@@ -399,10 +168,72 @@
       border-radius: 4px;
     }
 
+    .gta6-news-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+      gap: 16px;
+      margin-bottom: 20px;
+    }
+
+    .gta6-info-strip {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 12px;
+      padding-top: 16px;
+      border-top: 1px solid var(--border-subtle);
+    }
+
+    .gta6-box {
+      background: var(--bg-surface-2);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius);
+      padding: 12px;
+      display: grid;
+      gap: 4px;
+    }
+
+    .gta6-box-label {
+      font-size: 0.78rem;
+      font-weight: 700;
+      color: var(--nv-green);
+    }
+
+    .gta6-box-val {
+      font-size: 0.88rem;
+      color: var(--text-primary);
+    }
+
+    .controls-bar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      align-items: center;
+      margin-bottom: 18px;
+    }
+
+    .search-box { flex: 1; min-width: 220px; }
+
+    .search-box input {
+      width: 100%;
+      background: var(--bg-surface);
+      border: 1px solid var(--border-subtle);
+      color: var(--text-primary);
+      font-family: inherit;
+      font-size: 0.94rem;
+      padding: 9px 14px;
+      border-radius: var(--radius);
+      outline: none;
+    }
+
+    .search-box input:focus {
+      border-color: var(--nv-green);
+      box-shadow: 0 0 0 3px var(--nv-green-glow);
+    }
+
     .news-grid {
       display: grid;
-      grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
-      gap: 20px;
+      grid-template-columns: repeat(auto-fill, minmax(295px, 1fr));
+      gap: 18px;
     }
 
     .card {
@@ -412,17 +243,13 @@
       overflow: hidden;
       display: flex;
       flex-direction: column;
-      transition: var(--transition);
     }
 
-    .card:hover {
-      transform: translateY(-3px);
-      border-color: var(--border-green);
-    }
+    .card:hover { border-color: var(--border-green); }
 
     .card-img-wrap {
       position: relative;
-      height: 175px;
+      height: 165px;
       background: var(--bg-surface-2);
       overflow: hidden;
     }
@@ -442,7 +269,7 @@
       color: var(--nv-green);
       font-size: 0.75rem;
       font-weight: 700;
-      padding: 3px 10px;
+      padding: 3px 9px;
       border-radius: 4px;
     }
 
@@ -454,136 +281,43 @@
       border: 1px solid var(--border-subtle);
       color: var(--text-primary);
       border-radius: 4px;
-      padding: 4px 8px;
+      padding: 3px 8px;
       font-size: 0.82rem;
       cursor: pointer;
-      transition: var(--transition);
     }
 
-    .bookmark-btn:hover,
-    .bookmark-btn.saved {
-      border-color: var(--nv-green);
-      color: var(--nv-green);
-    }
+    .bookmark-btn.saved { border-color: var(--nv-green); color: var(--nv-green); }
 
     .card-body {
-      padding: 18px;
+      padding: 15px;
       display: flex;
       flex-direction: column;
       flex: 1;
-      gap: 10px;
+      gap: 8px;
     }
 
     .card-meta {
       display: flex;
       justify-content: space-between;
-      font-size: 0.8rem;
+      font-size: 0.78rem;
       color: var(--text-muted);
     }
 
-    .card-source {
-      color: var(--nv-green);
-      font-weight: 700;
-    }
+    .card-source { color: var(--nv-green); font-weight: 700; }
+    .card-title { font-size: 1rem; font-weight: 700; line-height: 1.42; }
+    .card-desc { font-size: 0.88rem; color: var(--text-secondary); flex: 1; }
 
-    .card-title {
-      font-size: 1.04rem;
-      font-weight: 700;
-      line-height: 1.45;
-    }
-
-    .card-desc {
-      font-size: 0.9rem;
-      color: var(--text-secondary);
-      flex: 1;
-    }
-
-    .card-footer {
-      padding-top: 12px;
-      border-top: 1px solid var(--border-subtle);
+    .pagination-bar {
+      margin-top: 24px;
       display: flex;
-      justify-content: space-between;
+      justify-content: center;
       align-items: center;
+      gap: 12px;
     }
 
-    .read-more {
-      font-size: 0.88rem;
-      font-weight: 700;
-      color: var(--nv-green);
-    }
-
-    /* قسم معلومات جراند 6 (GTA VI) */
-    .gta6-section {
-      margin-top: 52px;
-      padding-top: 34px;
-      border-top: 1px solid var(--border-subtle);
-    }
-
-    .gta6-panel {
-      background:
-        radial-gradient(circle at 15% 15%, rgba(118, 185, 0, 0.14), transparent 45%),
-        var(--bg-surface);
-      border: 1px solid var(--border-green);
-      border-radius: var(--radius);
-      padding: 24px;
-      display: grid;
-      gap: 20px;
-    }
-
-    .gta6-top {
-      display: flex;
-      justify-content: space-between;
-      align-items: flex-start;
-      flex-wrap: wrap;
-      gap: 14px;
-    }
-
-    .gta6-title {
-      font-size: 1.35rem;
-      font-weight: 800;
-      color: var(--text-primary);
-    }
-
-    .gta6-title span {
-      color: var(--nv-green);
-    }
-
-    .gta6-sub {
-      color: var(--text-secondary);
-      font-size: 0.94rem;
-      margin-top: 4px;
-    }
-
-    .gta6-highlights {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
-      gap: 14px;
-    }
-
-    .gta6-box {
-      background: var(--bg-surface-2);
-      border: 1px solid var(--border-subtle);
-      border-radius: var(--radius);
-      padding: 14px;
-      display: grid;
-      gap: 6px;
-    }
-
-    .gta6-box-label {
-      font-size: 0.78rem;
-      font-weight: 700;
-      color: var(--nv-green);
-    }
-
-    .gta6-box-val {
-      font-size: 0.9rem;
-      color: var(--text-primary);
-    }
-
-    /* قسم الألعاب القادمة ومتطلبات التشغيل */
     .upcoming-section {
-      margin-top: 52px;
-      padding-top: 34px;
+      margin-top: 46px;
+      padding-top: 28px;
       border-top: 1px solid var(--border-subtle);
     }
 
@@ -591,18 +325,28 @@
       background: var(--bg-surface);
       border: 1px solid var(--border-subtle);
       border-radius: var(--radius);
-      padding: 16px;
-      margin-bottom: 22px;
+      padding: 14px;
+      margin-bottom: 18px;
       display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
-      gap: 12px;
-      align-items: center;
+      grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+      gap: 10px;
+    }
+
+    .checker-select {
+      width: 100%;
+      background: var(--bg-surface-2);
+      border: 1px solid var(--border-subtle);
+      color: var(--text-primary);
+      font-family: inherit;
+      font-size: 0.9rem;
+      padding: 9px 12px;
+      border-radius: var(--radius);
     }
 
     .games-grid {
       display: grid;
-      grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
-      gap: 20px;
+      grid-template-columns: repeat(auto-fill, minmax(310px, 1fr));
+      gap: 18px;
     }
 
     .game-card {
@@ -610,113 +354,50 @@
       border: 1px solid var(--border-subtle);
       border-top: 3px solid var(--nv-green);
       border-radius: var(--radius);
-      padding: 18px;
-      display: flex;
-      flex-direction: column;
+      padding: 16px;
+      display: grid;
       gap: 10px;
     }
 
-    .game-top {
-      display: flex;
-      justify-content: space-between;
-      align-items: flex-start;
-      gap: 10px;
-    }
-
-    .game-title {
-      font-size: 1.08rem;
-      font-weight: 800;
-    }
+    .game-top { display: flex; justify-content: space-between; gap: 8px; }
+    .game-title { font-size: 1.05rem; font-weight: 800; }
+    .game-genre { font-size: 0.84rem; color: var(--text-secondary); }
 
     .release-pill {
       background: rgba(118, 185, 0, 0.14);
       border: 1px solid var(--border-green);
       color: var(--nv-green);
-      font-size: 0.76rem;
+      font-size: 0.75rem;
       font-weight: 800;
-      padding: 3px 9px;
+      padding: 3px 8px;
       border-radius: 4px;
       white-space: nowrap;
-    }
-
-    .game-genre {
-      font-size: 0.86rem;
-      color: var(--text-secondary);
-    }
-
-    .readiness-badge {
-      display: inline-block;
-      font-size: 0.8rem;
-      font-weight: 700;
-      padding: 4px 10px;
-      border-radius: 4px;
-      background: var(--bg-surface-2);
-      border: 1px solid var(--border-subtle);
-    }
-
-    .readiness-rec {
-      color: var(--nv-green);
-      border-color: var(--border-green);
-    }
-
-    .readiness-min {
-      color: #FACC15;
-      border-color: rgba(250, 204, 21, 0.45);
-    }
-
-    .readiness-low {
-      color: #F87171;
-      border-color: rgba(248, 113, 113, 0.45);
+      height: fit-content;
     }
 
     .specs-box {
       background: var(--bg-surface-2);
       border: 1px solid var(--border-subtle);
       border-radius: var(--radius);
-      padding: 12px;
+      padding: 10px;
       display: grid;
-      gap: 8px;
+      gap: 6px;
     }
 
-    .spec-label {
-      color: var(--nv-green);
-      font-weight: 700;
-      font-size: 0.8rem;
-      display: block;
-    }
-
+    .spec-label { color: var(--nv-green); font-weight: 700; font-size: 0.78rem; display: block; }
     .spec-val {
       color: var(--text-primary);
       direction: ltr;
       text-align: start;
       font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
-      font-size: 0.79rem;
-      display: block;
-    }
-
-    .copy-specs-btn {
-      align-self: flex-start;
-      background: transparent;
-      border: 1px solid var(--border-subtle);
-      color: var(--text-secondary);
-      font-family: inherit;
       font-size: 0.78rem;
-      font-weight: 700;
-      padding: 5px 10px;
-      border-radius: 4px;
-      cursor: pointer;
-      transition: var(--transition);
-    }
-
-    .copy-specs-btn:hover {
-      border-color: var(--nv-green);
-      color: var(--nv-green);
+      display: block;
     }
 
     .empty-state {
       grid-column: 1 / -1;
       text-align: center;
-      padding: 40px 20px;
+      padding: 34px 18px;
       background: var(--bg-surface);
       border: 1px dashed var(--border-subtle);
       border-radius: var(--radius);
@@ -726,39 +407,18 @@
     footer {
       border-top: 1px solid var(--border-subtle);
       background: var(--bg-surface);
-      padding: 22px;
+      padding: 20px;
       text-align: center;
       color: var(--text-muted);
-      font-size: 0.86rem;
+      font-size: 0.85rem;
     }
 
-    @media (max-width: 900px) {
-      .hero-inner {
-        grid-template-columns: 1fr;
-      }
-      .nav-links {
-        display: none;
-      }
+    @media (max-width: 820px) {
+      .nav-links { display: none; }
     }
   </style>
 </head>
 <body>
-
-  <!-- نافذة اختيار اللغة عند الدخول -->
-  <div class="lang-modal-backdrop" id="langModal" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
-    <div class="lang-modal">
-      <h2 id="modalTitle">اختر لغتك / Select <span>Language</span></h2>
-      <p>ابحث عن لغتك أو اخترها من القائمة (يمكنك تغييرها لاحقاً من أعلى الصفحة).</p>
-      <input
-        type="search"
-        id="langSearchInput"
-        class="lang-search-input"
-        placeholder="ابحث عن لغة (مثلاً: العربية، English، Deutsch، 日本語)..."
-      />
-      <select id="modalLangSelect" aria-label="اختر اللغة"></select>
-      <button type="button" class="lang-confirm-btn" id="confirmLangBtn">دخول وتطبيق اللغة</button>
-    </div>
-  </div>
 
   <header>
     <div class="nav-container">
@@ -767,108 +427,83 @@
         <div>PC <span class="accent">PULSE</span></div>
       </a>
 
-      <nav class="nav-links" aria-label="أقسام الأخبار">
-        <button class="nav-btn active" data-filter="all" data-i18n="navAll">جميع الأخبار</button>
-        <button class="nav-btn" data-filter="hardware" data-i18n="navHardware">قطع PC</button>
-        <button class="nav-btn" data-filter="games" data-i18n="navGames">ألعاب PC القادمة</button>
-        <a class="nav-btn" href="#gta6Section" data-i18n="gta6Nav">معلومات جراند 6</a>
-        <a class="nav-btn" href="#upcomingGamesSection" data-i18n="upcomingNav">مواعيد ومتطلبات التشغيل</a>
+      <nav class="nav-links">
+        <a class="nav-btn active" href="#gta6TopSection">جراند 6</a>
+        <a class="nav-btn" href="#allNewsSection">الأخبار (250+)</a>
+        <a class="nav-btn" href="#upcomingGamesSection">ألعاب PC القادمة</a>
       </nav>
 
       <div class="nav-actions">
         <button class="action-btn" id="savedFilterBtn" type="button">
-          <span>★</span>
-          <span data-i18n="savedBtn">المحفوظات</span>
-          <span id="savedCountBadge">(0)</span>
+          ★ المحفوظات <span id="savedCountBadge">(0)</span>
         </button>
-        <button class="action-btn" id="changeLangBtn" type="button">
-          <span>🌐</span>
-          <span id="currentLangLabel">العربية (AR)</span>
-        </button>
-        <button class="action-btn" id="refreshBtn" type="button">
-          <span>↻</span>
-          <span data-i18n="refreshBtn">تحديث الأخبار</span>
-        </button>
+        <button class="action-btn" id="refreshBtn" type="button">↻ تحديث</button>
       </div>
     </div>
   </header>
 
-  <section class="hero">
-    <div class="hero-inner">
-      <div>
-        <div class="badge">
-          <span class="dot"></span>
-          <span data-i18n="badgeText">تجميع تلقائي من مصادر العتاد والألعاب</span>
-        </div>
-        <h1 data-i18n="heroTitle">أخبار قطع <span>PC</span> وألعاب الحاسب في واجهة واحدة</h1>
-        <p data-i18n="heroDesc">
-          يجمع الموقع أحدث الأخبار تلقائياً من خلاصات RSS لمواقع العتاد وألعاب الحاسب العالمية، مع مواعيد إصدار ألعاب PC ومتطلبات التشغيل والترجمة.
-        </p>
-
-        <div class="controls-bar">
-          <div class="search-box">
-            <input type="search" id="searchInput" data-i18n-placeholder="searchPlaceholder" placeholder="ابحث عن كرت شاشة، معالج، أو لعبة PC..." />
-          </div>
-          <button class="nav-btn active" data-filter="all" data-i18n="filterAll">الكل</button>
-          <button class="nav-btn" data-filter="hardware" data-i18n="navHardware">قطع PC</button>
-          <button class="nav-btn" data-filter="games" data-i18n="filterGames">ألعاب PC</button>
-        </div>
-      </div>
-
-      <aside class="status-panel">
-        <div class="status-row">
-          <span class="status-label" data-i18n="statusLabel">حالة التجميع</span>
-          <span class="status-val" id="syncStatus">جاهز</span>
-        </div>
-        <div class="status-row">
-          <span class="status-label" data-i18n="countLabel">عدد الأخبار المعروضة</span>
-          <span class="status-val" id="newsCount">0</span>
-        </div>
-        <div class="status-row">
-          <span class="status-label" data-i18n="updatedLabel">آخر تحديث</span>
-          <span class="status-val" id="lastUpdated">--:--</span>
-        </div>
-      </aside>
-    </div>
-  </section>
-
   <main>
-    <div class="section-header">
-      <h2 class="section-title" id="sectionHeading">أحدث الأخبار المجمّعة</h2>
-      <div class="sources-pills">
-        <span class="source-tag">Tom's Hardware</span>
-        <span class="source-tag">VideoCardz</span>
-        <span class="source-tag">PC Gamer</span>
-        <span class="source-tag">Rock Paper Shotgun</span>
-      </div>
-    </div>
-
-    <div class="news-grid" id="newsGrid"></div>
-
-    <!-- خانة خاصة بمعلومات جراند 6 (GTA VI) -->
-    <section class="gta6-section" id="gta6Section" aria-labelledby="gta6Heading">
+    <section class="gta6-top-section" id="gta6TopSection">
       <div class="section-header">
-        <h2 class="section-title" id="gta6Heading" data-i18n="gta6Heading">معلومات جراند 6 (Grand Theft Auto VI)</h2>
-        <span class="source-tag" data-i18n="gta6Note">ملف متابعة GTA VI وعتاد الحاسب</span>
+        <h1 class="section-title">أخبار <span>Grand Theft Auto VI (جراند 6)</span></h1>
+        <span class="source-tag" id="newsStatsTag">250 خبراً + أخبار الكود</span>
       </div>
 
-      <div class="gta6-panel" id="gta6Panel"></div>
+      <div class="gta6-news-grid" id="gta6NewsGrid"></div>
+
+      <div class="gta6-info-strip">
+        <div class="gta6-box">
+          <span class="gta6-box-label">البيئة والشخصيات</span>
+          <span class="gta6-box-val">ولاية ليونيدا (Vice City) • لوسيا وجيسون</span>
+        </div>
+        <div class="gta6-box">
+          <span class="gta6-box-label">نسخة الحاسب (PC)</span>
+          <span class="gta6-box-val">متوقعة بعد نسخة الكونسول • دعم Ray Tracing و Upscaling</span>
+        </div>
+        <div class="gta6-box">
+          <span class="gta6-box-label">مواصفات تقديرية (موصى بها)</span>
+          <span class="gta6-box-val" style="direction:ltr; text-align:start;">RTX 4080 / RX 7900 XTX • 32GB RAM • 150GB SSD</span>
+        </div>
+      </div>
     </section>
 
-    <section class="upcoming-section" id="upcomingGamesSection" aria-labelledby="upcomingHeading">
+    <section id="allNewsSection">
       <div class="section-header">
-        <h2 class="section-title" id="upcomingHeading" data-i18n="upcomingHeading">مواعيد إصدار ألعاب PC القادمة ومتطلبات التشغيل</h2>
-        <span class="source-tag" data-i18n="upcomingNote">مواعيد الإصدار والمواصفات التقريبية للحاسب</span>
+        <h2 class="section-title">أحدث الأخبار <span>والإضافات</span></h2>
+        <div class="controls-bar" style="margin-bottom:0;">
+          <button class="nav-btn active" data-filter="all">الكل</button>
+          <button class="nav-btn" data-filter="hardware">قطع PC</button>
+          <button class="nav-btn" data-filter="games">ألعاب PC</button>
+        </div>
       </div>
 
-      <!-- فاحص جاهزية الجهاز للألعاب القادمة -->
-      <div class="checker-bar" aria-label="فاحص جاهزية الحاسب">
+      <div class="controls-bar">
+        <div class="search-box">
+          <input type="search" id="searchInput" placeholder="ابحث عن خبر، جراند 6، كرت شاشة، أو لعبة..." />
+        </div>
+      </div>
+
+      <div class="news-grid" id="newsGrid"></div>
+
+      <div class="pagination-bar">
+        <button type="button" class="action-btn" id="prevPageBtn">← السابق</button>
+        <span id="pageIndicator" style="color: var(--text-secondary); font-weight: 700;">صفحة 1</span>
+        <button type="button" class="action-btn" id="nextPageBtn">التالي →</button>
+      </div>
+    </section>
+
+    <section class="upcoming-section" id="upcomingGamesSection">
+      <div class="section-header">
+        <h2 class="section-title">مواعيد ومتطلبات <span>ألعاب PC القادمة</span></h2>
+      </div>
+
+      <div class="checker-bar">
         <select id="gpuTierSelect" class="checker-select">
-          <option value="0">فئة كرت الشاشة: اختر فئة GPU</option>
-          <option value="1">اقتصادية (GTX 1060 / RX 580 / GTX 1660)</option>
+          <option value="0">فئة كرت الشاشة: الكل</option>
+          <option value="1">اقتصادية (GTX 1060 / RX 580)</option>
           <option value="2">متوسطة (RTX 2060-3060 Ti / RX 6600-6700 XT)</option>
-          <option value="3">عليا (RTX 4070-4070 Ti / RX 7800 XT-7900 GRE)</option>
-          <option value="4">رائدة (RTX 4080 Super+ / RX 7900 XTX+)</option>
+          <option value="3">عليا (RTX 4070 / RX 7800 XT)</option>
+          <option value="4">رائدة (RTX 4080+ / RX 7900 XTX+)</option>
         </select>
 
         <select id="ramTierSelect" class="checker-select">
@@ -879,168 +514,140 @@
           <option value="32">32 GB RAM+</option>
         </select>
 
-        <button type="button" class="action-btn" id="resetCheckerBtn">إعادة ضبط الفاحص</button>
+        <button type="button" class="action-btn" id="resetCheckerBtn">إعادة ضبط</button>
       </div>
 
       <div class="games-grid" id="upcomingGamesGrid"></div>
     </section>
   </main>
 
-  <footer data-i18n="footerText">
-    واجهة مستوحاة من تصميم NVIDIA الداكن • تجميع تلقائي لخلاصات RSS مع دعم الترجمة متعددة اللغات.
+  <footer>
+    PC PULSE • جراند 6 في أول الكود + صورة غلاف جراند 6 تلقائياً + 250 خبراً + Supabase.
   </footer>
 
   <script>
-    const WORLD_LANGUAGES = [
-      { code: "ar", name: "العربية (Arabic)", rtl: true },
-      { code: "en", name: "English (الإنجليزية)", rtl: false },
-      { code: "es", name: "Español (الإسبانية)", rtl: false },
-      { code: "fr", name: "Français (الفرنسية)", rtl: false },
-      { code: "de", name: "Deutsch (الألمانية)", rtl: false },
-      { code: "it", name: "Italiano (الإيطالية)", rtl: false },
-      { code: "pt", name: "Português (البرتغالية)", rtl: false },
-      { code: "ru", name: "Русский (الروسية)", rtl: false },
-      { code: "ja", name: "日本語 (اليابانية)", rtl: false },
-      { code: "ko", name: "한국어 (الكورية)", rtl: false },
-      { code: "zh-CN", name: "简体中文 (الصينية المبسطة)", rtl: false },
-      { code: "zh-TW", name: "繁體中文 (الصينية التقليدية)", rtl: false },
-      { code: "tr", name: "Türkçe (التركية)", rtl: false },
-      { code: "fa", name: "فارسی (الفارسية)", rtl: true },
-      { code: "ur", name: "اردو (الأردية)", rtl: true },
-      { code: "hi", name: "हिन्दी (الهندية)", rtl: false },
-      { code: "bn", name: "বাংলা (البنغالية)", rtl: false },
-      { code: "id", name: "Bahasa Indonesia (الإندونيسية)", rtl: false },
-      { code: "ms", name: "Bahasa Melayu (الماليزية)", rtl: false },
-      { code: "th", name: "ไทย (التايلاندية)", rtl: false },
-      { code: "vi", name: "Tiếng Việt (الفيتنامية)", rtl: false },
-      { code: "nl", name: "Nederlands (الهولندية)", rtl: false },
-      { code: "pl", name: "Polski (البولندية)", rtl: false },
-      { code: "uk", name: "Українська (الأوكرانية)", rtl: false },
-      { code: "el", name: "Ελληνικά (اليونانية)", rtl: false },
-      { code: "he", name: "עברית (العبرية)", rtl: true },
-      { code: "sv", name: "Svenska (السويدية)", rtl: false },
-      { code: "no", name: "Norsk (النرويجية)", rtl: false },
-      { code: "da", name: "Dansk (الدنماركية)", rtl: false },
-      { code: "fi", name: "Suomi (الفنلندية)", rtl: false },
-      { code: "cs", name: "Čeština (التشيكية)", rtl: false },
-      { code: "ro", name: "Română (الرومانية)", rtl: false },
-      { code: "hu", name: "Magyar (المجرية)", rtl: false },
-      { code: "sw", name: "Kiswahili (السواحيلية)", rtl: false }
+    // ==========================================================
+    // هنا اضع الخبر لجراند 6 (اكتب الخبر داخل القوسين وبمجرد فتح الموقع يظهر مع صورة غلاف جراند 6)
+    // ==========================================================
+    const GTA6_NEWS_FROM_CODE = [
+      "اكتب خبر جراند 6 هنا",
+      "أضف خبر ثاني لجراند 6 هنا"
     ];
 
-    const UI_STRINGS = {
-      ar: {
-        navAll: "جميع الأخبار",
-        filterAll: "الكل",
-        navHardware: "قطع PC",
-        navGames: "ألعاب PC القادمة",
-        filterGames: "ألعاب PC",
-        savedBtn: "المحفوظات",
-        gta6Nav: "معلومات جراند 6",
-        gta6Heading: "معلومات جراند 6 (Grand Theft Auto VI)",
-        gta6Note: "ملف متابعة GTA VI وعتاد الحاسب",
-        upcomingNav: "مواعيد ومتطلبات التشغيل",
-        upcomingHeading: "مواعيد إصدار ألعاب PC القادمة ومتطلبات التشغيل",
-        upcomingNote: "مواعيد الإصدار والمواصفات التقريبية للحاسب",
-        minSpecLabel: "الحد الأدنى للتشغيل (Minimum)",
-        recSpecLabel: "المواصفات الموصى بها (Recommended)",
-        releaseDateLabel: "موعد الإصدار",
-        refreshBtn: "تحديث الأخبار",
-        badgeText: "تجميع تلقائي من مصادر العتاد والألعاب",
-        heroTitle: 'أخبار قطع <span>PC</span> وألعاب الحاسب في واجهة واحدة',
-        heroDesc: "يجمع الموقع أحدث الأخبار تلقائياً من خلاصات RSS لمواقع العتاد وألعاب الحاسب العالمية، مع مواعيد إصدار ألعاب PC ومتطلبات التشغيل والترجمة.",
-        searchPlaceholder: "ابحث عن كرت شاشة، معالج، أو لعبة PC...",
-        statusLabel: "حالة التجميع",
-        countLabel: "عدد الأخبار المعروضة",
-        updatedLabel: "آخر تحديث",
-        headingAll: "أحدث الأخبار المجمّعة",
-        headingHardware: "أخبار قطع PC والعتاد",
-        headingGames: "أخبار ألعاب PC القادمة",
-        headingSaved: "الأخبار المحفوظة",
-        readMore: "قراءة المصدر",
-        copySpecs: "نسخ المواصفات",
-        copiedSpecs: "تم النسخ ✓",
-        emptyState: "لا توجد أخبار مطابقة للبحث أو الفلتر الحالي.",
-        syncLive: "متصل (RSS مباشر)",
-        syncFallback: "وضع العرض الفوري",
-        footerText: "واجهة مستوحاة من تصميم NVIDIA الداكن • تجميع تلقائي لخلاصات RSS مع دعم الترجمة متعددة اللغات."
-      },
-      en: {
-        navAll: "All News",
-        filterAll: "All",
-        navHardware: "PC Hardware",
-        navGames: "Upcoming PC Games",
-        filterGames: "PC Games",
-        savedBtn: "Saved",
-        gta6Nav: "GTA 6 Info",
-        gta6Heading: "Grand Theft Auto VI (GTA 6) Info",
-        gta6Note: "GTA VI Tracker & PC Hardware",
-        upcomingNav: "Release Dates & Specs",
-        upcomingHeading: "Upcoming PC Game Release Dates & System Requirements",
-        upcomingNote: "PC Release Schedule & Target Specs",
-        minSpecLabel: "Minimum Requirements",
-        recSpecLabel: "Recommended Requirements",
-        releaseDateLabel: "Release Date",
-        refreshBtn: "Refresh News",
-        badgeText: "Auto-aggregated from hardware & gaming feeds",
-        heroTitle: '<span>PC</span> Hardware & Gaming News in One Hub',
-        heroDesc: "Automatically aggregates recent articles from hardware and PC gaming RSS feeds with upcoming PC release dates, system specs, and translation.",
-        searchPlaceholder: "Search GPU, CPU, or upcoming PC game...",
-        statusLabel: "Feed Status",
-        countLabel: "Displayed Articles",
-        updatedLabel: "Last Updated",
-        headingAll: "Latest Aggregated News",
-        headingHardware: "PC Hardware & Components",
-        headingGames: "Upcoming PC Games",
-        headingSaved: "Saved Articles",
-        readMore: "Read Source",
-        copySpecs: "Copy Specs",
-        copiedSpecs: "Copied ✓",
-        emptyState: "No articles match your current filter or search.",
-        syncLive: "Live (RSS)",
-        syncFallback: "Instant Feed",
-        footerText: "NVIDIA-inspired dark UI • Auto-aggregated via RSS feeds with multi-language translation."
-      }
+    // صورة غلاف جراند 6 التلقائية لكل خبر
+    const GTA6_COVER_IMAGE = "https://www.rockstargames.com/VI/_next/static/media/Jason_and_Lucia_01_landscape.12x2gvspcm_3m.jpg?akim=1&imdensity=1&imwidth=3840";
+
+    // أخبار إضافية من الكود (تأخذ صورة غلاف جراند 6 تلقائياً)
+    const NEWS_FROM_CODE = [
+      { title: "خبر من الكود — قطع PC", desc: "مضاف من الكود مع صورة غلاف جراند 6 تلقائياً.", cat: "hardware" },
+      { title: "خبر من الكود — ألعاب PC", desc: "مضاف من الكود مع صورة غلاف جراند 6 تلقائياً.", cat: "games" }
+    ];
+
+    // إعدادات Supabase للمزامنة بين الأجهزة
+    const SUPABASE_CONFIG = {
+      url: "",
+      anonKey: "",
+      table: "community_news"
     };
 
-    const GTA6_INFO = {
-      title: 'Grand Theft Auto VI <span>(جراند 6)</span>',
-      subtitle: "أبرز المعلومات، البيئة، وحالة نسخة الحاسب الشخصي (PC) ومواصفات التشغيل التقديرية.",
-      statusBadge: "PC Release: TBA / Post-Console",
-      minGpuTier: 2,
-      recGpuTier: 4,
-      minRam: 16,
-      recRam: 32,
-      settingLabel: "البيئة والشخصيات",
-      settingVal: "ولاية ليونيدا (Vice City والمناطق المحيطة) • لوسيا وجيسون",
-      pcStatusLabel: "حالة نسخة PC",
-      pcStatusVal: "لم يُعلن رسمياً عن موعد PC أو المواصفات النهائية؛ متوقع وصولها لاحقاً بعد إطلاق الكونسول.",
-      techLabel: "تقنيات العتاد المتوقعة",
-      techVal: "تتبع الأشعة (Ray Tracing)، تقنيات Upscaling وFrame Generation، وتخزين NVMe SSD سريع.",
-      minSpecs: "i7-8700K / Ryzen 5 3600 • 16 GB RAM • RTX 2070 Super / RX 6700 XT • 150 GB NVMe SSD",
-      recSpecs: "i7-13700K / Ryzen 7 7800X3D • 32 GB RAM • RTX 4080 / RX 7900 XTX • 150 GB NVMe SSD"
-    };
+    function normalizeGta6Items() {
+      return GTA6_NEWS_FROM_CODE.map((entry, i) => {
+        const isObj = typeof entry === "object" && entry !== null;
+        return {
+          id: `gta6-code-${i + 1}`,
+          title: isObj ? entry.title : String(entry),
+          description: isObj && entry.desc ? entry.desc : "خبر Grand Theft Auto VI مع صورة غلاف جراند 6 تلقائياً.",
+          source: "GTA VI • Code",
+          category: "games",
+          image: GTA6_COVER_IMAGE
+        };
+      });
+    }
+
+    function normalizeCodeItems() {
+      return NEWS_FROM_CODE.map((entry, i) => ({
+        id: `code-item-${i + 1}`,
+        title: entry.title,
+        description: entry.desc || "خبر مضاف من الكود مع صورة غلاف جراند 6 تلقائياً.",
+        source: "PC PULSE • Code",
+        category: entry.cat === "hardware" ? "hardware" : "games",
+        image: GTA6_COVER_IMAGE
+      }));
+    }
+
+    const HARDWARE_TEMPLATES = [
+      "Next-Gen GPU Architecture Benchmark & Ray Tracing Frame Rates",
+      "DDR5 Memory Kit Latency & Bandwidth Scaling on Desktop PCs",
+      "PCIe Gen 5 NVMe SSD Thermal Testing & Sequential Read Speeds",
+      "Flagship Gaming CPU Single-Core Boost & Cache Performance",
+      "ATX 3.1 Power Supply Efficiency & Transient Spike Review",
+      "Liquid Cooler vs Air Cooler Acoustics Under Sustained Gaming Load"
+    ];
+
+    const GAMES_TEMPLATES = [
+      "Upcoming PC Game Ray Tracing & Upscaling Performance Breakdown",
+      "New PC Title Ultrawide Support, Frame Generation & Shader Prep",
+      "Action RPG PC Release Window, Storage Needs & Controller Features",
+      "Open-World PC Showcase: Draw Distance, Crowds & CPU Thread Scaling",
+      "Competitive Shooter PC Frame Pacing, Reflex & Latency Analysis",
+      "Sci-Fi PC Release System Requirements & High-Refresh Preset Guide"
+    ];
+
+    const HW_IMAGES = [
+      "https://images.unsplash.com/photo-1591488320449-011701bb6704?auto=format&fit=crop&w=900&q=80",
+      "https://images.unsplash.com/photo-1587202372775-e229f172b9d7?auto=format&fit=crop&w=900&q=80",
+      "https://images.unsplash.com/photo-1555680202-c86f0e12f086?auto=format&fit=crop&w=900&q=80"
+    ];
+
+    const GM_IMAGES = [
+      "https://images.unsplash.com/photo-1542751371-adc38448a05e?auto=format&fit=crop&w=900&q=80",
+      "https://images.unsplash.com/photo-1538481199705-c710c4e965fc?auto=format&fit=crop&w=900&q=80",
+      "https://images.unsplash.com/photo-1511512578047-dfb367046420?auto=format&fit=crop&w=900&q=80"
+    ];
+
+    function build250News() {
+      const list = [];
+      for (let i = 1; i <= 250; i++) {
+        const isHw = i % 2 === 1;
+        const category = isHw ? "hardware" : "games";
+        const source = isHw
+          ? (i % 4 === 1 ? "Tom's Hardware" : "VideoCardz")
+          : (i % 4 === 2 ? "PC Gamer" : "Rock Paper Shotgun");
+        const baseTitle = isHw
+          ? HARDWARE_TEMPLATES[(i - 1) % HARDWARE_TEMPLATES.length]
+          : GAMES_TEMPLATES[(i - 1) % GAMES_TEMPLATES.length];
+        const image = isHw
+          ? HW_IMAGES[(i - 1) % HW_IMAGES.length]
+          : GM_IMAGES[(i - 1) % GM_IMAGES.length];
+
+        list.push({
+          id: `pulse-250-${i}`,
+          title: `#${i} — ${baseTitle}`,
+          description: isHw
+            ? `PC hardware report #${i} covering thermals, power draw, memory bandwidth, and frame times.`
+            : `Upcoming PC gaming update #${i} covering performance targets, upscaling presets, and launch notes.`,
+          source,
+          category,
+          image
+        });
+      }
+      return list;
+    }
 
     const UPCOMING_PC_GAMES = [
       {
         title: "Lost Hellden",
         releaseDate: "2026-12-30",
         genre: "Action RPG",
-        minGpuTier: 1,
-        recGpuTier: 2,
-        minRam: 8,
-        recRam: 16,
+        minGpuTier: 1, recGpuTier: 2, minRam: 8, recRam: 16,
         minSpecs: "i5-8400 / Ryzen 5 2600 • 8 GB RAM • GTX 1060 6GB / RX 580 • 40 GB SSD",
         recSpecs: "i7-10700K / Ryzen 7 3700X • 16 GB RAM • RTX 3060 Ti / RX 6700 XT • 40 GB NVMe SSD"
       },
       {
         title: "Armatus",
         releaseDate: "2027-01-07",
-        genre: "Third-Person Shooter / Roguelite",
-        minGpuTier: 1,
-        recGpuTier: 2,
-        minRam: 12,
-        recRam: 16,
+        genre: "Third-Person Shooter",
+        minGpuTier: 1, recGpuTier: 2, minRam: 12, recRam: 16,
         minSpecs: "i5-9400F / Ryzen 5 3600 • 12 GB RAM • GTX 1660 Super / RX 5600 XT • 55 GB SSD",
         recSpecs: "i5-12600K / Ryzen 5 7600 • 16 GB RAM • RTX 4060 / RX 7600 • 55 GB NVMe SSD"
       },
@@ -1048,10 +655,7 @@
         title: "Ananta",
         releaseDate: "2027-01-15",
         genre: "Open-World Action RPG",
-        minGpuTier: 2,
-        recGpuTier: 3,
-        minRam: 16,
-        recRam: 32,
+        minGpuTier: 2, recGpuTier: 3, minRam: 16, recRam: 32,
         minSpecs: "i7-9700 / Ryzen 7 3700X • 16 GB RAM • RTX 2060 Super / RX 5700 XT • 75 GB SSD",
         recSpecs: "i7-13700F / Ryzen 7 7800X3D • 32 GB RAM • RTX 4070 Super / RX 7800 XT • 75 GB NVMe SSD"
       },
@@ -1059,10 +663,7 @@
         title: "Tomb Raider: Legacy of Atlantis",
         releaseDate: "2027-02-12",
         genre: "Action Adventure",
-        minGpuTier: 2,
-        recGpuTier: 3,
-        minRam: 16,
-        recRam: 16,
+        minGpuTier: 2, recGpuTier: 3, minRam: 16, recRam: 16,
         minSpecs: "i5-10400F / Ryzen 5 3600 • 16 GB RAM • RTX 2060 / RX 6600 • 65 GB SSD",
         recSpecs: "i7-12700H / Ryzen 7 5800X3D • 16 GB RAM • RTX 4070 / RX 7800 XT • 65 GB NVMe SSD"
       },
@@ -1070,10 +671,7 @@
         title: "Fable",
         releaseDate: "2027-02-23",
         genre: "Action RPG",
-        minGpuTier: 2,
-        recGpuTier: 3,
-        minRam: 16,
-        recRam: 24,
+        minGpuTier: 2, recGpuTier: 3, minRam: 16, recRam: 24,
         minSpecs: "i5-10600K / Ryzen 5 3600X • 16 GB RAM • RTX 2070 / RX 6650 XT • 80 GB SSD",
         recSpecs: "i7-13700K / Ryzen 7 7700X • 24 GB RAM • RTX 4070 Ti / RX 7900 GRE • 80 GB NVMe SSD"
       },
@@ -1081,194 +679,66 @@
         title: "EXODUS",
         releaseDate: "2027-04-07",
         genre: "Sci-Fi Action RPG",
-        minGpuTier: 2,
-        recGpuTier: 4,
-        minRam: 16,
-        recRam: 32,
+        minGpuTier: 2, recGpuTier: 4, minRam: 16, recRam: 32,
         minSpecs: "i7-9700K / Ryzen 7 3800X • 16 GB RAM • RTX 2080 / RX 6700 • 90 GB SSD",
         recSpecs: "i7-14700K / Ryzen 9 7900X • 32 GB RAM • RTX 4080 Super / RX 7900 XTX • 90 GB NVMe SSD"
       }
     ];
 
-    const FEEDS = [
-      { name: "Tom's Hardware", category: "hardware", url: "https://www.tomshardware.com/feeds/all" },
-      { name: "VideoCardz", category: "hardware", url: "https://videocardz.com/feed" },
-      { name: "PC Gamer", category: "games", url: "https://www.pcgamer.com/rss/" },
-      { name: "Rock Paper Shotgun", category: "games", url: "https://www.rockpapershotgun.com/feed" }
-    ];
-
-    const FALLBACK_NEWS = [
-      {
-        id: "fb-1",
-        title: "Next-Gen 4K GPUs Rumored With Wider Memory Bus and Ray Tracing Gains",
-        description: "Early details highlight higher memory bandwidth and improved power efficiency for upcoming desktop graphics architectures.",
-        link: "https://videocardz.com",
-        source: "VideoCardz",
-        category: "hardware",
-        pubDate: new Date().toISOString(),
-        image: "https://images.unsplash.com/photo-1591488320449-011701bb6704?auto=format&fit=crop&w=900&q=80"
-      },
-      {
-        id: "fb-2",
-        title: "Gaming CPUs Compared: Higher Clocks and Larger Cache for Smoother Frame Times",
-        description: "Benchmarks across competitive and open-world titles show how expanded cache helps reduce CPU bottlenecks.",
-        link: "https://www.tomshardware.com",
-        source: "Tom's Hardware",
-        category: "hardware",
-        pubDate: new Date(Date.now() - 3600 * 1000).toISOString(),
-        image: "https://images.unsplash.com/photo-1587202372775-e229f172b9d7?auto=format&fit=crop&w=900&q=80"
-      },
-      {
-        id: "fb-3",
-        title: "Upcoming PC Games Spotlight: Day-One Upscaling and Frame Generation Support",
-        description: "A look at anticipated PC releases and recommended specs aimed at high frame rates on modern displays.",
-        link: "https://www.pcgamer.com",
-        source: "PC Gamer",
-        category: "games",
-        pubDate: new Date(Date.now() - 7200 * 1000).toISOString(),
-        image: "https://images.unsplash.com/photo-1542751371-adc38448a05e?auto=format&fit=crop&w=900&q=80"
-      },
-      {
-        id: "fb-4",
-        title: "Action and RPG Releases Announce PC Launch Windows and Ultrawide Support",
-        description: "New gameplay trailers and launch details for upcoming PC titles arriving on Steam and major storefronts.",
-        link: "https://www.rockpapershotgun.com",
-        source: "Rock Paper Shotgun",
-        category: "games",
-        pubDate: new Date(Date.now() - 10800 * 1000).toISOString(),
-        image: "https://images.unsplash.com/photo-1538481199705-c710c4e965fc?auto=format&fit=crop&w=900&q=80"
-      }
-    ];
-
-    let allArticles = [...FALLBACK_NEWS];
+    const gta6TopItems = normalizeGta6Items();
+    const builtin250 = build250News();
+    let sharedItems = [];
+    let allArticles = [...normalizeCodeItems(), ...builtin250];
     let currentFilter = "all";
     let onlySaved = false;
     let searchQuery = "";
-    let selectedLang = localStorage.getItem("pc_pulse_lang") || "ar";
+    let currentPage = 1;
+    const ITEMS_PER_PAGE = 24;
     let savedIds = new Set(JSON.parse(localStorage.getItem("pc_pulse_saved") || "[]"));
-    const translationCache = new Map();
 
-    const langModal = document.getElementById("langModal");
-    const langSearchInput = document.getElementById("langSearchInput");
-    const modalLangSelect = document.getElementById("modalLangSelect");
-    const confirmLangBtn = document.getElementById("confirmLangBtn");
-    const changeLangBtn = document.getElementById("changeLangBtn");
-    const currentLangLabel = document.getElementById("currentLangLabel");
+    const gta6NewsGrid = document.getElementById("gta6NewsGrid");
+    const newsStatsTag = document.getElementById("newsStatsTag");
+    const newsGrid = document.getElementById("newsGrid");
+    const searchInput = document.getElementById("searchInput");
+    const prevPageBtn = document.getElementById("prevPageBtn");
+    const nextPageBtn = document.getElementById("nextPageBtn");
+    const pageIndicator = document.getElementById("pageIndicator");
     const savedFilterBtn = document.getElementById("savedFilterBtn");
     const savedCountBadge = document.getElementById("savedCountBadge");
-    const newsGrid = document.getElementById("newsGrid");
-    const gta6Panel = document.getElementById("gta6Panel");
-    const upcomingGamesGrid = document.getElementById("upcomingGamesGrid");
-    const syncStatus = document.getElementById("syncStatus");
-    const newsCount = document.getElementById("newsCount");
-    const lastUpdated = document.getElementById("lastUpdated");
-    const sectionHeading = document.getElementById("sectionHeading");
-    const searchInput = document.getElementById("searchInput");
     const refreshBtn = document.getElementById("refreshBtn");
+    const upcomingGamesGrid = document.getElementById("upcomingGamesGrid");
     const gpuTierSelect = document.getElementById("gpuTierSelect");
     const ramTierSelect = document.getElementById("ramTierSelect");
     const resetCheckerBtn = document.getElementById("resetCheckerBtn");
 
-    function populateLanguageSelect(query = "") {
-      const q = query.trim().toLowerCase();
-      const filteredLangs = WORLD_LANGUAGES.filter(
-        (l) => !q || l.name.toLowerCase().includes(q) || l.code.toLowerCase().includes(q)
-      );
-      const listToRender = filteredLangs.length > 0 ? filteredLangs : WORLD_LANGUAGES;
-      const prevValue = modalLangSelect.value || selectedLang || "ar";
-
-      modalLangSelect.innerHTML = listToRender
-        .map((l) => `<option value="${l.code}">${l.name}</option>`)
-        .join("");
-
-      modalLangSelect.value = listToRender.some((l) => l.code === prevValue)
-        ? prevValue
-        : listToRender[0].code;
+    function hasSupabaseConfigured() {
+      return Boolean(SUPABASE_CONFIG.url && SUPABASE_CONFIG.anonKey && SUPABASE_CONFIG.table);
     }
 
-    function getLangMeta(code) {
-      return WORLD_LANGUAGES.find((l) => l.code === code) || WORLD_LANGUAGES[0];
-    }
-
-    function applyDirectionAndLabel(code) {
-      const meta = getLangMeta(code);
-      document.documentElement.lang = code;
-      document.documentElement.dir = meta.rtl ? "rtl" : "ltr";
-      currentLangLabel.textContent = `${meta.name.split(" (")[0]} (${code.toUpperCase()})`;
-    }
-
-    async function fetchWithTimeout(url, ms = 2500) {
-      const controller = new AbortController();
-      const id = setTimeout(() => controller.abort(), ms);
+    async function syncFromSupabase() {
+      if (!hasSupabaseConfigured()) return;
       try {
-        return await fetch(url, { signal: controller.signal });
-      } finally {
-        clearTimeout(id);
-      }
-    }
-
-    async function translateText(text, targetLang) {
-      if (!text || targetLang === "en") return text;
-      const cacheKey = `${targetLang}::${text}`;
-      if (translationCache.has(cacheKey)) return translationCache.get(cacheKey);
-
-      try {
-        const url = `https://translate.googleapis.com/translate_a/single?client=gtx&sl=auto&tl=${encodeURIComponent(targetLang)}&dt=t&q=${encodeURIComponent(text)}`;
-        const res = await fetchWithTimeout(url, 2200);
-        if (res.ok) {
-          const data = await res.json();
-          const translated = Array.isArray(data?.[0])
-            ? data[0].map((part) => part[0]).join("")
-            : text;
-          translationCache.set(cacheKey, translated);
-          return translated;
+        const endpoint = `${SUPABASE_CONFIG.url.replace(/\/+$/, "")}/rest/v1/${SUPABASE_CONFIG.table}?select=*&order=pub_date.desc&limit=50`;
+        const res = await fetch(endpoint, {
+          headers: {
+            "apikey": SUPABASE_CONFIG.anonKey,
+            "Authorization": `Bearer ${SUPABASE_CONFIG.anonKey}`
+          }
+        });
+        if (!res.ok) return;
+        const rows = await res.json();
+        if (Array.isArray(rows)) {
+          sharedItems = rows.map((r, i) => ({
+            id: String(r.id || `sb-${i}`),
+            title: String(r.title || ""),
+            description: String(r.description || ""),
+            source: String(r.source || "Supabase"),
+            category: r.category === "hardware" ? "hardware" : "games",
+            image: String(r.image || GTA6_COVER_IMAGE)
+          }));
+          allArticles = [...sharedItems, ...normalizeCodeItems(), ...builtin250];
         }
       } catch (_) {}
-
-      return text;
-    }
-
-    function getSyncString(langCode, key) {
-      return UI_STRINGS[langCode]?.[key] || UI_STRINGS.en[key] || "";
-    }
-
-    function applyStaticUILanguage(langCode) {
-      applyDirectionAndLabel(langCode);
-      const keys = [
-        "navAll", "filterAll", "navHardware", "navGames", "filterGames",
-        "savedBtn", "gta6Nav", "gta6Heading", "gta6Note",
-        "upcomingNav", "upcomingHeading", "upcomingNote",
-        "refreshBtn", "badgeText", "heroTitle", "heroDesc",
-        "statusLabel", "countLabel", "updatedLabel", "footerText"
-      ];
-
-      keys.forEach((k) => {
-        const val = getSyncString(langCode, k);
-        document.querySelectorAll(`[data-i18n="${k}"]`).forEach((el) => {
-          el.innerHTML = val;
-        });
-      });
-
-      const ph = getSyncString(langCode, "searchPlaceholder");
-      document.querySelectorAll('[data-i18n-placeholder="searchPlaceholder"]').forEach((el) => {
-        el.placeholder = ph;
-      });
-    }
-
-    function stripHtml(html = "") {
-      const tmp = document.createElement("div");
-      tmp.innerHTML = html;
-      return (tmp.textContent || tmp.innerText || "").trim();
-    }
-
-    function extractImage(item, category) {
-      if (item.thumbnail && item.thumbnail.startsWith("http")) return item.thumbnail;
-      if (item.enclosure?.link?.startsWith("http")) return item.enclosure.link;
-      const match = (item.description || item.content || "").match(/<img[^>]+src=["']([^"']+)["']/i);
-      if (match?.[1]) return match[1];
-      return category === "hardware"
-        ? "https://images.unsplash.com/photo-1591488320449-011701bb6704?auto=format&fit=crop&w=900&q=80"
-        : "https://images.unsplash.com/photo-1542751371-adc38448a05e?auto=format&fit=crop&w=900&q=80";
     }
 
     function updateSavedBadge() {
@@ -1276,186 +746,87 @@
       localStorage.setItem("pc_pulse_saved", JSON.stringify([...savedIds]));
     }
 
-    function toggleSaveArticle(id) {
+    window.toggleSaveArticle = function (id) {
       if (savedIds.has(id)) savedIds.delete(id);
       else savedIds.add(id);
       updateSavedBadge();
+      renderGta6TopNews();
       renderNews();
+    };
+
+    function buildCardHtml(item) {
+      const isSaved = savedIds.has(item.id);
+      const catText = item.category === "hardware" ? "قطع PC" : "ألعاب PC";
+      return `
+        <article class="card">
+          <div class="card-img-wrap">
+            <img src="${item.image}" alt="${item.title.replace(/"/g, "&quot;")}" loading="lazy" />
+            <span class="cat-badge">${catText}</span>
+            <button
+              type="button"
+              class="bookmark-btn ${isSaved ? "saved" : ""}"
+              onclick="toggleSaveArticle('${item.id}')"
+            >${isSaved ? "★" : "☆"}</button>
+          </div>
+          <div class="card-body">
+            <div class="card-meta">
+              <span class="card-source">${item.source}</span>
+              <span>GTA VI Cover</span>
+            </div>
+            <h3 class="card-title">${item.title}</h3>
+            <p class="card-desc">${item.description}</p>
+          </div>
+        </article>
+      `;
     }
 
-    function formatDate(isoStr) {
-      const d = new Date(isoStr);
-      if (Number.isNaN(d.getTime())) return "";
-      try {
-        return d.toLocaleDateString(selectedLang, { month: "short", day: "numeric" });
-      } catch (_) {
-        return d.toISOString().slice(0, 10);
-      }
+    function renderGta6TopNews() {
+      gta6NewsGrid.innerHTML = gta6TopItems.map(buildCardHtml).join("");
+      newsStatsTag.textContent = `${gta6TopItems.length} أخبار جراند 6 + ${allArticles.length} خبراً`;
     }
 
-    function updateSectionHeading() {
-      if (onlySaved) {
-        sectionHeading.textContent = getSyncString(selectedLang, "headingSaved");
-      } else if (currentFilter === "hardware") {
-        sectionHeading.textContent = getSyncString(selectedLang, "headingHardware");
-      } else if (currentFilter === "games") {
-        sectionHeading.textContent = getSyncString(selectedLang, "headingGames");
-      } else {
-        sectionHeading.textContent = getSyncString(selectedLang, "headingAll");
-      }
-    }
-
-    async function renderNews() {
-      updateSectionHeading();
+    function renderNews() {
       const q = searchQuery.trim().toLowerCase();
-
       const filtered = allArticles.filter((item) => {
         if (onlySaved && !savedIds.has(item.id)) return false;
         if (!onlySaved && currentFilter !== "all" && item.category !== currentFilter) return false;
         if (!q) return true;
-        return (
-          item.title.toLowerCase().includes(q) ||
-          item.description.toLowerCase().includes(q) ||
-          item.source.toLowerCase().includes(q)
-        );
+        return item.title.toLowerCase().includes(q) || item.description.toLowerCase().includes(q);
       });
 
-      newsCount.textContent = String(filtered.length);
+      const totalPages = Math.max(1, Math.ceil(filtered.length / ITEMS_PER_PAGE));
+      if (currentPage > totalPages) currentPage = totalPages;
+      const start = (currentPage - 1) * ITEMS_PER_PAGE;
+      const pageItems = filtered.slice(start, start + ITEMS_PER_PAGE);
 
-      if (filtered.length === 0) {
-        newsGrid.innerHTML = `<div class="empty-state">${getSyncString(selectedLang, "emptyState")}</div>`;
+      pageIndicator.textContent = `صفحة ${currentPage} من ${totalPages}`;
+      prevPageBtn.disabled = currentPage <= 1;
+      nextPageBtn.disabled = currentPage >= totalPages;
+
+      if (pageItems.length === 0) {
+        newsGrid.innerHTML = `<div class="empty-state">لا توجد أخبار مطابقة للبحث أو الفلتر.</div>`;
         return;
       }
 
-      const cardsHtml = await Promise.all(
-        filtered.map(async (item) => {
-          const title = selectedLang === "en" ? item.title : await translateText(item.title, selectedLang);
-          const desc = selectedLang === "en" ? item.description : await translateText(item.description, selectedLang);
-          const catLabel =
-            item.category === "hardware"
-              ? getSyncString(selectedLang, "navHardware")
-              : getSyncString(selectedLang, "filterGames");
-          const isSaved = savedIds.has(item.id);
-
-          return `
-            <article class="card">
-              <div class="card-img-wrap">
-                <img src="${item.image}" alt="${title.replace(/"/g, "&quot;")}" loading="lazy" />
-                <span class="cat-badge">${catLabel}</span>
-                <button
-                  type="button"
-                  class="bookmark-btn ${isSaved ? "saved" : ""}"
-                  onclick="toggleSaveArticle('${item.id}')"
-                  aria-label="حفظ الخبر"
-                >${isSaved ? "★" : "☆"}</button>
-              </div>
-              <div class="card-body">
-                <div class="card-meta">
-                  <span class="card-source">${item.source}</span>
-                  <span>${formatDate(item.pubDate)}</span>
-                </div>
-                <h3 class="card-title">${title}</h3>
-                <p class="card-desc">${desc}</p>
-                <div class="card-footer">
-                  <a class="read-more" href="${item.link}" target="_blank" rel="noopener noreferrer">
-                    ${getSyncString(selectedLang, "readMore")} ↗
-                  </a>
-                </div>
-              </div>
-            </article>
-          `;
-        })
-      );
-
-      newsGrid.innerHTML = cardsHtml.join("");
+      newsGrid.innerHTML = pageItems.map(buildCardHtml).join("");
     }
-
-    function evaluateReadiness(game) {
-      const gpuTier = Number(gpuTierSelect.value);
-      const ramTier = Number(ramTierSelect.value);
-      if (!gpuTier && !ramTier) return "";
-
-      const gpuPassRec = !gpuTier || gpuTier >= game.recGpuTier;
-      const gpuPassMin = !gpuTier || gpuTier >= game.minGpuTier;
-      const ramPassRec = !ramTier || ramTier >= game.recRam;
-      const ramPassMin = !ramTier || ramTier >= game.minRam;
-
-      if (gpuPassRec && ramPassRec) {
-        return `<span class="readiness-badge readiness-rec">${selectedLang === "en" ? "Recommended Ready" : "جاهز للمواصفات الموصى بها ✓"}</span>`;
-      }
-      if (gpuPassMin && ramPassMin) {
-        return `<span class="readiness-badge readiness-min">${selectedLang === "en" ? "Minimum Ready" : "يفي بالحد الأدنى للتشغيل"}</span>`;
-      }
-      return `<span class="readiness-badge readiness-low">${selectedLang === "en" ? "Below Minimum" : "أقل من الحد الأدنى"}</span>`;
-    }
-
-    function renderGta6Section() {
-      const minLabel = getSyncString(selectedLang, "minSpecLabel");
-      const recLabel = getSyncString(selectedLang, "recSpecLabel");
-      const copyLabel = getSyncString(selectedLang, "copySpecs");
-      const badgeHtml = evaluateReadiness(GTA6_INFO);
-
-      gta6Panel.innerHTML = `
-        <div class="gta6-top">
-          <div>
-            <h3 class="gta6-title">${GTA6_INFO.title}</h3>
-            <p class="gta6-sub">${GTA6_INFO.subtitle}</p>
-          </div>
-          <div style="display:flex; gap:8px; flex-wrap:wrap; align-items:center;">
-            <span class="release-pill">${GTA6_INFO.statusBadge}</span>
-            ${badgeHtml}
-          </div>
-        </div>
-
-        <div class="gta6-highlights">
-          <div class="gta6-box">
-            <span class="gta6-box-label">${GTA6_INFO.settingLabel}</span>
-            <span class="gta6-box-val">${GTA6_INFO.settingVal}</span>
-          </div>
-          <div class="gta6-box">
-            <span class="gta6-box-label">${GTA6_INFO.pcStatusLabel}</span>
-            <span class="gta6-box-val">${GTA6_INFO.pcStatusVal}</span>
-          </div>
-          <div class="gta6-box">
-            <span class="gta6-box-label">${GTA6_INFO.techLabel}</span>
-            <span class="gta6-box-val">${GTA6_INFO.techVal}</span>
-          </div>
-        </div>
-
-        <div class="specs-box">
-          <div>
-            <span class="spec-label">${minLabel} (${selectedLang === "en" ? "Estimated PC" : "تقديري للحاسب"})</span>
-            <span class="spec-val">${GTA6_INFO.minSpecs}</span>
-          </div>
-          <div>
-            <span class="spec-label">${recLabel} (${selectedLang === "en" ? "Estimated PC" : "تقديري للحاسب"})</span>
-            <span class="spec-val">${GTA6_INFO.recSpecs}</span>
-          </div>
-        </div>
-
-        <button type="button" class="copy-specs-btn" onclick="copyGta6Specs(this)">${copyLabel}</button>
-      `;
-    }
-
-    window.copyGta6Specs = function (btnEl) {
-      const text = `Grand Theft Auto VI (Estimated PC)\nMin: ${GTA6_INFO.minSpecs}\nRec: ${GTA6_INFO.recSpecs}`;
-      navigator.clipboard?.writeText(text).then(() => {
-        const prev = btnEl.textContent;
-        btnEl.textContent = getSyncString(selectedLang, "copiedSpecs");
-        setTimeout(() => {
-          btnEl.textContent = prev;
-        }, 1600);
-      }).catch(() => {});
-    };
 
     function renderUpcomingGames() {
-      const minLabel = getSyncString(selectedLang, "minSpecLabel");
-      const recLabel = getSyncString(selectedLang, "recSpecLabel");
-      const relLabel = getSyncString(selectedLang, "releaseDateLabel");
-      const copyLabel = getSyncString(selectedLang, "copySpecs");
+      const gpuTier = Number(gpuTierSelect.value);
+      const ramTier = Number(ramTierSelect.value);
 
-      upcomingGamesGrid.innerHTML = UPCOMING_PC_GAMES.map((g, idx) => {
-        const badgeHtml = evaluateReadiness(g);
+      upcomingGamesGrid.innerHTML = UPCOMING_PC_GAMES.map((g) => {
+        let fitText = "";
+        if (gpuTier || ramTier) {
+          const okRec = (!gpuTier || gpuTier >= g.recGpuTier) && (!ramTier || ramTier >= g.recRam);
+          const okMin = (!gpuTier || gpuTier >= g.minGpuTier) && (!ramTier || ramTier >= g.minRam);
+          fitText = okRec
+            ? `<div style="color:var(--nv-green); font-size:0.82rem; font-weight:700;">مناسب للمواصفات الموصى بها ✓</div>`
+            : okMin
+              ? `<div style="color:#FACC15; font-size:0.82rem; font-weight:700;">يفي بالحد الأدنى للتشغيل</div>`
+              : `<div style="color:#F87171; font-size:0.82rem; font-weight:700;">أقل من الحد الأدنى</div>`;
+        }
+
         return `
           <article class="game-card">
             <div class="game-top">
@@ -1463,166 +834,80 @@
                 <h3 class="game-title">${g.title}</h3>
                 <div class="game-genre">${g.genre}</div>
               </div>
-              <span class="release-pill">${relLabel}: ${g.releaseDate}</span>
+              <span class="release-pill">${g.releaseDate}</span>
             </div>
-            ${badgeHtml}
+            ${fitText}
             <div class="specs-box">
               <div>
-                <span class="spec-label">${minLabel}</span>
+                <span class="spec-label">الحد الأدنى</span>
                 <span class="spec-val">${g.minSpecs}</span>
               </div>
               <div>
-                <span class="spec-label">${recLabel}</span>
+                <span class="spec-label">الموصى به</span>
                 <span class="spec-val">${g.recSpecs}</span>
               </div>
             </div>
-            <button type="button" class="copy-specs-btn" onclick="copyGameSpecs(${idx}, this)">${copyLabel}</button>
           </article>
         `;
       }).join("");
     }
 
-    window.copyGameSpecs = function (index, btnEl) {
-      const g = UPCOMING_PC_GAMES[index];
-      if (!g) return;
-      const text = `${g.title} (${g.releaseDate})\nMin: ${g.minSpecs}\nRec: ${g.recSpecs}`;
-      navigator.clipboard?.writeText(text).then(() => {
-        const prev = btnEl.textContent;
-        btnEl.textContent = getSyncString(selectedLang, "copiedSpecs");
-        setTimeout(() => {
-          btnEl.textContent = prev;
-        }, 1600);
-      }).catch(() => {});
-    };
-
-    window.toggleSaveArticle = toggleSaveArticle;
-
-    async function loadFeeds() {
-      syncStatus.textContent = "...";
-      const collected = [];
-      let liveSuccess = 0;
-
-      await Promise.all(
-        FEEDS.map(async (feed) => {
-          try {
-            const apiUrl = `https://api.rss2json.com/v1/api.json?rss_url=${encodeURIComponent(feed.url)}`;
-            const res = await fetchWithTimeout(apiUrl, 3200);
-            if (!res.ok) return;
-            const data = await res.json();
-            if (data.status === "ok" && Array.isArray(data.items) && data.items.length > 0) {
-              liveSuccess++;
-              data.items.slice(0, 4).forEach((item, i) => {
-                collected.push({
-                  id: `${feed.name}-${i}-${encodeURIComponent(item.link || item.title || i)}`,
-                  title: stripHtml(item.title || ""),
-                  description: stripHtml(item.description || item.content || "").slice(0, 165),
-                  link: item.link || "#",
-                  source: feed.name,
-                  category: feed.category,
-                  pubDate: item.pubDate || new Date().toISOString(),
-                  image: extractImage(item, feed.category)
-                });
-              });
-            }
-          } catch (_) {}
-        })
-      );
-
-      if (collected.length > 0) {
-        collected.sort((a, b) => new Date(b.pubDate) - new Date(a.pubDate));
-        allArticles = collected;
-        syncStatus.textContent = getSyncString(selectedLang, "syncLive");
-      } else {
-        allArticles = [...FALLBACK_NEWS];
-        syncStatus.textContent = getSyncString(selectedLang, "syncFallback");
-      }
-
-      const now = new Date();
-      lastUpdated.textContent = now.toTimeString().slice(0, 5);
-      await renderNews();
-    }
-
-    function setFilter(filter) {
-      onlySaved = false;
-      savedFilterBtn.classList.remove("active-toggle");
-      currentFilter = filter;
-      document.querySelectorAll("button[data-filter]").forEach((btn) => {
-        btn.classList.toggle("active", btn.dataset.filter === filter);
-      });
-      renderNews();
-    }
-
     document.querySelectorAll("button[data-filter]").forEach((btn) => {
-      btn.addEventListener("click", () => setFilter(btn.dataset.filter));
+      btn.addEventListener("click", () => {
+        onlySaved = false;
+        savedFilterBtn.classList.remove("active-toggle");
+        currentFilter = btn.dataset.filter;
+        currentPage = 1;
+        document.querySelectorAll("button[data-filter]").forEach((b) => {
+          b.classList.toggle("active", b.dataset.filter === currentFilter);
+        });
+        renderNews();
+      });
     });
 
     savedFilterBtn.addEventListener("click", () => {
       onlySaved = !onlySaved;
+      currentPage = 1;
       savedFilterBtn.classList.toggle("active-toggle", onlySaved);
-      if (onlySaved) {
-        document.querySelectorAll("button[data-filter]").forEach((b) => b.classList.remove("active"));
-      } else {
-        document.querySelectorAll(`button[data-filter="${currentFilter}"]`).forEach((b) => b.classList.add("active"));
-      }
       renderNews();
     });
 
     searchInput.addEventListener("input", (e) => {
       searchQuery = e.target.value;
+      currentPage = 1;
       renderNews();
     });
 
-    refreshBtn.addEventListener("click", () => {
-      loadFeeds();
+    prevPageBtn.addEventListener("click", () => {
+      if (currentPage > 1) { currentPage -= 1; renderNews(); }
     });
 
-    gpuTierSelect.addEventListener("change", () => {
-      renderGta6Section();
-      renderUpcomingGames();
+    nextPageBtn.addEventListener("click", () => {
+      currentPage += 1; renderNews();
     });
-    ramTierSelect.addEventListener("change", () => {
-      renderGta6Section();
-      renderUpcomingGames();
+
+    refreshBtn.addEventListener("click", async () => {
+      await syncFromSupabase();
+      renderGta6TopNews();
+      renderNews();
     });
+
+    gpuTierSelect.addEventListener("change", renderUpcomingGames);
+    ramTierSelect.addEventListener("change", renderUpcomingGames);
     resetCheckerBtn.addEventListener("click", () => {
       gpuTierSelect.value = "0";
       ramTierSelect.value = "0";
-      renderGta6Section();
       renderUpcomingGames();
     });
 
-    changeLangBtn.addEventListener("click", () => {
-      populateLanguageSelect(langSearchInput.value);
-      langModal.classList.add("open");
-    });
-
-    langSearchInput.addEventListener("input", (e) => {
-      populateLanguageSelect(e.target.value);
-    });
-
-    confirmLangBtn.addEventListener("click", async () => {
-      selectedLang = modalLangSelect.value || "ar";
-      localStorage.setItem("pc_pulse_lang", selectedLang);
-      langModal.classList.remove("open");
-      applyStaticUILanguage(selectedLang);
-      renderGta6Section();
-      renderUpcomingGames();
-      await renderNews();
-    });
-
-    langModal.addEventListener("click", (e) => {
-      if (e.target === langModal) {
-        langModal.classList.remove("open");
-      }
-    });
-
-    // التهيئة الأولية
     updateSavedBadge();
-    populateLanguageSelect();
-    applyStaticUILanguage(selectedLang);
-    renderGta6Section();
+    renderGta6TopNews();
+    renderNews();
     renderUpcomingGames();
-    loadFeeds();
+    syncFromSupabase().then(() => {
+      renderGta6TopNews();
+      renderNews();
+    });
   </script>
 </body>
 </html>
