@@ -512,6 +512,74 @@
       color: var(--nv-green);
     }
 
+    /* قسم معلومات جراند 6 (GTA VI) */
+    .gta6-section {
+      margin-top: 52px;
+      padding-top: 34px;
+      border-top: 1px solid var(--border-subtle);
+    }
+
+    .gta6-panel {
+      background:
+        radial-gradient(circle at 15% 15%, rgba(118, 185, 0, 0.14), transparent 45%),
+        var(--bg-surface);
+      border: 1px solid var(--border-green);
+      border-radius: var(--radius);
+      padding: 24px;
+      display: grid;
+      gap: 20px;
+    }
+
+    .gta6-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      flex-wrap: wrap;
+      gap: 14px;
+    }
+
+    .gta6-title {
+      font-size: 1.35rem;
+      font-weight: 800;
+      color: var(--text-primary);
+    }
+
+    .gta6-title span {
+      color: var(--nv-green);
+    }
+
+    .gta6-sub {
+      color: var(--text-secondary);
+      font-size: 0.94rem;
+      margin-top: 4px;
+    }
+
+    .gta6-highlights {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+      gap: 14px;
+    }
+
+    .gta6-box {
+      background: var(--bg-surface-2);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius);
+      padding: 14px;
+      display: grid;
+      gap: 6px;
+    }
+
+    .gta6-box-label {
+      font-size: 0.78rem;
+      font-weight: 700;
+      color: var(--nv-green);
+    }
+
+    .gta6-box-val {
+      font-size: 0.9rem;
+      color: var(--text-primary);
+    }
+
     /* قسم الألعاب القادمة ومتطلبات التشغيل */
     .upcoming-section {
       margin-top: 52px;
@@ -703,6 +771,7 @@
         <button class="nav-btn active" data-filter="all" data-i18n="navAll">جميع الأخبار</button>
         <button class="nav-btn" data-filter="hardware" data-i18n="navHardware">قطع PC</button>
         <button class="nav-btn" data-filter="games" data-i18n="navGames">ألعاب PC القادمة</button>
+        <a class="nav-btn" href="#gta6Section" data-i18n="gta6Nav">معلومات جراند 6</a>
         <a class="nav-btn" href="#upcomingGamesSection" data-i18n="upcomingNav">مواعيد ومتطلبات التشغيل</a>
       </nav>
 
@@ -775,6 +844,16 @@
     </div>
 
     <div class="news-grid" id="newsGrid"></div>
+
+    <!-- خانة خاصة بمعلومات جراند 6 (GTA VI) -->
+    <section class="gta6-section" id="gta6Section" aria-labelledby="gta6Heading">
+      <div class="section-header">
+        <h2 class="section-title" id="gta6Heading" data-i18n="gta6Heading">معلومات جراند 6 (Grand Theft Auto VI)</h2>
+        <span class="source-tag" data-i18n="gta6Note">ملف متابعة GTA VI وعتاد الحاسب</span>
+      </div>
+
+      <div class="gta6-panel" id="gta6Panel"></div>
+    </section>
 
     <section class="upcoming-section" id="upcomingGamesSection" aria-labelledby="upcomingHeading">
       <div class="section-header">
@@ -857,6 +936,9 @@
         navGames: "ألعاب PC القادمة",
         filterGames: "ألعاب PC",
         savedBtn: "المحفوظات",
+        gta6Nav: "معلومات جراند 6",
+        gta6Heading: "معلومات جراند 6 (Grand Theft Auto VI)",
+        gta6Note: "ملف متابعة GTA VI وعتاد الحاسب",
         upcomingNav: "مواعيد ومتطلبات التشغيل",
         upcomingHeading: "مواعيد إصدار ألعاب PC القادمة ومتطلبات التشغيل",
         upcomingNote: "مواعيد الإصدار والمواصفات التقريبية للحاسب",
@@ -890,6 +972,9 @@
         navGames: "Upcoming PC Games",
         filterGames: "PC Games",
         savedBtn: "Saved",
+        gta6Nav: "GTA 6 Info",
+        gta6Heading: "Grand Theft Auto VI (GTA 6) Info",
+        gta6Note: "GTA VI Tracker & PC Hardware",
         upcomingNav: "Release Dates & Specs",
         upcomingHeading: "Upcoming PC Game Release Dates & System Requirements",
         upcomingNote: "PC Release Schedule & Target Specs",
@@ -916,6 +1001,24 @@
         syncFallback: "Instant Feed",
         footerText: "NVIDIA-inspired dark UI • Auto-aggregated via RSS feeds with multi-language translation."
       }
+    };
+
+    const GTA6_INFO = {
+      title: 'Grand Theft Auto VI <span>(جراند 6)</span>',
+      subtitle: "أبرز المعلومات، البيئة، وحالة نسخة الحاسب الشخصي (PC) ومواصفات التشغيل التقديرية.",
+      statusBadge: "PC Release: TBA / Post-Console",
+      minGpuTier: 2,
+      recGpuTier: 4,
+      minRam: 16,
+      recRam: 32,
+      settingLabel: "البيئة والشخصيات",
+      settingVal: "ولاية ليونيدا (Vice City والمناطق المحيطة) • لوسيا وجيسون",
+      pcStatusLabel: "حالة نسخة PC",
+      pcStatusVal: "لم يُعلن رسمياً عن موعد PC أو المواصفات النهائية؛ متوقع وصولها لاحقاً بعد إطلاق الكونسول.",
+      techLabel: "تقنيات العتاد المتوقعة",
+      techVal: "تتبع الأشعة (Ray Tracing)، تقنيات Upscaling وFrame Generation، وتخزين NVMe SSD سريع.",
+      minSpecs: "i7-8700K / Ryzen 5 3600 • 16 GB RAM • RTX 2070 Super / RX 6700 XT • 150 GB NVMe SSD",
+      recSpecs: "i7-13700K / Ryzen 7 7800X3D • 32 GB RAM • RTX 4080 / RX 7900 XTX • 150 GB NVMe SSD"
     };
 
     const UPCOMING_PC_GAMES = [
@@ -1054,6 +1157,7 @@
     const savedFilterBtn = document.getElementById("savedFilterBtn");
     const savedCountBadge = document.getElementById("savedCountBadge");
     const newsGrid = document.getElementById("newsGrid");
+    const gta6Panel = document.getElementById("gta6Panel");
     const upcomingGamesGrid = document.getElementById("upcomingGamesGrid");
     const syncStatus = document.getElementById("syncStatus");
     const newsCount = document.getElementById("newsCount");
@@ -1132,7 +1236,8 @@
       applyDirectionAndLabel(langCode);
       const keys = [
         "navAll", "filterAll", "navHardware", "navGames", "filterGames",
-        "savedBtn", "upcomingNav", "upcomingHeading", "upcomingNote",
+        "savedBtn", "gta6Nav", "gta6Heading", "gta6Note",
+        "upcomingNav", "upcomingHeading", "upcomingNote",
         "refreshBtn", "badgeText", "heroTitle", "heroDesc",
         "statusLabel", "countLabel", "updatedLabel", "footerText"
       ];
@@ -1284,6 +1389,65 @@
       return `<span class="readiness-badge readiness-low">${selectedLang === "en" ? "Below Minimum" : "أقل من الحد الأدنى"}</span>`;
     }
 
+    function renderGta6Section() {
+      const minLabel = getSyncString(selectedLang, "minSpecLabel");
+      const recLabel = getSyncString(selectedLang, "recSpecLabel");
+      const copyLabel = getSyncString(selectedLang, "copySpecs");
+      const badgeHtml = evaluateReadiness(GTA6_INFO);
+
+      gta6Panel.innerHTML = `
+        <div class="gta6-top">
+          <div>
+            <h3 class="gta6-title">${GTA6_INFO.title}</h3>
+            <p class="gta6-sub">${GTA6_INFO.subtitle}</p>
+          </div>
+          <div style="display:flex; gap:8px; flex-wrap:wrap; align-items:center;">
+            <span class="release-pill">${GTA6_INFO.statusBadge}</span>
+            ${badgeHtml}
+          </div>
+        </div>
+
+        <div class="gta6-highlights">
+          <div class="gta6-box">
+            <span class="gta6-box-label">${GTA6_INFO.settingLabel}</span>
+            <span class="gta6-box-val">${GTA6_INFO.settingVal}</span>
+          </div>
+          <div class="gta6-box">
+            <span class="gta6-box-label">${GTA6_INFO.pcStatusLabel}</span>
+            <span class="gta6-box-val">${GTA6_INFO.pcStatusVal}</span>
+          </div>
+          <div class="gta6-box">
+            <span class="gta6-box-label">${GTA6_INFO.techLabel}</span>
+            <span class="gta6-box-val">${GTA6_INFO.techVal}</span>
+          </div>
+        </div>
+
+        <div class="specs-box">
+          <div>
+            <span class="spec-label">${minLabel} (${selectedLang === "en" ? "Estimated PC" : "تقديري للحاسب"})</span>
+            <span class="spec-val">${GTA6_INFO.minSpecs}</span>
+          </div>
+          <div>
+            <span class="spec-label">${recLabel} (${selectedLang === "en" ? "Estimated PC" : "تقديري للحاسب"})</span>
+            <span class="spec-val">${GTA6_INFO.recSpecs}</span>
+          </div>
+        </div>
+
+        <button type="button" class="copy-specs-btn" onclick="copyGta6Specs(this)">${copyLabel}</button>
+      `;
+    }
+
+    window.copyGta6Specs = function (btnEl) {
+      const text = `Grand Theft Auto VI (Estimated PC)\nMin: ${GTA6_INFO.minSpecs}\nRec: ${GTA6_INFO.recSpecs}`;
+      navigator.clipboard?.writeText(text).then(() => {
+        const prev = btnEl.textContent;
+        btnEl.textContent = getSyncString(selectedLang, "copiedSpecs");
+        setTimeout(() => {
+          btnEl.textContent = prev;
+        }, 1600);
+      }).catch(() => {});
+    };
+
     function renderUpcomingGames() {
       const minLabel = getSyncString(selectedLang, "minSpecLabel");
       const recLabel = getSyncString(selectedLang, "recSpecLabel");
@@ -1412,11 +1576,18 @@
       loadFeeds();
     });
 
-    gpuTierSelect.addEventListener("change", renderUpcomingGames);
-    ramTierSelect.addEventListener("change", renderUpcomingGames);
+    gpuTierSelect.addEventListener("change", () => {
+      renderGta6Section();
+      renderUpcomingGames();
+    });
+    ramTierSelect.addEventListener("change", () => {
+      renderGta6Section();
+      renderUpcomingGames();
+    });
     resetCheckerBtn.addEventListener("click", () => {
       gpuTierSelect.value = "0";
       ramTierSelect.value = "0";
+      renderGta6Section();
       renderUpcomingGames();
     });
 
@@ -1434,6 +1605,7 @@
       localStorage.setItem("pc_pulse_lang", selectedLang);
       langModal.classList.remove("open");
       applyStaticUILanguage(selectedLang);
+      renderGta6Section();
       renderUpcomingGames();
       await renderNews();
     });
@@ -1448,6 +1620,7 @@
     updateSavedBadge();
     populateLanguageSelect();
     applyStaticUILanguage(selectedLang);
+    renderGta6Section();
     renderUpcomingGames();
     loadFeeds();
   </script>
