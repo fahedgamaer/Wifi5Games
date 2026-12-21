@@ -837,34 +837,34 @@
   <div class="modal-backdrop" id="createNewsModal" role="dialog" aria-modal="true" aria-labelledby="createNewsTitle">
     <div class="modal-card">
       <div class="modal-head">
-        <h2 id="createNewsTitle">إنشاء <span>خبر جديد</span></h2>
+        <h2 id="createNewsTitle">نشر <span>تسريب / خبر</span></h2>
         <button type="button" class="close-modal-btn" id="closeCreateNewsBtn">✕</button>
       </div>
-      <p>أدخل عنوان الخبر ليُنشر مع صورة افتراضية أو صورة من اختيارك.</p>
+      <p>أدخل عنوان التسريب أو الخبر ليُنشر مع صورة افتراضية أو صورة من اختيارك.</p>
 
       <form id="createNewsForm">
         <div class="field-group">
-          <label class="field-label" for="newsTitleInput">عنوان الخبر *</label>
+          <label class="field-label" for="newsTitleInput">عنوان التسريب / الخبر *</label>
           <input
             type="text"
             id="newsTitleInput"
             class="form-input"
-            placeholder="مثال: إطلاق كرت جديد — تفاصيل الأداء والسعر..."
+            placeholder="مثال: تسريب حصري — تفاصيل لعبة أو كرت شاشة..."
             required
           />
         </div>
 
         <div class="field-group">
-          <label class="field-label" for="newsDescInput">تفاصيل الخبر (اختياري)</label>
+          <label class="field-label" for="newsDescInput">تفاصيل التسريب (اختياري)</label>
           <textarea
             id="newsDescInput"
             class="form-textarea"
-            placeholder="أضف تفاصيل إضافية عن الخبر إذا أردت..."
+            placeholder="أضف تفاصيل التسريب إذا أردت..."
           ></textarea>
         </div>
 
         <div class="field-group">
-          <label class="field-label" for="newsImageFileInput">صورة الخبر (اختياري)</label>
+          <label class="field-label" for="newsImageFileInput">صورة التسريب (اختياري)</label>
           <input
             type="file"
             id="newsImageFileInput"
@@ -878,7 +878,7 @@
             placeholder="أو ضع رابط صورة مباشر (اختياري)"
           />
           <div class="img-preview-box" id="newsImgPreviewBox">
-            <img id="newsImgPreview" src="" alt="معاينة صورة الخبر" />
+            <img id="newsImgPreview" src="" alt="معاينة صورة التسريب" />
             <span class="field-note" id="newsImgPreviewText">معاينة الصورة</span>
           </div>
         </div>
@@ -886,13 +886,14 @@
         <div class="field-group">
           <label class="field-label" for="newsCategorySelect">القسم</label>
           <select id="newsCategorySelect" class="form-select">
+            <option value="leaks">تسريباتي</option>
             <option value="hardware">قطع PC</option>
             <option value="games">ألعاب PC القادمة</option>
           </select>
         </div>
 
         <div class="error-msg" id="createNewsError"></div>
-        <button type="submit" class="primary-btn">نشر الخبر الآن</button>
+        <button type="submit" class="primary-btn">نشر التسريب الآن</button>
       </form>
     </div>
   </div>
@@ -925,6 +926,7 @@
 
       <nav class="nav-links" aria-label="أقسام الأخبار">
         <button class="nav-btn active" data-filter="all" data-i18n="navAll">جميع الأخبار</button>
+        <button class="nav-btn" data-filter="leaks">تسريباتي</button>
         <button class="nav-btn" data-filter="hardware" data-i18n="navHardware">قطع PC</button>
         <button class="nav-btn" data-filter="games" data-i18n="navGames">ألعاب PC القادمة</button>
         <a class="nav-btn" href="#gta6Section" data-i18n="gta6Nav">معلومات جراند 6</a>
@@ -934,7 +936,7 @@
       <div class="nav-actions">
         <button class="action-btn create-btn" id="openCreateNewsBtn" type="button">
           <span>+</span>
-          <span data-i18n="createNewsBtn">إنشاء خبر</span>
+          <span data-i18n="createNewsBtn">نشر تسريب</span>
         </button>
         <button class="action-btn" id="savedFilterBtn" type="button">
           <span>★</span>
@@ -962,14 +964,15 @@
         </div>
         <h1 data-i18n="heroTitle">أخبار قطع <span>PC</span> وألعاب الحاسب في واجهة واحدة</h1>
         <p data-i18n="heroDesc">
-          يجمع الموقع 250 خبراً من أخبار قطع PC وألعاب الحاسب القادمة، مع إمكانية إضافة خبر ونشره للجميع ودعم الترجمة لعدة لغات.
+          يجمع الموقع 250 خبراً من أخبار قطع PC وألعاب الحاسب القادمة، مع إمكانية كتابة تسريباتك ونشرها للجميع ودعم الترجمة لعدة لغات.
         </p>
 
         <div class="controls-bar">
           <div class="search-box">
-            <input type="search" id="searchInput" data-i18n-placeholder="searchPlaceholder" placeholder="ابحث عن كرت شاشة، معالج، أو لعبة PC..." />
+            <input type="search" id="searchInput" data-i18n-placeholder="searchPlaceholder" placeholder="ابحث عن تسريب، كرت شاشة، معالج، أو لعبة PC..." />
           </div>
           <button class="nav-btn active" data-filter="all" data-i18n="filterAll">الكل</button>
+          <button class="nav-btn" data-filter="leaks">تسريباتي</button>
           <button class="nav-btn" data-filter="hardware" data-i18n="navHardware">قطع PC</button>
           <button class="nav-btn" data-filter="games" data-i18n="filterGames">ألعاب PC</button>
         </div>
@@ -994,9 +997,9 @@
 
   <main>
     <div class="section-header">
-      <h2 class="section-title" id="sectionHeading">أحدث الأخبار المجمّعة</h2>
+      <h2 class="section-title" id="sectionHeading">أحدث الأخبار والتسريبات</h2>
       <div class="sources-pills">
-        <span class="source-tag">Leaks Feed</span>
+        <span class="source-tag">تسريباتي</span>
         <span class="source-tag">PC PULSE Feed (250)</span>
         <span class="source-tag">Tom's Hardware</span>
         <span class="source-tag">VideoCardz</span>
@@ -1053,10 +1056,20 @@
   </main>
 
   <footer data-i18n="footerText">
-    واجهة مستوحاة من تصميم NVIDIA الداكن • 250 خبراً + نشر مجتمعي ودعم الترجمة متعددة اللغات.
+    واجهة مستوحاة من تصميم NVIDIA الداكن • تسريباتك + 250 خبراً + نشر مجتمعي ودعم الترجمة متعددة اللغات.
   </footer>
 
   <script>
+    // ==========================================================
+    // هنا اكتب تسريباتك انت داخل القوسين []
+    // يمكنك كتابة نص مباشر: "تسريبي: ..."
+    // أو كائن لتحديد صورة أو قسم: { title: "...", desc: "...", cat: "leaks", image: "" }
+    // ==========================================================
+    const MY_LEAKS = [
+      "اكتب تسريبك الأول هنا",
+      "اكتب تسريبك الثاني هنا"
+    ];
+
     const SUPABASE_CONFIG = {
       url: "",
       anonKey: "",
@@ -1107,7 +1120,7 @@
         navHardware: "قطع PC",
         navGames: "ألعاب PC القادمة",
         filterGames: "ألعاب PC",
-        createNewsBtn: "إنشاء خبر",
+        createNewsBtn: "نشر تسريب",
         savedBtn: "المحفوظات",
         gta6Nav: "معلومات جراند 6",
         gta6Heading: "معلومات جراند 6 (Grand Theft Auto VI)",
@@ -1121,23 +1134,24 @@
         refreshBtn: "تحديث الأخبار",
         badgeText: "تجميع تلقائي من مصادر العتاد والألعاب • 250 خبراً جاهزاً",
         heroTitle: 'أخبار قطع <span>PC</span> وألعاب الحاسب في واجهة واحدة',
-        heroDesc: "يجمع الموقع 250 خبراً من أخبار قطع PC وألعاب الحاسب القادمة، مع إمكانية إضافة خبر ونشره للجميع ودعم الترجمة لعدة لغات.",
-        searchPlaceholder: "ابحث عن كرت شاشة، معالج، أو لعبة PC...",
+        heroDesc: "يجمع الموقع 250 خبراً من أخبار قطع PC وألعاب الحاسب القادمة، مع إمكانية كتابة تسريباتك ونشرها للجميع ودعم الترجمة لعدة لغات.",
+        searchPlaceholder: "ابحث عن تسريب، كرت شاشة، معالج، أو لعبة PC...",
         statusLabel: "حالة التجميع",
         countLabel: "عدد الأخبار المعروضة",
         updatedLabel: "آخر تحديث",
-        headingAll: "أحدث الأخبار المجمّعة (250 خبراً)",
+        headingAll: "أحدث الأخبار والتسريبات",
+        headingLeaks: "تسريباتي",
         headingHardware: "أخبار قطع PC والعتاد",
         headingGames: "أخبار ألعاب PC القادمة",
         headingSaved: "الأخبار المحفوظة",
         readMore: "قراءة المصدر",
-        customSource: "خبر منشور",
+        customSource: "تسريباتي",
         copySpecs: "نسخ المواصفات",
         copiedSpecs: "تم النسخ ✓",
         emptyState: "لا توجد أخبار مطابقة للبحث أو الفلتر الحالي.",
         syncLive: "جاهز (250 خبر + RSS)",
         syncFallback: "جاهز (250 خبراً)",
-        footerText: "واجهة مستوحاة من تصميم NVIDIA الداكن • 250 خبراً + نشر مجتمعي ودعم الترجمة متعددة اللغات."
+        footerText: "واجهة مستوحاة من تصميم NVIDIA الداكن • تسريباتك + 250 خبراً + نشر مجتمعي ودعم الترجمة متعددة اللغات."
       },
       en: {
         navAll: "All News",
@@ -1145,7 +1159,7 @@
         navHardware: "PC Hardware",
         navGames: "Upcoming PC Games",
         filterGames: "PC Games",
-        createNewsBtn: "Create News",
+        createNewsBtn: "Post Leak",
         savedBtn: "Saved",
         gta6Nav: "GTA 6 Info",
         gta6Heading: "Grand Theft Auto VI (GTA 6) Info",
@@ -1159,23 +1173,24 @@
         refreshBtn: "Refresh News",
         badgeText: "Auto-aggregated hardware & gaming hub • 250 ready items",
         heroTitle: '<span>PC</span> Hardware & Gaming News in One Hub',
-        heroDesc: "Includes 250 ready PC hardware and upcoming game items, community news posting, and multi-language translation.",
-        searchPlaceholder: "Search GPU, CPU, or upcoming PC game...",
+        heroDesc: "Includes your leaks, 250 ready PC hardware and upcoming game items, community posting, and multi-language translation.",
+        searchPlaceholder: "Search leak, GPU, CPU, or upcoming PC game...",
         statusLabel: "Feed Status",
         countLabel: "Displayed Articles",
         updatedLabel: "Last Updated",
-        headingAll: "Latest Aggregated News (250)",
+        headingAll: "Latest News & Leaks",
+        headingLeaks: "My Leaks",
         headingHardware: "PC Hardware & Components",
         headingGames: "Upcoming PC Games",
         headingSaved: "Saved Articles",
         readMore: "Read Source",
-        customSource: "Community Post",
+        customSource: "My Leaks",
         copySpecs: "Copy Specs",
         copiedSpecs: "Copied ✓",
         emptyState: "No articles match your current filter or search.",
         syncLive: "Ready (250 + RSS)",
         syncFallback: "Ready (250 Items)",
-        footerText: "NVIDIA-inspired dark UI • 250 items + community posting and translation."
+        footerText: "NVIDIA-inspired dark UI • Your leaks + 250 items + community posting and translation."
       }
     };
 
@@ -1273,51 +1288,11 @@
       { name: "Rock Paper Shotgun", category: "games", url: "https://www.rockpapershotgun.com/feed" }
     ];
 
-    const LEAKS_NEWS = [
-      {
-        id: "leak-1",
-        title: "تسريب — تقدم مجموعات لاعبين عبر بيئة عالم مفتوح وصخرية واسعة",
-        description: "تقارير مسربة تستعرض استكشاف مناطق مفتوحة ومرتفعات صخرية مع تركيز على تنوع الحركة والتكتيك.",
-        link: "https://fahedgamaer.github.io/Wifi5Games/#newsGrid",
-        source: "Leaks Feed",
-        category: "games",
-        pubDate: new Date().toISOString(),
-        image: "https://media-blog.exitlag.com/Open_World_Games_Complete_Guide_to_the_Best_Virtual_Adventures_dcc1da0705.webp",
-        isUserCreated: false
-      },
-      {
-        id: "leak-2",
-        title: "تسريب — خريطة استكشاف جديدة تضم قمم جبال وممرات ساحلية",
-        description: "معلومات متداولة حول خريطة استكشاف واسعة تجمع السواحل والجبال ونقاط اهتمام متعددة للمغامرين.",
-        link: "https://fahedgamaer.github.io/Wifi5Games/#newsGrid",
-        source: "Leaks Feed",
-        category: "games",
-        pubDate: new Date(Date.now() - 3600 * 1000).toISOString(),
-        image: "https://assets.indreams.me/docs/images/uploads/536c5c3bb36be9d4bc932a76fb55aeff.jpg",
-        isUserCreated: false
-      },
-      {
-        id: "leak-3",
-        title: "تسريب — تجهيزات غرف الألعاب وتجربة اللعب على الشاشات العريضة",
-        description: "مناقشات حول إعدادات العرض وتثبيت الإطارات للألعاب القادمة على أجهزة الحاسب والمنصات.",
-        link: "https://fahedgamaer.github.io/Wifi5Games/#newsGrid",
-        source: "Leaks Feed",
-        category: "hardware",
-        pubDate: new Date(Date.now() - 7200 * 1000).toISOString(),
-        image: "https://png.pngtree.com/thumb_back/fw800/background/20250831/pngtree-gaming-room-with-neon-lights-action-figures-and-setup-image_18703730.webp",
-        isUserCreated: false
-      },
-      {
-        id: "leak-4",
-        title: "تسريب — متابعة أداء الحاسب وإضاءة العتاد مع الألعاب الجديدة",
-        description: "تقارير غير رسمية حول متطلبات الأداء والذاكرة للألعاب القادمة وتأثيرها على إعدادات الرسوميات.",
-        link: "https://fahedgamaer.github.io/Wifi5Games/#newsGrid",
-        source: "Leaks Feed",
-        category: "hardware",
-        pubDate: new Date(Date.now() - 10800 * 1000).toISOString(),
-        image: "https://www.ledyilighting.com/wp-content/uploads/2025/05/What-is-Game-Room-Lighting-1024x683.jpeg",
-        isUserCreated: false
-      }
+    const LEAK_IMAGES = [
+      "https://media-blog.exitlag.com/Open_World_Games_Complete_Guide_to_the_Best_Virtual_Adventures_dcc1da0705.webp",
+      "https://assets.indreams.me/docs/images/uploads/536c5c3bb36be9d4bc932a76fb55aeff.jpg",
+      "https://png.pngtree.com/thumb_back/fw800/background/20250831/pngtree-gaming-room-with-neon-lights-action-figures-and-setup-image_18703730.webp",
+      "https://www.ledyilighting.com/wp-content/uploads/2025/05/What-is-Game-Room-Lighting-1024x683.jpeg"
     ];
 
     const HARDWARE_TEMPLATES = [
@@ -1349,6 +1324,25 @@
       "https://assets.indreams.me/docs/images/uploads/536c5c3bb36be9d4bc932a76fb55aeff.jpg",
       "https://assets.indreams.me/docs/images/uploads/c249f42c6f8396a17e7d9f932220af69.jpg"
     ];
+
+    function normalizeMyLeaks() {
+      return MY_LEAKS.map((entry, i) => {
+        const isObj = typeof entry === "object" && entry !== null;
+        const cat = isObj && ["leaks", "hardware", "games"].includes(entry.cat) ? entry.cat : "leaks";
+        const img = (isObj && entry.image) ? entry.image : LEAK_IMAGES[i % LEAK_IMAGES.length];
+        return {
+          id: `my-leak-${i + 1}`,
+          title: isObj ? String(entry.title || "") : String(entry),
+          description: isObj && entry.desc ? String(entry.desc) : "تسريب مضاف من الكود.",
+          link: "#newsGrid",
+          source: "تسريباتي",
+          category: cat,
+          pubDate: new Date(Date.now() - i * 600 * 1000).toISOString(),
+          image: img,
+          isUserCreated: true
+        };
+      });
+    }
 
     function build250News() {
       const list = [];
@@ -1382,9 +1376,10 @@
       return list;
     }
 
+    const myLeaksItems = normalizeMyLeaks();
     const BUILTIN_250_NEWS = build250News();
     let customArticles = JSON.parse(localStorage.getItem("pc_pulse_custom_news") || "[]");
-    let allArticles = [...customArticles, ...LEAKS_NEWS, ...BUILTIN_250_NEWS];
+    let allArticles = [...myLeaksItems, ...customArticles, ...BUILTIN_250_NEWS];
     let currentFilter = "all";
     let onlySaved = false;
     let searchQuery = "";
@@ -1451,9 +1446,9 @@
         description: String(r.description || r.title || ""),
         link: String(r.link || "#newsGrid"),
         source: String(r.source || getSyncString(selectedLang, "customSource")),
-        category: r.category === "games" ? "games" : "hardware",
+        category: ["leaks", "hardware", "games"].includes(r.category) ? r.category : "leaks",
         pubDate: String(r.pub_date || r.pubDate || new Date().toISOString()),
-        image: String(r.image || GM_IMAGES[0]),
+        image: String(r.image || LEAK_IMAGES[0]),
         isUserCreated: true
       }));
     }
@@ -1481,7 +1476,7 @@
         }])
       });
       if (!postRes.ok) {
-        throw new Error("تعذر حفظ الخبر في قاعدة البيانات المشتركة.");
+        throw new Error("تعذر حفظ التسريب في قاعدة البيانات المشتركة.");
       }
       return true;
     }
@@ -1614,6 +1609,8 @@
     function updateSectionHeading() {
       if (onlySaved) {
         sectionHeading.textContent = getSyncString(selectedLang, "headingSaved");
+      } else if (currentFilter === "leaks") {
+        sectionHeading.textContent = getSyncString(selectedLang, "headingLeaks");
       } else if (currentFilter === "hardware") {
         sectionHeading.textContent = getSyncString(selectedLang, "headingHardware");
       } else if (currentFilter === "games") {
@@ -1692,14 +1689,18 @@
       const titleVal = newsTitleInput.value.trim();
       const extraDesc = newsDescInput.value.trim();
       const urlVal = newsImageUrlInput.value.trim();
-      const categoryVal = newsCategorySelect.value || "hardware";
+      const categoryVal = newsCategorySelect.value || "leaks";
 
       if (!titleVal) {
-        showCreateError("يرجى إدخال عنوان الخبر.");
+        showCreateError("يرجى إدخال عنوان التسريب أو الخبر.");
         return;
       }
 
-      const defaultImg = categoryVal === "hardware" ? HW_IMAGES[0] : GM_IMAGES[0];
+      const defaultImg = categoryVal === "hardware"
+        ? HW_IMAGES[0]
+        : categoryVal === "games"
+          ? GM_IMAGES[0]
+          : LEAK_IMAGES[0];
       const imageSrc = uploadedImageDataUrl || urlVal || defaultImg;
 
       const newArticle = {
@@ -1722,7 +1723,7 @@
           localStorage.setItem("pc_pulse_custom_news", JSON.stringify(customArticles));
         } catch (_) {}
 
-        allArticles = [...customArticles, ...LEAKS_NEWS, ...BUILTIN_250_NEWS];
+        allArticles = [...myLeaksItems, ...customArticles, ...BUILTIN_250_NEWS];
         currentPage = 1;
         onlySaved = false;
         savedFilterBtn.classList.remove("active-toggle");
@@ -1771,13 +1772,15 @@
 
       const cardsHtml = await Promise.all(
         pageItems.map(async (item) => {
-          const shouldTranslate = !item.isUserCreated && selectedLang !== "en" && !item.id.startsWith("pulse-250-") && !item.id.startsWith("leak-");
+          const shouldTranslate = !item.isUserCreated && selectedLang !== "en" && !item.id.startsWith("pulse-250-");
           const title = shouldTranslate ? await translateText(item.title, selectedLang) : item.title;
           const desc = shouldTranslate ? await translateText(item.description, selectedLang) : item.description;
           const catLabel =
-            item.category === "hardware"
-              ? getSyncString(selectedLang, "navHardware")
-              : getSyncString(selectedLang, "filterGames");
+            item.category === "leaks"
+              ? getSyncString(selectedLang, "customSource")
+              : item.category === "hardware"
+                ? getSyncString(selectedLang, "navHardware")
+                : getSyncString(selectedLang, "filterGames");
           const isSaved = savedIds.has(item.id);
 
           return `
@@ -1993,10 +1996,10 @@
 
       if (collected.length > 0) {
         collected.sort((a, b) => new Date(b.pubDate) - new Date(a.pubDate));
-        allArticles = [...customArticles, ...LEAKS_NEWS, ...collected, ...BUILTIN_250_NEWS];
+        allArticles = [...myLeaksItems, ...customArticles, ...collected, ...BUILTIN_250_NEWS];
         syncStatus.textContent = getSyncString(selectedLang, "syncLive");
       } else {
-        allArticles = [...customArticles, ...LEAKS_NEWS, ...BUILTIN_250_NEWS];
+        allArticles = [...myLeaksItems, ...customArticles, ...BUILTIN_250_NEWS];
         syncStatus.textContent = getSyncString(selectedLang, "syncFallback");
       }
 
