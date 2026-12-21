@@ -1,1895 +1,350 @@
 <!DOCTYPE html>
 <html lang="ar" dir="rtl">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>PC PULSE | أخبار قطع PC ألعاب</title>
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&display=swap" rel="stylesheet">
-
-  <style>
-    :root {
-      --nv-green: #76B900;
-      --nv-green-hover: #8AD600;
-      --nv-green-glow: rgba(118, 185, 0, 0.22);
-      --bg-main: #0A0C0E;
-      --bg-surface: #121519;
-      --bg-surface-2: #181C22;
-      --border-subtle: rgba(255, 255, 255, 0.09);
-      --border-green: rgba(118, 185, 0, 0.45);
-      --text-primary: #F5F7FA;
-      --text-secondary: #A6B0BE;
-      --text-muted: #6E7785;
-      --radius: 6px;
-      --transition: 0.2s ease;
-    }
-
-    * {
-      box-sizing: border-box;
-      margin: 0;
-      padding: 0;
-    }
-
-    body {
-      font-family: 'Cairo', sans-serif;
-      background-color: var(--bg-main);
-      color: var(--text-primary);
-      line-height: 1.65;
-      overflow-x: hidden;
-    }
-
-    a {
-      color: inherit;
-      text-decoration: none;
-    }
-
-    .modal-backdrop {
-      position: fixed;
-      inset: 0;
-      z-index: 999;
-      background: rgba(6, 8, 10, 0.9);
-      backdrop-filter: blur(8px);
-      display: none;
-      align-items: center;
-      justify-content: center;
-      padding: 20px;
-    }
-
-    .modal-backdrop.open {
-      display: flex;
-    }
-
-    .modal-card {
-      width: 100%;
-      max-width: 540px;
-      background: var(--bg-surface);
-      border: 1px solid var(--border-green);
-      border-radius: 10px;
-      padding: 26px;
-      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.75);
-      max-height: 90vh;
-      overflow-y: auto;
-    }
-
-    .modal-head {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      gap: 12px;
-      margin-bottom: 10px;
-    }
-
-    .modal-card h2 {
-      font-size: 1.3rem;
-      font-weight: 800;
-    }
-
-    .modal-card h2 span {
-      color: var(--nv-green);
-    }
-
-    .close-modal-btn {
-      background: var(--bg-surface-2);
-      border: 1px solid var(--border-subtle);
-      color: var(--text-secondary);
-      border-radius: var(--radius);
-      padding: 4px 10px;
-      font-family: inherit;
-      font-weight: 700;
-      cursor: pointer;
-    }
-
-    .close-modal-btn:hover {
-      color: var(--text-primary);
-      border-color: var(--nv-green);
-    }
-
-    .modal-card p {
-      color: var(--text-secondary);
-      font-size: 0.92rem;
-      margin-bottom: 14px;
-    }
-
-    .field-group {
-      margin-bottom: 14px;
-      display: grid;
-      gap: 6px;
-    }
-
-    .field-label {
-      font-size: 0.86rem;
-      font-weight: 700;
-      color: var(--text-primary);
-    }
-
-    .field-note {
-      font-size: 0.78rem;
-      color: var(--text-muted);
-    }
-
-    .form-input,
-    .form-textarea,
-    .form-select,
-    .checker-select {
-      width: 100%;
-      background: var(--bg-surface-2);
-      border: 1px solid var(--border-subtle);
-      color: var(--text-primary);
-      font-family: inherit;
-      font-size: 0.94rem;
-      padding: 10px 13px;
-      border-radius: var(--radius);
-      outline: none;
-    }
-
-    .form-textarea {
-      min-height: 82px;
-      resize: vertical;
-    }
-
-    .form-input:focus,
-    .form-textarea:focus,
-    .form-select:focus,
-    .checker-select:focus {
-      border-color: var(--nv-green);
-      box-shadow: 0 0 0 3px var(--nv-green-glow);
-    }
-
-    .img-preview-box {
-      border: 1px dashed var(--border-green);
-      border-radius: var(--radius);
-      padding: 10px;
-      background: var(--bg-surface-2);
-      display: none;
-      gap: 8px;
-      align-items: center;
-    }
-
-    .img-preview-box.show {
-      display: flex;
-    }
-
-    .img-preview-box img {
-      width: 84px;
-      height: 54px;
-      object-fit: cover;
-      border-radius: 4px;
-    }
-
-    .error-msg {
-      color: #F87171;
-      font-size: 0.84rem;
-      font-weight: 700;
-      margin-bottom: 10px;
-      display: none;
-    }
-
-    .error-msg.show {
-      display: block;
-    }
-
-    .primary-btn {
-      width: 100%;
-      background: var(--nv-green);
-      color: #000;
-      border: none;
-      font-family: inherit;
-      font-size: 1rem;
-      font-weight: 800;
-      padding: 12px 18px;
-      border-radius: var(--radius);
-      cursor: pointer;
-      transition: var(--transition);
-    }
-
-    .primary-btn:hover {
-      background: var(--nv-green-hover);
-    }
-
-    header {
-      position: sticky;
-      top: 0;
-      z-index: 100;
-      background: rgba(10, 12, 14, 0.94);
-      backdrop-filter: blur(10px);
-      border-bottom: 1px solid var(--border-subtle);
-    }
-
-    .nav-container {
-      max-width: 1320px;
-      margin: 0 auto;
-      padding: 0 24px;
-      min-height: 72px;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      flex-wrap: wrap;
-      gap: 14px;
-    }
-
-    .brand {
-      display: flex;
-      align-items: center;
-      gap: 12px;
-      font-weight: 800;
-      font-size: 1.25rem;
-    }
-
-    .brand-mark {
-      width: 34px;
-      height: 34px;
-      background: var(--nv-green);
-      color: #000;
-      border-radius: 4px;
-      display: grid;
-      place-items: center;
-      font-weight: 900;
-      box-shadow: 0 0 16px var(--nv-green-glow);
-    }
-
-    .brand span.accent {
-      color: var(--nv-green);
-    }
-
-    .nav-links,
-    .nav-actions {
-      display: flex;
-      align-items: center;
-      gap: 8px;
-      flex-wrap: wrap;
-    }
-
-    .nav-btn {
-      background: transparent;
-      border: 1px solid transparent;
-      color: var(--text-secondary);
-      font-family: inherit;
-      font-size: 0.92rem;
-      font-weight: 700;
-      padding: 8px 14px;
-      border-radius: var(--radius);
-      cursor: pointer;
-      transition: var(--transition);
-    }
-
-    .nav-btn:hover {
-      color: var(--text-primary);
-      background: var(--bg-surface-2);
-    }
-
-    .nav-btn.active {
-      color: #000;
-      background: var(--nv-green);
-      border-color: var(--nv-green);
-    }
-
-    .action-btn {
-      background: var(--bg-surface-2);
-      border: 1px solid var(--border-green);
-      color: var(--nv-green);
-      font-family: inherit;
-      font-size: 0.86rem;
-      font-weight: 700;
-      padding: 8px 13px;
-      border-radius: var(--radius);
-      cursor: pointer;
-      display: inline-flex;
-      align-items: center;
-      gap: 6px;
-      transition: var(--transition);
-    }
-
-    .action-btn.create-btn {
-      background: var(--nv-green);
-      color: #000;
-      border-color: var(--nv-green);
-    }
-
-    .action-btn.create-btn:hover {
-      background: var(--nv-green-hover);
-    }
-
-    .action-btn:hover,
-    .action-btn.active-toggle {
-      background: var(--nv-green);
-      color: #000;
-    }
-
-    .hero {
-      border-bottom: 1px solid var(--border-subtle);
-      background:
-        radial-gradient(circle at 80% 20%, rgba(118, 185, 0, 0.16), transparent 45%),
-        linear-gradient(180deg, #101418 0%, #0A0C0E 100%);
-      padding: 40px 24px 34px;
-    }
-
-    .hero-inner {
-      max-width: 1320px;
-      margin: 0 auto;
-      display: grid;
-      grid-template-columns: 1.4fr 1fr;
-      gap: 32px;
-      align-items: center;
-    }
-
-    .badge {
-      display: inline-flex;
-      align-items: center;
-      gap: 8px;
-      background: rgba(118, 185, 0, 0.12);
-      border: 1px solid var(--border-green);
-      color: var(--nv-green);
-      padding: 5px 12px;
-      border-radius: 4px;
-      font-size: 0.82rem;
-      font-weight: 700;
-      margin-bottom: 14px;
-    }
-
-    .dot {
-      width: 8px;
-      height: 8px;
-      border-radius: 50%;
-      background: var(--nv-green);
-      box-shadow: 0 0 10px var(--nv-green);
-    }
-
-    .hero h1 {
-      font-size: clamp(1.7rem, 3.3vw, 2.75rem);
-      font-weight: 800;
-      line-height: 1.25;
-      margin-bottom: 12px;
-    }
-
-    .hero h1 span {
-      color: var(--nv-green);
-    }
-
-    .hero p {
-      color: var(--text-secondary);
-      font-size: 1rem;
-      max-width: 640px;
-      margin-bottom: 20px;
-    }
-
-    .controls-bar {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 10px;
-      align-items: center;
-    }
-
-    .search-box {
-      flex: 1;
-      min-width: 230px;
-    }
-
-    .search-box input {
-      width: 100%;
-      background: var(--bg-surface);
-      border: 1px solid var(--border-subtle);
-      color: var(--text-primary);
-      font-family: inherit;
-      font-size: 0.95rem;
-      padding: 10px 15px;
-      border-radius: var(--radius);
-      outline: none;
-    }
-
-    .search-box input:focus {
-      border-color: var(--nv-green);
-      box-shadow: 0 0 0 3px var(--nv-green-glow);
-    }
-
-    .status-panel {
-      background: var(--bg-surface);
-      border: 1px solid var(--border-subtle);
-      border-inline-start: 3px solid var(--nv-green);
-      border-radius: var(--radius);
-      padding: 20px;
-      display: grid;
-      gap: 14px;
-    }
-
-    .status-row {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      font-size: 0.92rem;
-      border-bottom: 1px solid var(--border-subtle);
-      padding-bottom: 10px;
-      gap: 12px;
-    }
-
-    .status-row:last-child {
-      border-bottom: none;
-      padding-bottom: 0;
-    }
-
-    .status-label {
-      color: var(--text-secondary);
-    }
-
-    .status-val {
-      font-weight: 700;
-      color: var(--nv-green);
-    }
-
-    main {
-      max-width: 1320px;
-      margin: 0 auto;
-      padding: 32px 24px 70px;
-    }
-
-    .section-header {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      flex-wrap: wrap;
-      gap: 12px;
-      margin-bottom: 22px;
-    }
-
-    .section-title {
-      font-size: 1.32rem;
-      font-weight: 800;
-      display: flex;
-      align-items: center;
-      gap: 10px;
-    }
-
-    .section-title::before {
-      content: "";
-      width: 5px;
-      height: 22px;
-      background: var(--nv-green);
-      border-radius: 2px;
-    }
-
-    .news-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
-      gap: 20px;
-    }
-
-    .card {
-      background: var(--bg-surface);
-      border: 1px solid var(--border-subtle);
-      border-radius: var(--radius);
-      overflow: hidden;
-      display: flex;
-      flex-direction: column;
-      transition: var(--transition);
-    }
-
-    .card:hover {
-      transform: translateY(-3px);
-      border-color: var(--border-green);
-    }
-
-    .card-img-wrap {
-      position: relative;
-      height: 175px;
-      background: var(--bg-surface-2);
-      overflow: hidden;
-    }
-
-    .card-img-wrap img {
-      width: 100%;
-      height: 100%;
-      object-fit: cover;
-    }
-
-    .cat-badge {
-      position: absolute;
-      top: 10px;
-      inset-inline-start: 10px;
-      background: rgba(10, 12, 14, 0.9);
-      border: 1px solid var(--border-green);
-      color: var(--nv-green);
-      font-size: 0.75rem;
-      font-weight: 700;
-      padding: 3px 10px;
-      border-radius: 4px;
-    }
-
-    .bookmark-btn {
-      position: absolute;
-      top: 10px;
-      inset-inline-end: 10px;
-      background: rgba(10, 12, 14, 0.88);
-      border: 1px solid var(--border-subtle);
-      color: var(--text-primary);
-      border-radius: 4px;
-      padding: 4px 8px;
-      font-size: 0.82rem;
-      cursor: pointer;
-      transition: var(--transition);
-    }
-
-    .bookmark-btn:hover,
-    .bookmark-btn.saved {
-      border-color: var(--nv-green);
-      color: var(--nv-green);
-    }
-
-    .card-body {
-      padding: 18px;
-      display: flex;
-      flex-direction: column;
-      flex: 1;
-      gap: 10px;
-    }
-
-    .card-meta {
-      display: flex;
-      justify-content: space-between;
-      font-size: 0.8rem;
-      color: var(--text-muted);
-    }
-
-    .card-source {
-      color: var(--nv-green);
-      font-weight: 700;
-    }
-
-    .card-title {
-      font-size: 1.04rem;
-      font-weight: 700;
-      line-height: 1.45;
-    }
-
-    .card-desc {
-      font-size: 0.9rem;
-      color: var(--text-secondary);
-      flex: 1;
-    }
-
-    .pagination-bar {
-      margin-top: 26px;
-      display: flex;
-      justify-content: center;
-      align-items: center;
-      gap: 12px;
-      flex-wrap: wrap;
-    }
-
-    .gta6-section {
-      margin-top: 52px;
-      padding-top: 34px;
-      border-top: 1px solid var(--border-subtle);
-    }
-
-    .gta6-panel {
-      background:
-        radial-gradient(circle at 15% 15%, rgba(118, 185, 0, 0.14), transparent 45%),
-        var(--bg-surface);
-      border: 1px solid var(--border-green);
-      border-radius: var(--radius);
-      padding: 24px;
-      display: grid;
-      gap: 20px;
-    }
-
-    .gta6-top {
-      display: flex;
-      justify-content: space-between;
-      align-items: flex-start;
-      flex-wrap: wrap;
-      gap: 14px;
-    }
-
-    .gta6-title {
-      font-size: 1.35rem;
-      font-weight: 800;
-      color: var(--text-primary);
-    }
-
-    .gta6-title span {
-      color: var(--nv-green);
-    }
-
-    .gta6-sub {
-      color: var(--text-secondary);
-      font-size: 0.94rem;
-      margin-top: 4px;
-    }
-
-    .gta6-highlights {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
-      gap: 14px;
-    }
-
-    .gta6-box {
-      background: var(--bg-surface-2);
-      border: 1px solid var(--border-subtle);
-      border-radius: var(--radius);
-      padding: 14px;
-      display: grid;
-      gap: 6px;
-    }
-
-    .gta6-box-label {
-      font-size: 0.78rem;
-      font-weight: 700;
-      color: var(--nv-green);
-    }
-
-    .gta6-box-val {
-      font-size: 0.9rem;
-      color: var(--text-primary);
-    }
-
-    .upcoming-section {
-      margin-top: 52px;
-      padding-top: 34px;
-      border-top: 1px solid var(--border-subtle);
-    }
-
-    .checker-bar {
-      background: var(--bg-surface);
-      border: 1px solid var(--border-subtle);
-      border-radius: var(--radius);
-      padding: 16px;
-      margin-bottom: 22px;
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
-      gap: 12px;
-      align-items: center;
-    }
-
-    .games-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
-      gap: 20px;
-    }
-
-    .game-card {
-      background: var(--bg-surface);
-      border: 1px solid var(--border-subtle);
-      border-top: 3px solid var(--nv-green);
-      border-radius: var(--radius);
-      padding: 18px;
-      display: flex;
-      flex-direction: column;
-      gap: 10px;
-    }
-
-    .game-top {
-      display: flex;
-      justify-content: space-between;
-      align-items: flex-start;
-      gap: 10px;
-    }
-
-    .game-title {
-      font-size: 1.08rem;
-      font-weight: 800;
-    }
-
-    .release-pill {
-      background: rgba(118, 185, 0, 0.14);
-      border: 1px solid var(--border-green);
-      color: var(--nv-green);
-      font-size: 0.76rem;
-      font-weight: 800;
-      padding: 3px 9px;
-      border-radius: 4px;
-      white-space: nowrap;
-    }
-
-    .game-genre {
-      font-size: 0.86rem;
-      color: var(--text-secondary);
-    }
-
-    .readiness-badge {
-      display: inline-block;
-      font-size: 0.8rem;
-      font-weight: 700;
-      padding: 4px 10px;
-      border-radius: 4px;
-      background: var(--bg-surface-2);
-      border: 1px solid var(--border-subtle);
-    }
-
-    .readiness-rec {
-      color: var(--nv-green);
-      border-color: var(--border-green);
-    }
-
-    .readiness-min {
-      color: #FACC15;
-      border-color: rgba(250, 204, 21, 0.45);
-    }
-
-    .readiness-low {
-      color: #F87171;
-      border-color: rgba(248, 113, 113, 0.45);
-    }
-
-    .specs-box {
-      background: var(--bg-surface-2);
-      border: 1px solid var(--border-subtle);
-      border-radius: var(--radius);
-      padding: 12px;
-      display: grid;
-      gap: 8px;
-    }
-
-    .spec-label {
-      color: var(--nv-green);
-      font-weight: 700;
-      font-size: 0.8rem;
-      display: block;
-    }
-
-    .spec-val {
-      color: var(--text-primary);
-      direction: ltr;
-      text-align: start;
-      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
-      font-size: 0.79rem;
-      display: block;
-    }
-
-    .copy-specs-btn {
-      align-self: flex-start;
-      background: transparent;
-      border: 1px solid var(--border-subtle);
-      color: var(--text-secondary);
-      font-family: inherit;
-      font-size: 0.78rem;
-      font-weight: 700;
-      padding: 5px 10px;
-      border-radius: 4px;
-      cursor: pointer;
-      transition: var(--transition);
-    }
-
-    .copy-specs-btn:hover {
-      border-color: var(--nv-green);
-      color: var(--nv-green);
-    }
-
-    .empty-state {
-      grid-column: 1 / -1;
-      text-align: center;
-      padding: 40px 20px;
-      background: var(--bg-surface);
-      border: 1px dashed var(--border-subtle);
-      border-radius: var(--radius);
-      color: var(--text-secondary);
-    }
-
-    footer {
-      border-top: 1px solid var(--border-subtle);
-      background: var(--bg-surface);
-      padding: 22px;
-      text-align: center;
-      color: var(--text-muted);
-      font-size: 0.86rem;
-    }
-
-    @media (max-width: 900px) {
-      .hero-inner {
-        grid-template-columns: 1fr;
-      }
-      .nav-links {
-        display: none;
-      }
-    }
-  </style>
-</head>
-<body>
-
-  <div class="modal-backdrop" id="createNewsModal" role="dialog" aria-modal="true" aria-labelledby="createNewsTitle">
-    <div class="modal-card">
-      <div class="modal-head">
-        <h2 id="createNewsTitle">إضافة <span>خبر / تسريب</span></h2>
-        <button type="button" class="close-modal-btn" id="closeCreateNewsBtn">✕</button>
-      </div>
-      <p>أدخل عنوان الخبر أو التسريب ليُنشر.</p>
-
-      <form id="createNewsForm">
-        <div class="field-group">
-          <label class="field-label" for="newsTitleInput">العنوان *</label>
-          <input
-            type="text"
-            id="newsTitleInput"
-            class="form-input"
-            placeholder="اكتب العنوان هنا..."
-            required
-          />
-        </div>
-
-        <div class="field-group">
-          <label class="field-label" for="newsDescInput">التفاصيل (اختياري)</label>
-          <textarea
-            id="newsDescInput"
-            class="form-textarea"
-            placeholder="اكتب التفاصيل هنا..."
-          ></textarea>
-        </div>
-
-        <div class="field-group">
-          <label class="field-label" for="newsImageFileInput">الصورة (اختياري)</label>
-          <input
-            type="file"
-            id="newsImageFileInput"
-            class="form-input"
-            accept="image/*"
-          />
-          <input
-            type="url"
-            id="newsImageUrlInput"
-            class="form-input"
-            placeholder="أو ضع رابط صورة مباشر (اختياري)"
-          />
-          <div class="img-preview-box" id="newsImgPreviewBox">
-            <img id="newsImgPreview" src="" alt="معاينة الصورة" />
-            <span class="field-note" id="newsImgPreviewText">معاينة الصورة</span>
-          </div>
-        </div>
-
-        <div class="field-group">
-          <label class="field-label" for="newsCategorySelect">القسم</label>
-          <select id="newsCategorySelect" class="form-select">
-            <option value="leaks">تسريباتي</option>
-            <option value="hardware">قطع PC</option>
-            <option value="games">ألعاب PC القادمة</option>
-          </select>
-        </div>
-
-        <div class="error-msg" id="createNewsError"></div>
-        <button type="submit" class="primary-btn">نشر الآن</button>
-      </form>
-    </div>
-  </div>
-
-  <div class="modal-backdrop" id="langModal" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
-    <div class="modal-card">
-      <div class="modal-head">
-        <h2 id="modalTitle">اختر لغتك / Select <span>Language</span></h2>
-        <button type="button" class="close-modal-btn" id="closeLangModalBtn">✕</button>
-      </div>
-      <p>ابحث عن لغتك أو اخترها من القائمة.</p>
-      <input
-        type="search"
-        id="langSearchInput"
-        class="form-input"
-        style="margin-bottom: 14px;"
-        placeholder="ابحث عن لغة..."
-      />
-      <select id="modalLangSelect" class="form-select" style="margin-bottom: 14px;" aria-label="اختر اللغة"></select>
-      <button type="button" class="primary-btn" id="confirmLangBtn">تطبيق اللغة</button>
-    </div>
-  </div>
-
-  <header>
-    <div class="nav-container">
-      <a href="#" class="brand">
-        <div class="brand-mark">PC</div>
-        <div>PC <span class="accent">PULSE</span></div>
-      </a>
-
-      <nav class="nav-links" aria-label="أقسام الأخبار">
-        <button class="nav-btn active" data-filter="all" data-i18n="navAll">الكل</button>
-        <button class="nav-btn" data-filter="leaks">تسريباتي</button>
-        <button class="nav-btn" data-filter="hardware" data-i18n="navHardware">قطع PC</button>
-        <button class="nav-btn" data-filter="games" data-i18n="navGames">ألعاب PC القادمة</button>
-        <a class="nav-btn" href="#gta6Section" data-i18n="gta6Nav">معلومات جراند 6</a>
-        <a class="nav-btn" href="#upcomingGamesSection" data-i18n="upcomingNav">مواعيد ومتطلبات التشغيل</a>
-      </nav>
-
-      <div class="nav-actions">
-        <button class="action-btn create-btn" id="openCreateNewsBtn" type="button">
-          <span>+</span>
-          <span data-i18n="createNewsBtn">إضافة خبر</span>
-        </button>
-        <button class="action-btn" id="savedFilterBtn" type="button">
-          <span>★</span>
-          <span data-i18n="savedBtn">المحفوظات</span>
-          <span id="savedCountBadge">(0)</span>
-        </button>
-        <button class="action-btn" id="changeLangBtn" type="button">
-          <span>🌐</span>
-          <span id="currentLangLabel">العربية (AR)</span>
-        </button>
-        <button class="action-btn" id="refreshBtn" type="button">
-          <span>↻</span>
-          <span data-i18n="refreshBtn">تحديث</span>
-        </button>
-      </div>
-    </div>
-  </header>
-
-  <section class="hero">
-    <div class="hero-inner">
-      <div>
-        <div class="badge">
-          <span class="dot"></span>
-          <span data-i18n="badgeText">إضافة يدوية • منشوراتك أنت</span>
-        </div>
-        <h1 data-i18n="heroTitle">PC <span>PULSE</span></h1>
-        <p data-i18n="heroDesc">أضف أخبارك وتسريباتك بنفسك.</p>
-
-        <div class="controls-bar">
-          <div class="search-box">
-            <input type="search" id="searchInput" data-i18n-placeholder="searchPlaceholder" placeholder="بحث..." />
-          </div>
-          <button class="nav-btn active" data-filter="all" data-i18n="filterAll">الكل</button>
-          <button class="nav-btn" data-filter="leaks">تسريباتي</button>
-          <button class="nav-btn" data-filter="hardware" data-i18n="navHardware">قطع PC</button>
-          <button class="nav-btn" data-filter="games" data-i18n="filterGames">ألعاب PC</button>
-        </div>
-      </div>
-
-      <aside class="status-panel">
-        <div class="status-row">
-          <span class="status-label" data-i18n="statusLabel">الحالة</span>
-          <span class="status-val" id="syncStatus">جاهز</span>
-        </div>
-        <div class="status-row">
-          <span class="status-label" data-i18n="countLabel">العدد</span>
-          <span class="status-val" id="newsCount">0</span>
-        </div>
-        <div class="status-row">
-          <span class="status-label" data-i18n="updatedLabel">آخر تحديث</span>
-          <span class="status-val" id="lastUpdated">--:--</span>
-        </div>
-      </aside>
-    </div>
-  </section>
-
-  <main>
-    <div class="section-header">
-      <h2 class="section-title" id="sectionHeading">منشوراتي</h2>
-    </div>
-
-    <div class="news-grid" id="newsGrid"></div>
-
-    <div class="pagination-bar" id="paginationBar">
-      <button type="button" class="action-btn" id="prevPageBtn">← السابق</button>
-      <span id="pageIndicator" style="color: var(--text-secondary); font-weight: 700;">صفحة 1</span>
-      <button type="button" class="action-btn" id="nextPageBtn">التالي →</button>
-    </div>
-
-    <section class="gta6-section" id="gta6Section" aria-labelledby="gta6Heading">
-      <div class="section-header">
-        <h2 class="section-title" id="gta6Heading" data-i18n="gta6Heading">معلومات جراند 6 (Grand Theft Auto VI)</h2>
-        <span class="source-tag" data-i18n="gta6Note">ملف متابعة GTA VI وعتاد الحاسب</span>
-      </div>
-
-      <div class="gta6-panel" id="gta6Panel"></div>
-    </section>
-
-    <section class="upcoming-section" id="upcomingGamesSection" aria-labelledby="upcomingHeading">
-      <div class="section-header">
-        <h2 class="section-title" id="upcomingHeading" data-i18n="upcomingHeading">مواعيد إصدار ألعاب PC القادمة ومتطلبات التشغيل</h2>
-        <span class="source-tag" data-i18n="upcomingNote">مواعيد الإصدار والمواصفات التقريبية للحاسب</span>
-      </div>
-
-      <div class="checker-bar" aria-label="فاحص جاهزية الحاسب">
-        <select id="gpuTierSelect" class="checker-select">
-          <option value="0">فئة كرت الشاشة: اختر فئة GPU</option>
-          <option value="1">اقتصادية (GTX 1060 / RX 580 / GTX 1660)</option>
-          <option value="2">متوسطة (RTX 2060-3060 Ti / RX 6600-6700 XT)</option>
-          <option value="3">عليا (RTX 4070-4070 Ti / RX 7800 XT-7900 GRE)</option>
-          <option value="4">رائدة (RTX 4080 Super+ / RX 7900 XTX+)</option>
-        </select>
-
-        <select id="ramTierSelect" class="checker-select">
-          <option value="0">الذاكرة العشوائية (RAM): الكل</option>
-          <option value="8">8 GB RAM</option>
-          <option value="16">16 GB RAM</option>
-          <option value="24">24 GB RAM</option>
-          <option value="32">32 GB RAM+</option>
-        </select>
-
-        <button type="button" class="action-btn" id="resetCheckerBtn">إعادة ضبط الفاحص</button>
-      </div>
-
-      <div class="games-grid" id="upcomingGamesGrid"></div>
-    </section>
-  </main>
-
-  <footer data-i18n="footerText">
-    PC PULSE
-  </footer>
-
-  <script>
-    // ==========================================================
-    // اكتب تسريباتك أو أخبارك هنا داخل القوسين []
-    // مثال: "نص" أو { title: "عنوان", desc: "تفاصيل", cat: "leaks", image: "" }
-    // ==========================================================
-    const MY_LEAKS = [];
-
-    const SUPABASE_CONFIG = {
-      url: "",
-      anonKey: "",
-      table: "community_news"
-    };
-
-    const WORLD_LANGUAGES = [
-      { code: "ar", name: "العربية (Arabic)", rtl: true },
-      { code: "en", name: "English (الإنجليزية)", rtl: false },
-      { code: "es", name: "Español (الإسبانية)", rtl: false },
-      { code: "fr", name: "Français (الفرنسية)", rtl: false },
-      { code: "de", name: "Deutsch (الألمانية)", rtl: false },
-      { code: "it", name: "Italiano (الإيطالية)", rtl: false },
-      { code: "pt", name: "Português (البرتغالية)", rtl: false },
-      { code: "ru", name: "Русский (الروسية)", rtl: false },
-      { code: "ja", name: "日本語 (اليابانية)", rtl: false },
-      { code: "ko", name: "한국어 (الكورية)", rtl: false },
-      { code: "zh-CN", name: "简体中文 (الصينية المبسطة)", rtl: false },
-      { code: "zh-TW", name: "繁體中文 (الصينية التقليدية)", rtl: false },
-      { code: "tr", name: "Türkçe (التركية)", rtl: false },
-      { code: "fa", name: "فارسی (الفارسية)", rtl: true },
-      { code: "ur", name: "اردو (الأردية)", rtl: true },
-      { code: "hi", name: "हिन्दी (الهندية)", rtl: false },
-      { code: "bn", name: "বাংলা (البنغالية)", rtl: false },
-      { code: "id", name: "Bahasa Indonesia (الإندونيسية)", rtl: false },
-      { code: "ms", name: "Bahasa Melayu (الماليزية)", rtl: false },
-      { code: "th", name: "ไทย (التايلاندية)", rtl: false },
-      { code: "vi", name: "Tiếng Việt (الفيتنامية)", rtl: false },
-      { code: "nl", name: "Nederlands (الهولندية)", rtl: false },
-      { code: "pl", name: "Polski (البولندية)", rtl: false },
-      { code: "uk", name: "Українська (الأوكرانية)", rtl: false },
-      { code: "el", name: "Ελληνικά (اليونانية)", rtl: false },
-      { code: "he", name: "עברית (العبرية)", rtl: true },
-      { code: "sv", name: "Svenska (السويدية)", rtl: false },
-      { code: "no", name: "Norsk (النرويجية)", rtl: false },
-      { code: "da", name: "Dansk (الدنماركية)", rtl: false },
-      { code: "fi", name: "Suomi (الفنلندية)", rtl: false },
-      { code: "cs", name: "Čeština (التشيكية)", rtl: false },
-      { code: "ro", name: "Română (الرومانية)", rtl: false },
-      { code: "hu", name: "Magyar (المجرية)", rtl: false },
-      { code: "sw", name: "Kiswahili (السواحيلية)", rtl: false }
-    ];
-
-    const UI_STRINGS = {
-      ar: {
-        navAll: "الكل",
-        filterAll: "الكل",
-        navHardware: "قطع PC",
-        navGames: "ألعاب PC القادمة",
-        filterGames: "ألعاب PC",
-        createNewsBtn: "إضافة خبر",
-        savedBtn: "المحفوظات",
-        gta6Nav: "معلومات جراند 6",
-        gta6Heading: "معلومات جراند 6 (Grand Theft Auto VI)",
-        gta6Note: "ملف متابعة GTA VI وعتاد الحاسب",
-        upcomingNav: "مواعيد ومتطلبات التشغيل",
-        upcomingHeading: "مواعيد إصدار ألعاب PC القادمة ومتطلبات التشغيل",
-        upcomingNote: "مواعيد الإصدار والمواصفات التقريبية للحاسب",
-        minSpecLabel: "الحد الأدنى للتشغيل (Minimum)",
-        recSpecLabel: "المواصفات الموصى بها (Recommended)",
-        releaseDateLabel: "موعد الإصدار",
-        refreshBtn: "تحديث",
-        badgeText: "إضافة يدوية • منشوراتك أنت",
-        heroTitle: 'PC <span>PULSE</span>',
-        heroDesc: "أضف أخبارك وتسريباتك بنفسك.",
-        searchPlaceholder: "بحث...",
-        statusLabel: "الحالة",
-        countLabel: "العدد",
-        updatedLabel: "آخر تحديث",
-        headingAll: "منشوراتي",
-        headingLeaks: "تسريباتي",
-        headingHardware: "قطع PC",
-        headingGames: "ألعاب PC القادمة",
-        headingSaved: "المحفوظات",
-        customSource: "منشوراتي",
-        copySpecs: "نسخ المواصفات",
-        copiedSpecs: "تم النسخ ✓",
-        emptyState: "لا توجد عناصر بعد. أضف خبراً أو تسريباً من زر إضافة خبر.",
-        syncLive: "جاهز",
-        syncFallback: "جاهز",
-        footerText: "PC PULSE"
-      },
-      en: {
-        navAll: "All",
-        filterAll: "All",
-        navHardware: "PC Hardware",
-        navGames: "Upcoming PC Games",
-        filterGames: "PC Games",
-        createNewsBtn: "Add Post",
-        savedBtn: "Saved",
-        gta6Nav: "GTA 6 Info",
-        gta6Heading: "Grand Theft Auto VI (GTA 6) Info",
-        gta6Note: "GTA VI Tracker & PC Hardware",
-        upcomingNav: "Release Dates & Specs",
-        upcomingHeading: "Upcoming PC Game Release Dates & System Requirements",
-        upcomingNote: "PC Release Schedule & Target Specs",
-        minSpecLabel: "Minimum Requirements",
-        recSpecLabel: "Recommended Requirements",
-        releaseDateLabel: "Release Date",
-        refreshBtn: "Refresh",
-        badgeText: "Manual posting • Your posts",
-        heroTitle: 'PC <span>PULSE</span>',
-        heroDesc: "Add your own news and leaks.",
-        searchPlaceholder: "Search...",
-        statusLabel: "Status",
-        countLabel: "Count",
-        updatedLabel: "Last Updated",
-        headingAll: "My Posts",
-        headingLeaks: "My Leaks",
-        headingHardware: "PC Hardware",
-        headingGames: "Upcoming PC Games",
-        headingSaved: "Saved",
-        customSource: "My Posts",
-        copySpecs: "Copy Specs",
-        copiedSpecs: "Copied ✓",
-        emptyState: "No posts yet. Click Add Post to add one.",
-        syncLive: "Ready",
-        syncFallback: "Ready",
-        footerText: "PC PULSE"
-      }
-    };
-
-    const GTA6_INFO = {
-      title: 'Grand Theft Auto VI <span>(جراند 6)</span>',
-      subtitle: "أبرز المعلومات، البيئة، وحالة نسخة الحاسب الشخصي (PC) ومواصفات التشغيل التقديرية.",
-      statusBadge: "PC Release: TBA / Post-Console",
-      minGpuTier: 2,
-      recGpuTier: 4,
-      minRam: 16,
-      recRam: 32,
-      settingLabel: "البيئة والشخصيات",
-      settingVal: "ولاية ليونيدا (Vice City والمناطق المحيطة) • لوسيا وجيسون",
-      pcStatusLabel: "حالة نسخة PC",
-      pcStatusVal: "لم يُعلن رسمياً عن موعد PC أو المواصفات النهائية؛ متوقع وصولها لاحقاً بعد إطلاق الكونسول.",
-      techLabel: "تقنيات العتاد المتوقعة",
-      techVal: "تتبع الأشعة (Ray Tracing)، تقنيات Upscaling وFrame Generation، وتخزين NVMe SSD سريع.",
-      minSpecs: "i7-8700K / Ryzen 5 3600 • 16 GB RAM • RTX 2070 Super / RX 6700 XT • 150 GB NVMe SSD",
-      recSpecs: "i7-13700K / Ryzen 7 7800X3D • 32 GB RAM • RTX 4080 / RX 7900 XTX • 150 GB NVMe SSD"
-    };
-
-    const UPCOMING_PC_GAMES = [
-      {
-        title: "Lost Hellden",
-        releaseDate: "2026-12-30",
-        genre: "Action RPG",
-        minGpuTier: 1,
-        recGpuTier: 2,
-        minRam: 8,
-        recRam: 16,
-        minSpecs: "i5-8400 / Ryzen 5 2600 • 8 GB RAM • GTX 1060 6GB / RX 580 • 40 GB SSD",
-        recSpecs: "i7-10700K / Ryzen 7 3700X • 16 GB RAM • RTX 3060 Ti / RX 6700 XT • 40 GB NVMe SSD"
-      },
-      {
-        title: "Armatus",
-        releaseDate: "2027-01-07",
-        genre: "Third-Person Shooter / Roguelite",
-        minGpuTier: 1,
-        recGpuTier: 2,
-        minRam: 12,
-        recRam: 16,
-        minSpecs: "i5-9400F / Ryzen 5 3600 • 12 GB RAM • GTX 1660 Super / RX 5600 XT • 55 GB SSD",
-        recSpecs: "i5-12600K / Ryzen 5 7600 • 16 GB RAM • RTX 4060 / RX 7600 • 55 GB NVMe SSD"
-      },
-      {
-        title: "Ananta",
-        releaseDate: "2027-01-15",
-        genre: "Open-World Action RPG",
-        minGpuTier: 2,
-        recGpuTier: 3,
-        minRam: 16,
-        recRam: 32,
-        minSpecs: "i7-9700 / Ryzen 7 3700X • 16 GB RAM • RTX 2060 Super / RX 5700 XT • 75 GB SSD",
-        recSpecs: "i7-13700F / Ryzen 7 7800X3D • 32 GB RAM • RTX 4070 Super / RX 7800 XT • 75 GB NVMe SSD"
-      },
-      {
-        title: "Tomb Raider: Legacy of Atlantis",
-        releaseDate: "2027-02-12",
-        genre: "Action Adventure",
-        minGpuTier: 2,
-        recGpuTier: 3,
-        minRam: 16,
-        recRam: 16,
-        minSpecs: "i5-10400F / Ryzen 5 3600 • 16 GB RAM • RTX 2060 / RX 6600 • 65 GB SSD",
-        recSpecs: "i7-12700H / Ryzen 7 5800X3D • 16 GB RAM • RTX 4070 / RX 7800 XT • 65 GB NVMe SSD"
-      },
-      {
-        title: "Fable",
-        releaseDate: "2027-02-23",
-        genre: "Action RPG",
-        minGpuTier: 2,
-        recGpuTier: 3,
-        minRam: 16,
-        recRam: 24,
-        minSpecs: "i5-10600K / Ryzen 5 3600X • 16 GB RAM • RTX 2070 / RX 6650 XT • 80 GB SSD",
-        recSpecs: "i7-13700K / Ryzen 7 7700X • 24 GB RAM • RTX 4070 Ti / RX 7900 GRE • 80 GB NVMe SSD"
-      },
-      {
-        title: "EXODUS",
-        releaseDate: "2027-04-07",
-        genre: "Sci-Fi Action RPG",
-        minGpuTier: 2,
-        recGpuTier: 4,
-        minRam: 16,
-        recRam: 32,
-        minSpecs: "i7-9700K / Ryzen 7 3800X • 16 GB RAM • RTX 2080 / RX 6700 • 90 GB SSD",
-        recSpecs: "i7-14700K / Ryzen 9 7900X • 32 GB RAM • RTX 4080 Super / RX 7900 XTX • 90 GB NVMe SSD"
-      }
-    ];
-
-    const DEFAULT_IMAGE = "https://images.unsplash.com/photo-1542751371-adc38448a05e?auto=format&fit=crop&w=900&q=80";
-
-    function normalizeMyLeaks() {
-      return MY_LEAKS
-        .map((entry, i) => {
-          const isObj = typeof entry === "object" && entry !== null;
-          const title = isObj ? String(entry.title || "").trim() : String(entry || "").trim();
-          if (!title) return null;
-          const cat = isObj && ["leaks", "hardware", "games"].includes(entry.cat) ? entry.cat : "leaks";
-          const img = (isObj && entry.image) ? entry.image : DEFAULT_IMAGE;
-          return {
-            id: `my-leak-${i + 1}`,
-            title,
-            description: isObj && entry.desc ? String(entry.desc) : title,
-            link: "#newsGrid",
-            source: "منشوراتي",
-            category: cat,
-            pubDate: new Date(Date.now() - i * 600 * 1000).toISOString(),
-            image: img,
-            isUserCreated: true
-          };
-        })
-        .filter(Boolean);
-    }
-
-    const myLeaksItems = normalizeMyLeaks();
-    let customArticles = JSON.parse(localStorage.getItem("pc_pulse_custom_news") || "[]");
-    let allArticles = [...myLeaksItems, ...customArticles];
-    let currentFilter = "all";
-    let onlySaved = false;
-    let searchQuery = "";
-    let currentPage = 1;
-    const ITEMS_PER_PAGE = 24;
-    let selectedLang = localStorage.getItem("pc_pulse_lang") || "ar";
-    let savedIds = new Set(JSON.parse(localStorage.getItem("pc_pulse_saved") || "[]"));
-    let uploadedImageDataUrl = "";
-
-    const createNewsModal = document.getElementById("createNewsModal");
-    const openCreateNewsBtn = document.getElementById("openCreateNewsBtn");
-    const closeCreateNewsBtn = document.getElementById("closeCreateNewsBtn");
-    const createNewsForm = document.getElementById("createNewsForm");
-    const newsTitleInput = document.getElementById("newsTitleInput");
-    const newsDescInput = document.getElementById("newsDescInput");
-    const newsImageFileInput = document.getElementById("newsImageFileInput");
-    const newsImageUrlInput = document.getElementById("newsImageUrlInput");
-    const newsImgPreviewBox = document.getElementById("newsImgPreviewBox");
-    const newsImgPreview = document.getElementById("newsImgPreview");
-    const newsImgPreviewText = document.getElementById("newsImgPreviewText");
-    const newsCategorySelect = document.getElementById("newsCategorySelect");
-    const createNewsError = document.getElementById("createNewsError");
-
-    const langModal = document.getElementById("langModal");
-    const closeLangModalBtn = document.getElementById("closeLangModalBtn");
-    const langSearchInput = document.getElementById("langSearchInput");
-    const modalLangSelect = document.getElementById("modalLangSelect");
-    const confirmLangBtn = document.getElementById("confirmLangBtn");
-    const changeLangBtn = document.getElementById("changeLangBtn");
-    const currentLangLabel = document.getElementById("currentLangLabel");
-    const savedFilterBtn = document.getElementById("savedFilterBtn");
-    const savedCountBadge = document.getElementById("savedCountBadge");
-    const newsGrid = document.getElementById("newsGrid");
-    const prevPageBtn = document.getElementById("prevPageBtn");
-    const nextPageBtn = document.getElementById("nextPageBtn");
-    const pageIndicator = document.getElementById("pageIndicator");
-    const gta6Panel = document.getElementById("gta6Panel");
-    const upcomingGamesGrid = document.getElementById("upcomingGamesGrid");
-    const syncStatus = document.getElementById("syncStatus");
-    const newsCount = document.getElementById("newsCount");
-    const lastUpdated = document.getElementById("lastUpdated");
-    const sectionHeading = document.getElementById("sectionHeading");
-    const searchInput = document.getElementById("searchInput");
-    const refreshBtn = document.getElementById("refreshBtn");
-    const gpuTierSelect = document.getElementById("gpuTierSelect");
-    const ramTierSelect = document.getElementById("ramTierSelect");
-    const resetCheckerBtn = document.getElementById("resetCheckerBtn");
-
-    function hasSupabaseConfigured() {
-      return Boolean(SUPABASE_CONFIG.url && SUPABASE_CONFIG.anonKey && SUPABASE_CONFIG.table);
-    }
-
-    async function fetchWithTimeout(url, ms = 2500) {
-      const controller = new AbortController();
-      const id = setTimeout(() => controller.abort(), ms);
-      const headers = hasSupabaseConfigured() && url.includes(SUPABASE_CONFIG.url)
-        ? { "apikey": SUPABASE_CONFIG.anonKey, "Authorization": `Bearer ${SUPABASE_CONFIG.anonKey}` }
-        : undefined;
-      try {
-        return await fetch(url, { signal: controller.signal, headers });
-      } finally {
-        clearTimeout(id);
-      }
-    }
-
-    async function fetchSharedNews() {
-      if (!hasSupabaseConfigured()) return null;
-      const endpoint = `${SUPABASE_CONFIG.url.replace(/\/+$/, "")}/rest/v1/${SUPABASE_CONFIG.table}?select=*&order=pub_date.desc&limit=50`;
-      const res = await fetchWithTimeout(endpoint, 4000);
-      if (!res.ok) throw new Error(`Supabase fetch failed: ${res.status}`);
-      const rows = await res.json();
-      if (!Array.isArray(rows)) return [];
-      return rows.map((r) => ({
-        id: String(r.id),
-        title: String(r.title || ""),
-        description: String(r.description || r.title || ""),
-        link: String(r.link || "#newsGrid"),
-        source: String(r.source || getSyncString(selectedLang, "customSource")),
-        category: ["leaks", "hardware", "games"].includes(r.category) ? r.category : "leaks",
-        pubDate: String(r.pub_date || r.pubDate || new Date().toISOString()),
-        image: String(r.image || DEFAULT_IMAGE),
-        isUserCreated: true
-      }));
-    }
-
-    async function publishNewsToSharedBackend(article) {
-      if (!hasSupabaseConfigured()) return false;
-      const endpoint = `${SUPABASE_CONFIG.url.replace(/\/+$/, "")}/rest/v1/${SUPABASE_CONFIG.table}`;
-      const postRes = await fetch(endpoint, {
-        method: "POST",
-        headers: {
-          "Content-Type": "application/json",
-          "apikey": SUPABASE_CONFIG.anonKey,
-          "Authorization": `Bearer ${SUPABASE_CONFIG.anonKey}`,
-          "Prefer": "return=representation"
-        },
-        body: JSON.stringify([{
-          id: article.id,
-          title: article.title,
-          description: article.description,
-          link: article.link,
-          source: article.source,
-          category: article.category,
-          pub_date: article.pubDate,
-          image: article.image
-        }])
-      });
-      if (!postRes.ok) {
-        throw new Error("تعذر حفظ المنشور في قاعدة البيانات المشتركة.");
-      }
-      return true;
-    }
-
-    function populateLanguageSelect(query = "") {
-      const q = query.trim().toLowerCase();
-      const filteredLangs = WORLD_LANGUAGES.filter(
-        (l) => !q || l.name.toLowerCase().includes(q) || l.code.toLowerCase().includes(q)
-      );
-      const listToRender = filteredLangs.length > 0 ? filteredLangs : WORLD_LANGUAGES;
-      const prevValue = modalLangSelect.value || selectedLang || "ar";
-
-      modalLangSelect.innerHTML = listToRender
-        .map((l) => `<option value="${l.code}">${l.name}</option>`)
-        .join("");
-
-      modalLangSelect.value = listToRender.some((l) => l.code === prevValue)
-        ? prevValue
-        : listToRender[0].code;
-    }
-
-    function getLangMeta(code) {
-      return WORLD_LANGUAGES.find((l) => l.code === code) || WORLD_LANGUAGES[0];
-    }
-
-    function applyDirectionAndLabel(code) {
-      const meta = getLangMeta(code);
-      document.documentElement.lang = code;
-      document.documentElement.dir = meta.rtl ? "rtl" : "ltr";
-      currentLangLabel.textContent = `${meta.name.split(" (")[0]} (${code.toUpperCase()})`;
-    }
-
-    function getSyncString(langCode, key) {
-      return UI_STRINGS[langCode]?.[key] || UI_STRINGS.en[key] || "";
-    }
-
-    function applyStaticUILanguage(langCode) {
-      applyDirectionAndLabel(langCode);
-      const keys = [
-        "navAll", "filterAll", "navHardware", "navGames", "filterGames",
-        "createNewsBtn", "savedBtn", "gta6Nav", "gta6Heading", "gta6Note",
-        "upcomingNav", "upcomingHeading", "upcomingNote",
-        "refreshBtn", "badgeText", "heroTitle", "heroDesc",
-        "statusLabel", "countLabel", "updatedLabel", "footerText"
-      ];
-
-      keys.forEach((k) => {
-        const val = getSyncString(langCode, k);
-        document.querySelectorAll(`[data-i18n="${k}"]`).forEach((el) => {
-          el.innerHTML = val;
-        });
-      });
-
-      const ph = getSyncString(langCode, "searchPlaceholder");
-      document.querySelectorAll('[data-i18n-placeholder="searchPlaceholder"]').forEach((el) => {
-        el.placeholder = ph;
-      });
-    }
-
-    function updateSavedBadge() {
-      savedCountBadge.textContent = `(${savedIds.size})`;
-      localStorage.setItem("pc_pulse_saved", JSON.stringify([...savedIds]));
-    }
-
-    function toggleSaveArticle(id) {
-      if (savedIds.has(id)) savedIds.delete(id);
-      else savedIds.add(id);
-      updateSavedBadge();
-      renderNews();
-    }
-
-    function formatDate(isoStr) {
-      const d = new Date(isoStr);
-      if (Number.isNaN(d.getTime())) return "";
-      try {
-        return d.toLocaleDateString(selectedLang, { month: "short", day: "numeric" });
-      } catch (_) {
-        return d.toISOString().slice(0, 10);
-      }
-    }
-
-    function updateSectionHeading() {
-      if (onlySaved) {
-        sectionHeading.textContent = getSyncString(selectedLang, "headingSaved");
-      } else if (currentFilter === "leaks") {
-        sectionHeading.textContent = getSyncString(selectedLang, "headingLeaks");
-      } else if (currentFilter === "hardware") {
-        sectionHeading.textContent = getSyncString(selectedLang, "headingHardware");
-      } else if (currentFilter === "games") {
-        sectionHeading.textContent = getSyncString(selectedLang, "headingGames");
-      } else {
-        sectionHeading.textContent = getSyncString(selectedLang, "headingAll");
-      }
-    }
-
-    function showCreateError(msg) {
-      createNewsError.textContent = msg;
-      createNewsError.classList.add("show");
-    }
-
-    function hideCreateError() {
-      createNewsError.textContent = "";
-      createNewsError.classList.remove("show");
-    }
-
-    function updateImagePreview() {
-      const urlVal = newsImageUrlInput.value.trim();
-      const chosenSrc = uploadedImageDataUrl || urlVal;
-      if (chosenSrc) {
-        newsImgPreview.src = chosenSrc;
-        newsImgPreviewText.textContent = uploadedImageDataUrl ? "تم تحميل الصورة من الجهاز" : "معاينة رابط الصورة";
-        newsImgPreviewBox.classList.add("show");
-      } else {
-        newsImgPreviewBox.classList.remove("show");
-      }
-    }
-
-    newsImageFileInput.addEventListener("change", (e) => {
-      const file = e.target.files?.[0];
-      if (!file) {
-        uploadedImageDataUrl = "";
-        updateImagePreview();
-        return;
-      }
-      const reader = new FileReader();
-      reader.onload = () => {
-        uploadedImageDataUrl = typeof reader.result === "string" ? reader.result : "";
-        updateImagePreview();
-      };
-      reader.readAsDataURL(file);
-    });
-
-    newsImageUrlInput.addEventListener("input", () => {
-      if (newsImageUrlInput.value.trim()) {
-        uploadedImageDataUrl = "";
-        newsImageFileInput.value = "";
-      }
-      updateImagePreview();
-    });
-
-    openCreateNewsBtn.addEventListener("click", () => {
-      hideCreateError();
-      updateImagePreview();
-      createNewsModal.classList.add("open");
-      newsTitleInput.focus();
-    });
-
-    closeCreateNewsBtn.addEventListener("click", () => {
-      createNewsModal.classList.remove("open");
-    });
-
-    createNewsModal.addEventListener("click", (e) => {
-      if (e.target === createNewsModal) {
-        createNewsModal.classList.remove("open");
-      }
-    });
-
-    createNewsForm.addEventListener("submit", async (e) => {
-      e.preventDefault();
-      hideCreateError();
-
-      const titleVal = newsTitleInput.value.trim();
-      const extraDesc = newsDescInput.value.trim();
-      const urlVal = newsImageUrlInput.value.trim();
-      const categoryVal = newsCategorySelect.value || "leaks";
-
-      if (!titleVal) {
-        showCreateError("يرجى إدخال العنوان.");
-        return;
-      }
-
-      const imageSrc = uploadedImageDataUrl || urlVal || DEFAULT_IMAGE;
-
-      const newArticle = {
-        id: `custom-${Date.now()}`,
-        title: titleVal,
-        description: extraDesc || titleVal,
-        link: "#newsGrid",
-        source: getSyncString(selectedLang, "customSource"),
-        category: categoryVal,
-        pubDate: new Date().toISOString(),
-        image: imageSrc,
-        isUserCreated: true
-      };
-
-      try {
-        await publishNewsToSharedBackend(newArticle);
-
-        customArticles = [newArticle, ...customArticles];
-        try {
-          localStorage.setItem("pc_pulse_custom_news", JSON.stringify(customArticles));
-        } catch (_) {}
-
-        allArticles = [...myLeaksItems, ...customArticles];
-        currentPage = 1;
-        onlySaved = false;
-        savedFilterBtn.classList.remove("active-toggle");
-        setFilter("all");
-        renderNews();
-
-        createNewsForm.reset();
-        uploadedImageDataUrl = "";
-        updateImagePreview();
-        createNewsModal.classList.remove("open");
-      } catch (err) {
-        showCreateError(err.message || "تعذر النشر على قاعدة البيانات المشتركة.");
-      }
-    });
-
-    function renderNews() {
-      updateSectionHeading();
-      const q = searchQuery.trim().toLowerCase();
-
-      const filtered = allArticles.filter((item) => {
-        if (onlySaved && !savedIds.has(item.id)) return false;
-        if (!onlySaved && currentFilter !== "all" && item.category !== currentFilter) return false;
-        if (!q) return true;
-        return (
-          item.title.toLowerCase().includes(q) ||
-          item.description.toLowerCase().includes(q) ||
-          item.source.toLowerCase().includes(q)
-        );
-      });
-
-      newsCount.textContent = String(filtered.length);
-
-      const totalPages = Math.max(1, Math.ceil(filtered.length / ITEMS_PER_PAGE));
-      if (currentPage > totalPages) currentPage = totalPages;
-      const startIdx = (currentPage - 1) * ITEMS_PER_PAGE;
-      const pageItems = filtered.slice(startIdx, startIdx + ITEMS_PER_PAGE);
-
-      pageIndicator.textContent = `صفحة ${currentPage} من ${totalPages}`;
-      prevPageBtn.disabled = currentPage <= 1;
-      nextPageBtn.disabled = currentPage >= totalPages;
-
-      if (pageItems.length === 0) {
-        newsGrid.innerHTML = `<div class="empty-state">${getSyncString(selectedLang, "emptyState")}</div>`;
-        return;
-      }
-
-      newsGrid.innerHTML = pageItems.map((item) => {
-        const catLabel =
-          item.category === "leaks"
-            ? getSyncString(selectedLang, "customSource")
-            : item.category === "hardware"
-              ? getSyncString(selectedLang, "navHardware")
-              : getSyncString(selectedLang, "filterGames");
-        const isSaved = savedIds.has(item.id);
-
-        return `
-          <article class="card">
-            <div class="card-img-wrap">
-              <img src="${item.image}" alt="${item.title.replace(/"/g, "&quot;")}" loading="lazy" />
-              <span class="cat-badge">${catLabel}</span>
-              <button
-                type="button"
-                class="bookmark-btn ${isSaved ? "saved" : ""}"
-                onclick="toggleSaveArticle('${item.id}')"
-                aria-label="حفظ"
-              >${isSaved ? "★" : "☆"}</button>
-            </div>
-            <div class="card-body">
-              <div class="card-meta">
-                <span class="card-source">${item.source}</span>
-                <span>${formatDate(item.pubDate)}</span>
-              </div>
-              <h3 class="card-title">${item.title}</h3>
-              <p class="card-desc">${item.description}</p>
-            </div>
-          </article>
-        `;
-      }).join("");
-    }
-
-    prevPageBtn.addEventListener("click", () => {
-      if (currentPage > 1) {
-        currentPage -= 1;
-        renderNews();
-        document.getElementById("newsGrid").scrollIntoView({ behavior: "smooth", block: "start" });
-      }
-    });
-
-    nextPageBtn.addEventListener("click", () => {
-      currentPage += 1;
-      renderNews();
-      document.getElementById("newsGrid").scrollIntoView({ behavior: "smooth", block: "start" });
-    });
-
-    function evaluateReadiness(game) {
-      const gpuTier = Number(gpuTierSelect.value);
-      const ramTier = Number(ramTierSelect.value);
-      if (!gpuTier && !ramTier) return "";
-
-      const gpuPassRec = !gpuTier || gpuTier >= game.recGpuTier;
-      const gpuPassMin = !gpuTier || gpuTier >= game.minGpuTier;
-      const ramPassRec = !ramTier || ramTier >= game.recRam;
-      const ramPassMin = !ramTier || ramTier >= game.minRam;
-
-      if (gpuPassRec && ramPassRec) {
-        return `<span class="readiness-badge readiness-rec">${selectedLang === "en" ? "Recommended Ready" : "جاهز للمواصفات الموصى بها ✓"}</span>`;
-      }
-      if (gpuPassMin && ramPassMin) {
-        return `<span class="readiness-badge readiness-min">${selectedLang === "en" ? "Minimum Ready" : "يفي بالحد الأدنى للتشغيل"}</span>`;
-      }
-      return `<span class="readiness-badge readiness-low">${selectedLang === "en" ? "Below Minimum" : "أقل من الحد الأدنى"}</span>`;
-    }
-
-    function renderGta6Section() {
-      const minLabel = getSyncString(selectedLang, "minSpecLabel");
-      const recLabel = getSyncString(selectedLang, "recSpecLabel");
-      const copyLabel = getSyncString(selectedLang, "copySpecs");
-      const badgeHtml = evaluateReadiness(GTA6_INFO);
-
-      gta6Panel.innerHTML = `
-        <div class="gta6-top">
-          <div>
-            <h3 class="gta6-title">${GTA6_INFO.title}</h3>
-            <p class="gta6-sub">${GTA6_INFO.subtitle}</p>
-          </div>
-          <div style="display:flex; gap:8px; flex-wrap:wrap; align-items:center;">
-            <span class="release-pill">${GTA6_INFO.statusBadge}</span>
-            ${badgeHtml}
-          </div>
-        </div>
-
-        <div class="gta6-highlights">
-          <div class="gta6-box">
-            <span class="gta6-box-label">${GTA6_INFO.settingLabel}</span>
-            <span class="gta6-box-val">${GTA6_INFO.settingVal}</span>
-          </div>
-          <div class="gta6-box">
-            <span class="gta6-box-label">${GTA6_INFO.pcStatusLabel}</span>
-            <span class="gta6-box-val">${GTA6_INFO.pcStatusVal}</span>
-          </div>
-          <div class="gta6-box">
-            <span class="gta6-box-label">${GTA6_INFO.techLabel}</span>
-            <span class="gta6-box-val">${GTA6_INFO.techVal}</span>
-          </div>
-        </div>
-
-        <div class="specs-box">
-          <div>
-            <span class="spec-label">${minLabel} (${selectedLang === "en" ? "Estimated PC" : "تقديري للحاسب"})</span>
-            <span class="spec-val">${GTA6_INFO.minSpecs}</span>
-          </div>
-          <div>
-            <span class="spec-label">${recLabel} (${selectedLang === "en" ? "Estimated PC" : "تقديري للحاسب"})</span>
-            <span class="spec-val">${GTA6_INFO.recSpecs}</span>
-          </div>
-        </div>
-
-        <button type="button" class="copy-specs-btn" onclick="copyGta6Specs(this)">${copyLabel}</button>
-      `;
-    }
-
-    window.copyGta6Specs = function (btnEl) {
-      const text = `Grand Theft Auto VI (Estimated PC)\nMin: ${GTA6_INFO.minSpecs}\nRec: ${GTA6_INFO.recSpecs}`;
-      navigator.clipboard?.writeText(text).then(() => {
-        const prev = btnEl.textContent;
-        btnEl.textContent = getSyncString(selectedLang, "copiedSpecs");
-        setTimeout(() => {
-          btnEl.textContent = prev;
-        }, 1600);
-      }).catch(() => {});
-    };
-
-    function renderUpcomingGames() {
-      const minLabel = getSyncString(selectedLang, "minSpecLabel");
-      const recLabel = getSyncString(selectedLang, "recSpecLabel");
-      const relLabel = getSyncString(selectedLang, "releaseDateLabel");
-      const copyLabel = getSyncString(selectedLang, "copySpecs");
-
-      upcomingGamesGrid.innerHTML = UPCOMING_PC_GAMES.map((g, idx) => {
-        const badgeHtml = evaluateReadiness(g);
-        return `
-          <article class="game-card">
-            <div class="game-top">
-              <div>
-                <h3 class="game-title">${g.title}</h3>
-                <div class="game-genre">${g.genre}</div>
-              </div>
-              <span class="release-pill">${relLabel}: ${g.releaseDate}</span>
-            </div>
-            ${badgeHtml}
-            <div class="specs-box">
-              <div>
-                <span class="spec-label">${minLabel}</span>
-                <span class="spec-val">${g.minSpecs}</span>
-              </div>
-              <div>
-                <span class="spec-label">${recLabel}</span>
-                <span class="spec-val">${g.recSpecs}</span>
-              </div>
-            </div>
-            <button type="button" class="copy-specs-btn" onclick="copyGameSpecs(${idx}, this)">${copyLabel}</button>
-          </article>
-        `;
-      }).join("");
-    }
-
-    window.copyGameSpecs = function (index, btnEl) {
-      const g = UPCOMING_PC_GAMES[index];
-      if (!g) return;
-      const text = `${g.title} (${g.releaseDate})\nMin: ${g.minSpecs}\nRec: ${g.recSpecs}`;
-      navigator.clipboard?.writeText(text).then(() => {
-        const prev = btnEl.textContent;
-        btnEl.textContent = getSyncString(selectedLang, "copiedSpecs");
-        setTimeout(() => {
-          btnEl.textContent = prev;
-        }, 1600);
-      }).catch(() => {});
-    };
-
-    window.toggleSaveArticle = toggleSaveArticle;
-
-    async function loadFeeds() {
-      syncStatus.textContent = "...";
-      try {
-        const sharedRows = await fetchSharedNews();
-        if (Array.isArray(sharedRows)) {
-          customArticles = sharedRows;
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>قبيلة الجهالين | الملحمة والتاريخ</title>
+    <link rel="preconnect" href="https://googleapis.com">
+    <link rel="preconnect" href="https://gstatic.com" crossorigin>
+    <link href="https://googleapis.com" rel="stylesheet">
+    
+    <style>
+        :root {
+            --gold: #d4af37;
+            --gold-light: #f3e5ab;
+            --dark-bg: #0f0c0a;
+            --card-bg: #1a1410;
+            --text-light: #f5efe6;
+            --text-muted: #b8a99a;
         }
-      } catch (_) {}
 
-      allArticles = [...myLeaksItems, ...customArticles];
-      syncStatus.textContent = getSyncString(selectedLang, "syncLive");
-      lastUpdated.textContent = new Date().toTimeString().slice(0, 5);
-      renderNews();
-    }
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Cairo', sans-serif;
+            scroll-behavior: smooth;
+        }
 
-    function setFilter(filter) {
-      onlySaved = false;
-      currentPage = 1;
-      savedFilterBtn.classList.remove("active-toggle");
-      currentFilter = filter;
-      document.querySelectorAll("button[data-filter]").forEach((btn) => {
-        btn.classList.toggle("active", btn.dataset.filter === filter);
-      });
-      renderNews();
-    }
+        body {
+            background-color: var(--dark-bg);
+            color: var(--text-light);
+            overflow-x: hidden;
+            line-height: 1.8;
+        }
 
-    document.querySelectorAll("button[data-filter]").forEach((btn) => {
-      btn.addEventListener("click", () => setFilter(btn.dataset.filter));
-    });
+        header {
+            position: fixed;
+            top: 0;
+            width: 100%;
+            padding: 15px 6%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            z-index: 1000;
+            background: rgba(15, 12, 10, 0.8);
+            backdrop-filter: blur(12px);
+            border-bottom: 1px solid rgba(212, 175, 55, 0.3);
+        }
 
-    savedFilterBtn.addEventListener("click", () => {
-      onlySaved = !onlySaved;
-      currentPage = 1;
-      savedFilterBtn.classList.toggle("active-toggle", onlySaved);
-      if (onlySaved) {
-        document.querySelectorAll("button[data-filter]").forEach((b) => b.classList.remove("active"));
-      } else {
-        document.querySelectorAll(`button[data-filter="${currentFilter}"]`).forEach((b) => b.classList.add("active"));
-      }
-      renderNews();
-    });
+        .logo {
+            font-size: 1.6rem;
+            font-weight: 900;
+            color: var(--gold);
+            text-shadow: 0 0 15px rgba(212, 175, 55, 0.4);
+        }
 
-    searchInput.addEventListener("input", (e) => {
-      searchQuery = e.target.value;
-      currentPage = 1;
-      renderNews();
-    });
+        nav ul {
+            list-style: none;
+            display: flex;
+            gap: 25px;
+        }
 
-    refreshBtn.addEventListener("click", () => {
-      loadFeeds();
-    });
+        nav a {
+            color: var(--text-light);
+            text-decoration: none;
+            font-weight: 700;
+            font-size: 1rem;
+            transition: 0.3s;
+        }
 
-    gpuTierSelect.addEventListener("change", () => {
-      renderGta6Section();
-      renderUpcomingGames();
-    });
-    ramTierSelect.addEventListener("change", () => {
-      renderGta6Section();
-      renderUpcomingGames();
-    });
-    resetCheckerBtn.addEventListener("click", () => {
-      gpuTierSelect.value = "0";
-      ramTierSelect.value = "0";
-      renderGta6Section();
-      renderUpcomingGames();
-    });
+        nav a:hover {
+            color: var(--gold);
+        }
 
-    changeLangBtn.addEventListener("click", () => {
-      populateLanguageSelect(langSearchInput.value);
-      langModal.classList.add("open");
-    });
+        .hero {
+            position: relative;
+            height: 100vh;
+            width: 100%;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            padding: 0 20px;
+            overflow: hidden;
+        }
 
-    closeLangModalBtn.addEventListener("click", () => {
-      langModal.classList.remove("open");
-    });
+        .hero-bg {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(to bottom, rgba(15, 12, 10, 0.45), rgba(15, 12, 10, 0.96)),
+                        url('https://unsplash.com') center/cover no-repeat;
+            z-index: -1;
+            animation: cinematicZoom 22s infinite alternate ease-in-out;
+        }
 
-    langSearchInput.addEventListener("input", (e) => {
-      populateLanguageSelect(e.target.value);
-    });
+        @keyframes cinematicZoom {
+            0% { transform: scale(1); }
+            100% { transform: scale(1.14); }
+        }
 
-    confirmLangBtn.addEventListener("click", () => {
-      selectedLang = modalLangSelect.value || "ar";
-      localStorage.setItem("pc_pulse_lang", selectedLang);
-      langModal.classList.remove("open");
-      applyStaticUILanguage(selectedLang);
-      renderGta6Section();
-      renderUpcomingGames();
-      renderNews();
-    });
+        .hero-badge {
+            border: 1px solid var(--gold);
+            color: var(--gold);
+            padding: 6px 22px;
+            border-radius: 50px;
+            font-size: 0.95rem;
+            font-weight: 700;
+            margin-bottom: 20px;
+            background: rgba(212, 175, 55, 0.12);
+            animation: fadeInDown 1s ease;
+        }
 
-    langModal.addEventListener("click", (e) => {
-      if (e.target === langModal) {
-        langModal.classList.remove("open");
-      }
-    });
+        .hero h1 {
+            font-size: 3.8rem;
+            font-weight: 900;
+            color: #ffffff;
+            text-shadow: 0 5px 25px rgba(0, 0, 0, 0.9);
+            margin-bottom: 15px;
+            animation: fadeInUp 1.2s ease;
+        }
 
-    updateSavedBadge();
-    populateLanguageSelect();
-    applyStaticUILanguage(selectedLang);
-    renderGta6Section();
-    renderUpcomingGames();
-    loadFeeds();
-  </script>
-</body>
-</html>
+        .hero h1 span {
+            color: var(--gold);
+        }
+
+        .hero p {
+            max-width: 750px;
+            font-size: 1.25rem;
+            color: var(--gold-light);
+            margin-bottom: 35px;
+            animation: fadeInUp 1.4s ease;
+        }
+
+        .hero-search-box {
+            width: 100%;
+            max-width: 650px;
+            position: relative;
+            animation: fadeInUp 1.6s ease;
+        }
+
+        .hero-search-box input {
+            width: 100%;
+            padding: 18px 25px;
+            border-radius: 50px;
+            border: 2px solid var(--gold);
+            background: rgba(26, 20, 16, 0.88);
+            color: #ffffff;
+            font-size: 1.1rem;
+            outline: none;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.8), 0 0 20px rgba(212, 175, 55, 0.25);
+        }
+
+        .hero-search-box button {
+            position: absolute;
+            left: 8px;
+            top: 8px;
+            bottom: 8px;
+            background: linear-gradient(45deg, #b8860b, var(--gold));
+            color: var(--dark-bg);
+            border: none;
+            padding: 0 28px;
+            border-radius: 50px;
+            font-weight: 900;
+            font-size: 1rem;
+            cursor: pointer;
+            transition: 0.3s;
+        }
+
+        .hero-search-box button:hover {
+            box-shadow: 0 0 15px var(--gold);
+        }
+
+        section {
+            padding: 85px 7%;
+        }
+
+        .section-header {
+            text-align: center;
+            margin-bottom: 50px;
+        }
+
+        .section-header h2 {
+            font-size: 2.5rem;
+            color: var(--gold);
+            font-weight: 900;
+            margin-bottom: 10px;
+        }
+
+        .section-header .divider {
+            width: 100px;
+            height: 3px;
+            background: linear-gradient(to right, transparent, var(--gold), transparent);
+            margin: 0 auto;
+        }
+
+        .locations-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 30px;
+        }
+
+        .epic-card {
+            background: linear-gradient(145deg, var(--card-bg), #120e0b);
+            border: 1px solid rgba(212, 175, 55, 0.25);
+            border-radius: 15px;
+            padding: 35px;
+            transition: 0.4s;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5);
+        }
+
+        .epic-card:hover {
+            transform: translateY(-8px);
+            border-color: var(--gold);
+            box-shadow: 0 15px 40px rgba(212, 175, 55, 0.18);
+        }
+
+        .highlight-tag {
+            display: inline-block;
+            background: rgba(212, 175, 55, 0.15);
+            color: var(--gold);
+            padding: 4px 12px;
+            border-radius: 5px;
+            font-size: 0.85rem;
+            font-weight: 700;
+            margin-bottom: 15px;
+            border: 1px solid rgba(212, 175, 55, 0.4);
+        }
+
+        .epic-card h3 {
+            color: var(--gold);
+            font-size: 1.5rem;
+            margin-bottom: 12px;
+        }
+
+        .epic-card p {
+            color: var(--text-muted);
+            font-size: 1.05rem;
+        }
+
+        .directory-wrapper {
+            background: var(--card-bg);
+            border: 1px solid rgba(212, 175, 55, 0.3);
+            border-radius: 20px;
+            padding: 35px;
+            box-shadow: 0 20px 50px rgba(0, 0, 0, 0.7);
+        }
+
+        .directory-top {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 20px;
+            margin-bottom: 25px;
+        }
+
+        .directory-search {
+            flex: 1;
+            min-width: 260px;
+            padding: 15px 22px;
+            border-radius: 10px;
+            border: 1px solid var(--gold);
+            background: var(--dark-bg);
+            color: #ffffff;
+            font-size: 1.05rem;
+            outline: none;
+        }
+
+        .counter-badge {
+            background: linear-gradient(45deg, #8a6308, var(--gold));
+            color: var(--dark-bg);
+            padding: 12px 25px;
+            border-radius: 10px;
+            font-weight: 900;
+            font-size: 1.05rem;
+        }
+
+        .families-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+            gap: 16px;
+            max-height: 520px;
+            overflow-y: auto;
+            padding: 15px;
+            background: rgba(15, 12, 10, 0.65);
+            border-radius: 12px;
+            border: 1px solid rgba(212, 175, 55, 0.15);
+        }
+
+        .families-grid::-webkit-scrollbar {
+            width: 8px;
+        }
+        .families-grid::-webkit-scrollbar-thumb {
+            background: var(--gold);
+            border-radius: 4px;
+        }
+
+        .family-card {
+            background: linear-gradient(180deg, #241c16 0%, #17120e 100%);
+            border: 1px solid rgba(212, 175, 55, 0.22);
+            padding: 18px 14px;
+            border-radius: 10px;
+            text-align: center;
+            transition: 0.3s;
+        }
+
+        .family-card:hover {
+            border-color: var(--gold);
+            transform: scale(1.03);
+        }
+
+        .family-card h4 {
+            color: var(--gold);
+            font-size: 1.2rem;
+            margin-bottom: 4px;
+        }
+
+        .family-card span {
+            color: var(--text-muted);
+            font-size: 0.88rem;
+        }
+
+        .poetry-cinema {
+            background: linear-gradient(rgba(15, 12, 10, 0.86), rgba(15, 12, 10, 0.86)),
+                        url('https://unsplash.com') center/cover fixed;
+            text-align: center;
+            border-top: 2px solid var(--gold);
+            border-bottom: 2px solid var(--gold);
+        }
+
+        .verse {
+            font-family: 'Amiri', serif;
+            font-size: 2rem;
+            color: var(--gold-light);
+            max-width: 850px;
+            margin: 0 auto 20px;
+            line-height: 2.2;
+        }
+
+        .add-box {
+            max-width: 600px;
+            margin: 0 auto;
+            background: var(--card-bg);
+            padding: 35px;
+            border-radius: 15px;
+            border: 1px solid rgba(212, 175, 55, 0.3);
