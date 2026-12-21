@@ -849,7 +849,7 @@
             type="text"
             id="newsTitleInput"
             class="form-input"
-            placeholder="مثال: تسريب حصري — تفاصيل لعبة أو كرت شاشة..."
+            placeholder="اكتب عنوان التسريب هنا..."
             required
           />
         </div>
@@ -859,7 +859,7 @@
           <textarea
             id="newsDescInput"
             class="form-textarea"
-            placeholder="أضف تفاصيل التسريب إذا أردت..."
+            placeholder="اكتب تفاصيل التسريب هنا..."
           ></textarea>
         </div>
 
@@ -1061,14 +1061,10 @@
 
   <script>
     // ==========================================================
-    // هنا اكتب تسريباتك انت داخل القوسين []
-    // يمكنك كتابة نص مباشر: "تسريبي: ..."
-    // أو كائن لتحديد صورة أو قسم: { title: "...", desc: "...", cat: "leaks", image: "" }
+    // هنا تكتب تسريباتك أنت داخل القوسين []
+    // مثال: "تسريبي الأول" أو { title: "عنوان", desc: "تفاصيل", cat: "leaks", image: "" }
     // ==========================================================
-    const MY_LEAKS = [
-      "اكتب تسريبك الأول هنا",
-      "اكتب تسريبك الثاني هنا"
-    ];
+    const MY_LEAKS = [];
 
     const SUPABASE_CONFIG = {
       url: "",
@@ -1326,22 +1322,26 @@
     ];
 
     function normalizeMyLeaks() {
-      return MY_LEAKS.map((entry, i) => {
-        const isObj = typeof entry === "object" && entry !== null;
-        const cat = isObj && ["leaks", "hardware", "games"].includes(entry.cat) ? entry.cat : "leaks";
-        const img = (isObj && entry.image) ? entry.image : LEAK_IMAGES[i % LEAK_IMAGES.length];
-        return {
-          id: `my-leak-${i + 1}`,
-          title: isObj ? String(entry.title || "") : String(entry),
-          description: isObj && entry.desc ? String(entry.desc) : "تسريب مضاف من الكود.",
-          link: "#newsGrid",
-          source: "تسريباتي",
-          category: cat,
-          pubDate: new Date(Date.now() - i * 600 * 1000).toISOString(),
-          image: img,
-          isUserCreated: true
-        };
-      });
+      return MY_LEAKS
+        .map((entry, i) => {
+          const isObj = typeof entry === "object" && entry !== null;
+          const title = isObj ? String(entry.title || "").trim() : String(entry || "").trim();
+          if (!title) return null;
+          const cat = isObj && ["leaks", "hardware", "games"].includes(entry.cat) ? entry.cat : "leaks";
+          const img = (isObj && entry.image) ? entry.image : LEAK_IMAGES[i % LEAK_IMAGES.length];
+          return {
+            id: `my-leak-${i + 1}`,
+            title,
+            description: isObj && entry.desc ? String(entry.desc) : title,
+            link: "#newsGrid",
+            source: "تسريباتي",
+            category: cat,
+            pubDate: new Date(Date.now() - i * 600 * 1000).toISOString(),
+            image: img,
+            isUserCreated: true
+          };
+        })
+        .filter(Boolean);
     }
 
     function build250News() {
