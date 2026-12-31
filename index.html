@@ -3,90 +3,85 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
-<title>AI REAL LIFE — قيادة حرة</title>
+<title>AI REAL LIFE 3D</title>
 <style>
-*{box-sizing:border-box}html,body{margin:0;height:100%;overflow:hidden;background:#101820;color:#fff;font-family:Tahoma,Arial,sans-serif;touch-action:none}
-canvas{display:block;width:100vw;height:100vh;background:#87c9ed}
-#hud{position:fixed;top:10px;right:10px;z-index:2;background:#07131ddd;border:1px solid #ffffff44;border-radius:14px;padding:10px 14px;line-height:1.8;font-size:14px;min-width:165px}
-#hint{position:fixed;top:10px;left:10px;background:#07131ddd;border-radius:12px;padding:9px 12px;font-size:12px;z-index:2}
-#controls{position:fixed;bottom:18px;left:0;right:0;display:flex;justify-content:space-between;align-items:end;padding:0 18px;z-index:3;pointer-events:none}
-.pad{display:grid;grid-template-columns:repeat(3,56px);grid-template-rows:repeat(2,56px);gap:7px;pointer-events:auto}
-button{border:1px solid #ffffff66;background:#07131dcc;color:white;border-radius:15px;font-size:22px;font-weight:bold;touch-action:none;box-shadow:0 4px 14px #0005}
-button:active,.on{background:#00a9d8}
-#gas{width:76px;height:76px;border-radius:50%;background:#087b4b;font-size:15px}
-#brake{width:65px;height:65px;border-radius:50%;background:#9c2634;font-size:14px}
-#menu{position:fixed;inset:0;display:flex;align-items:center;justify-content:center;background:#06111bd9;z-index:5;padding:20px}
-.panel{max-width:440px;width:100%;text-align:center;background:#102536;border:1px solid #54d9ff66;border-radius:22px;padding:25px;box-shadow:0 20px 70px #0008}
-.panel h1{margin:0 0 8px;color:#48dcff}.panel p{color:#d5e5ef;line-height:1.7}
-#start{padding:14px 30px;background:#008cba;border:0;font-size:18px}
-@media(min-width:800px){.pad{grid-template-columns:repeat(3,65px);grid-template-rows:repeat(2,65px)}}
+*{box-sizing:border-box}html,body{margin:0;width:100%;height:100%;overflow:hidden;background:#9bc9e7;font-family:Tahoma,Arial,sans-serif;touch-action:none}
+#view{position:fixed;inset:0}canvas{display:block;width:100%;height:100%}
+#hud{position:fixed;top:10px;right:10px;z-index:2;background:#071522df;color:#fff;border:1px solid #ffffff55;border-radius:15px;padding:9px 13px;font-size:13px;line-height:1.8;min-width:150px;backdrop-filter:blur(8px)}
+#tip{position:fixed;top:10px;left:10px;z-index:2;background:#071522cc;color:#fff;border-radius:12px;padding:9px 11px;font-size:12px}
+#controls{position:fixed;bottom:14px;left:12px;right:12px;z-index:3;display:flex;justify-content:space-between;align-items:end;pointer-events:none}
+.group{display:flex;gap:8px;align-items:end;pointer-events:auto}
+button{border:1px solid #ffffff77;background:#091a2bdd;color:white;border-radius:16px;min-width:54px;height:54px;font-size:21px;font-weight:bold;box-shadow:0 5px 18px #0004;touch-action:none}
+button:active,.pressed{background:#087eae}
+#drive,#switch{font-size:13px;padding:0 13px;min-width:75px}
+#drive{background:#08784e}#switch{background:#8b2638}
+#startscreen{position:fixed;inset:0;z-index:5;background:linear-gradient(#071522aa,#071522ee);display:grid;place-items:center;padding:20px}
+.panel{max-width:440px;width:100%;background:#10283a;border:1px solid #6bdcff77;color:white;border-radius:22px;padding:24px;text-align:center;box-shadow:0 20px 70px #0008}
+h1{color:#5ce1ff;margin:0 0 8px;font-size:27px}.panel p{line-height:1.8;color:#dceaf2;font-size:14px}
+#start{height:48px;background:#078db8;padding:0 25px;font-size:17px}
+#status{font-size:12px;color:#b9d3e3;margin-top:10px}
+@media(min-width:800px){button{min-width:62px;height:62px}}
 </style>
 </head>
 <body>
-<canvas id="game"></canvas>
-<div id="hud">💵 الرصيد: $10,000<br>🚘 السيارة: حمراء<br>⛽ الوقود: 94%<br>📍 مدينة النور<br><span id="speed">السرعة: 0 كم/س</span></div>
-<div id="hint">تحكم بالأسهم أو الأزرار</div>
+<div id="view"></div>
+<div id="hud">💵 الرصيد: $10,000<br>🚘 السيارة: حمراء<br>📍 مدينة النور<br><span id="speed">الوضع: مشي</span></div>
+<div id="tip">اسحب الشاشة لتدوير الكاميرا</div>
 <div id="controls">
- <div class="pad">
-  <span></span><button data-key="ArrowUp">▲</button><span></span>
-  <button data-key="ArrowLeft">◀</button><button data-key="ArrowDown">▼</button><button data-key="ArrowRight">▶</button>
+ <div class="group">
+  <button data-k="left">◀</button><button data-k="back">▼</button><button data-k="right">▶</button><button data-k="forward">▲</button>
  </div>
- <div style="display:flex;gap:12px;align-items:end;pointer-events:auto">
-  <button id="brake" data-key=" ">فرامل</button><button id="gas" data-key="w">دعس</button>
+ <div class="group">
+  <button id="drive">🚗 قيادة</button><button id="switch">🚶 مشي</button>
  </div>
 </div>
-<div id="menu"><div class="panel"><h1>AI REAL LIFE</h1><p>لعبة قيادة حرة تجريبية. قد سيارتك الحمراء في شوارع مدينة النور.<br>على الهاتف استخدم أزرار الاتجاهات والدعس. على الكمبيوتر استخدم الأسهم أو W A S D.</p><button id="start">ابدأ القيادة 🚗</button></div></div>
-<script>
-const canvas=document.getElementById('game'),ctx=canvas.getContext('2d');
-let W=0,H=0,playerX=0,speed=0,dist=0,steer=0,started=false,keys={};
-function resize(){W=canvas.width=innerWidth*devicePixelRatio;H=canvas.height=innerHeight*devicePixelRatio;ctx.setTransform(devicePixelRatio,0,0,devicePixelRatio,0,0);W=innerWidth;H=innerHeight}
-addEventListener('resize',resize);resize();
-function down(k){return !!keys[k]}
-document.querySelectorAll('[data-key]').forEach(b=>{
- const k=b.dataset.key;
- b.addEventListener('pointerdown',e=>{e.preventDefault();keys[k]=true;b.classList.add('on')});
- ['pointerup','pointercancel','pointerleave'].forEach(ev=>b.addEventListener(ev,e=>{keys[k]=false;b.classList.remove('on')}));
-});
-addEventListener('keydown',e=>{keys[e.key]=true;if(['ArrowUp','ArrowDown','ArrowLeft','ArrowRight',' '].includes(e.key))e.preventDefault()});
-addEventListener('keyup',e=>keys[e.key]=false);
-document.getElementById('start').onclick=()=>{started=true;document.getElementById('menu').style.display='none'};
-function poly(points,color){ctx.fillStyle=color;ctx.beginPath();points.forEach((p,i)=>i?ctx.lineTo(...p):ctx.moveTo(...p));ctx.closePath();ctx.fill()}
-function draw(){
- const w=innerWidth,h=innerHeight;ctx.clearRect(0,0,w,h);
- let horizon=h*.38;
- let sky=ctx.createLinearGradient(0,0,0,horizon);sky.addColorStop(0,'#55b8eb');sky.addColorStop(1,'#d7f1ff');ctx.fillStyle=sky;ctx.fillRect(0,0,w,horizon);
- // sun and skyline
- ctx.fillStyle='#fff3b0';ctx.beginPath();ctx.arc(w*.78,h*.13,34,0,Math.PI*2);ctx.fill();
- for(let i=0;i<18;i++){let bw=w/13, x=(i*w/13 - (dist*.08%(w/13)));let bh=35+(i*37%95);ctx.fillStyle=['#8299a8','#657e90','#91a5b1'][i%3];ctx.fillRect(x,horizon-bh,bw-5,bh);ctx.fillStyle='#d9eff5';for(let yy=horizon-bh+10;yy<horizon-5;yy+=18)for(let xx=x+8;xx<x+bw-10;xx+=16)ctx.fillRect(xx,yy,5,7)}
- ctx.fillStyle='#4b9854';ctx.fillRect(0,horizon,w,h-horizon);
- // road perspective
- let center=w/2-playerX*0.25, topRoad=w*.10, bottomRoad=w*.88;
- poly([[center-topRoad/2,horizon],[center+topRoad/2,horizon],[center+bottomRoad/2,h],[center-bottomRoad/2,h]],'#343b43');
- // shoulders and lane edges
- ctx.strokeStyle='#f5f5e9';ctx.lineWidth=4;ctx.beginPath();ctx.moveTo(center-topRoad/2,horizon);ctx.lineTo(center-bottomRoad/2,h);ctx.moveTo(center+topRoad/2,horizon);ctx.lineTo(center+bottomRoad/2,h);ctx.stroke();
- // lane dashed markers moving toward camera
- for(let i=0;i<12;i++){let t=((i/12 + (dist*.003)%1)%1);let y=horizon+(h-horizon)*t*t;let half=topRoad/2+(bottomRoad-topRoad)/2*t*t;let x=center+Math.sin(i)*0;let dash=4+24*t;ctx.fillStyle='#f7f4d6';ctx.fillRect(center-2,y,4,dash)}
- // roadside trees
- for(let i=0;i<12;i++){let t=((i/12+(dist*.0015)%1)%1), y=horizon+(h-horizon)*t*t, spread=topRoad/2+(bottomRoad-topRoad)/2*t*t;for(let side of [-1,1]){let x=center+side*(spread+18+35*t),r=5+22*t;ctx.fillStyle='#68472b';ctx.fillRect(x-r*.12,y-r*.3,r*.24,r*.9);ctx.fillStyle='#176b3a';ctx.beginPath();ctx.arc(x,y-r*.45,r,0,Math.PI*2);ctx.fill()}}
- // car
- let carX=w/2+playerX, carY=h*.78, cw=Math.min(100,w*.19),ch=cw*.55;
- ctx.save();ctx.translate(carX,carY);ctx.rotate(steer*.07);
- ctx.fillStyle='#090e13';ctx.fillRect(-cw*.48,-ch*.35,cw*.18,ch*.42);ctx.fillRect(cw*.30,-ch*.35,cw*.18,ch*.42);
- let g=ctx.createLinearGradient(0,-ch/2,0,ch/2);g.addColorStop(0,'#ff7777');g.addColorStop(.5,'#d10c24');g.addColorStop(1,'#750719');
- ctx.fillStyle=g;ctx.beginPath();ctx.moveTo(-cw*.5,ch*.38);ctx.lineTo(-cw*.42,-ch*.22);ctx.quadraticCurveTo(-cw*.3,-ch*.55,0,-ch*.52);ctx.quadraticCurveTo(cw*.3,-ch*.55,cw*.42,-ch*.22);ctx.lineTo(cw*.5,ch*.38);ctx.quadraticCurveTo(0,ch*.55,-cw*.5,ch*.38);ctx.fill();
- ctx.fillStyle='#182e3b';ctx.beginPath();ctx.moveTo(-cw*.31,-ch*.2);ctx.quadraticCurveTo(0,-ch*.43,cw*.31,-ch*.2);ctx.lineTo(cw*.27,ch*.02);ctx.lineTo(-cw*.27,ch*.02);ctx.fill();
- ctx.fillStyle='#ffe9a0';ctx.fillRect(-cw*.42,ch*.23,cw*.13,ch*.08);ctx.fillRect(cw*.29,ch*.23,cw*.13,ch*.08);ctx.restore();
- if(started){
-  if(down('ArrowUp')||down('w')||down('W'))speed=Math.min(220,speed+0.8);
-  else speed=Math.max(0,speed-.22);
-  if(down('ArrowDown')||down('s')||down('S')||down(' '))speed=Math.max(0,speed-2.2);
-  steer=(down('ArrowLeft')||down('a')||down('A')?-1:0)+(down('ArrowRight')||down('d')||down('D')?1:0);
-  playerX+=steer*(2+speed*.025);playerX=Math.max(-w*.30,Math.min(w*.30,playerX));
-  dist+=speed*.12;
-  document.getElementById('speed').textContent='السرعة: '+Math.round(speed)+' كم/س';
- }
- requestAnimationFrame(draw)
-}
-draw();
+<div id="startscreen"><div class="panel">
+<h1>AI REAL LIFE 3D</h1>
+<p>نسخة ثلاثية الأبعاد تجريبية قابلة للتحكم.<br>تجوّل في المدينة، اقترب من السيارة الحمراء واضغط «قيادة» لتدخلها.</p>
+<button id="start">ابدأ العالم المفتوح 🚀</button>
+<div id="status">تحتاج اللعبة إلى اتصال بالإنترنت لتحميل مكتبة 3D.</div>
+</div></div>
+<script type="module">
+import * as THREE from 'https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js';
+const mount=document.getElementById('view');
+const scene=new THREE.Scene();scene.background=new THREE.Color(0x9bc9e7);scene.fog=new THREE.Fog(0x9bc9e7,55,190);
+const camera=new THREE.PerspectiveCamera(65,innerWidth/innerHeight,.1,400);
+const renderer=new THREE.WebGLRenderer({antialias:true});renderer.setPixelRatio(Math.min(devicePixelRatio,1.7));renderer.setSize(innerWidth,innerHeight);renderer.shadowMap.enabled=true;renderer.shadowMap.type=THREE.PCFSoftShadowMap;renderer.outputColorSpace=THREE.SRGBColorSpace;mount.appendChild(renderer.domElement);
+scene.add(new THREE.HemisphereLight(0xe4f5ff,0x53634b,2));
+const sun=new THREE.DirectionalLight(0xffefcf,3.2);sun.position.set(-35,65,25);sun.castShadow=true;sun.shadow.mapSize.set(1024,1024);sun.shadow.camera.left=-90;sun.shadow.camera.right=90;sun.shadow.camera.top=90;sun.shadow.camera.bottom=-90;scene.add(sun);
+const mat=(c,r=.8,m=0)=>new THREE.MeshStandardMaterial({color:c,roughness:r,metalness:m});
+const grass=mat(0x4d9858),road=mat(0x303943),line=mat(0xf4edc9),side=mat(0xb8b8a8),glass=mat(0x183849,.25,.25),red=mat(0xc90d25,.28,.55),black=mat(0x10151b),rubber=mat(0x090b0e),white=mat(0xe7e9e8);
+function box(parent,w,h,d,material,x,y,z){let o=new THREE.Mesh(new THREE.BoxGeometry(w,h,d),material);o.position.set(x,y,z);o.castShadow=true;o.receiveShadow=true;parent.add(o);return o}
+let ground=new THREE.Mesh(new THREE.PlaneGeometry(400,400),grass);ground.rotation.x=-Math.PI/2;ground.position.y=-.08;ground.receiveShadow=true;scene.add(ground);
+box(scene,13,.16,190,road,0,0,-35);box(scene,.5,.18,190,side,-6.7,.04,-35);box(scene,.5,.18,190,side,6.7,.04,-35);
+for(let z=48;z>-135;z-=9)box(scene,.16,.025,4,line,0,.1,z);
+for(let x of [-1,1])for(let z=48;z>-135;z-=18)box(scene,.12,.025,4,line,x*3.2,.1,z);
+function tree(x,z,s=1){let g=new THREE.Group();g.position.set(x,0,z);scene.add(g);let trunk=new THREE.Mesh(new THREE.CylinderGeometry(.16*s,.22*s,1.5*s,7),mat(0x60452d));trunk.position.y=.75*s;trunk.castShadow=true;g.add(trunk);let crown=new THREE.Mesh(new THREE.SphereGeometry(.95*s,9,7),mat(0x176a3c));crown.position.y=2*s;crown.scale.set(1,1.15,1);crown.castShadow=true;g.add(crown)}
+for(let z=45;z>-125;z-=11){tree(-10-(Math.sin(z)*1),z,1);tree(10+(Math.cos(z)*1),z,.95)}
+function building(x,z,w,d,h,color){let b=new THREE.Group();b.position.set(x,0,z);scene.add(b);box(b,w,h,d,mat(color),0,h/2,0);let rows=Math.floor(h/3),cols=Math.max(2,Math.floor(w/2.3));for(let yy=0;yy<rows;yy++)for(let xx=0;xx<cols;xx++){let wx=-w/2+1+(xx*(w-2)/(cols-1));let wy=2+yy*2.5;if(wy<h-.8){let win=box(b,.65,.9,.035,mat(0x9dd5e7,.3),wx,wy,d/2+.025);win.castShadow=false;let win2=box(b,.65,.9,.035,mat(0x9dd5e7,.3),wx,wy,-d/2-.025);win2.castShadow=false}}}
+const colors=[0x7f929b,0x9b8e82,0x788b99,0xb2a79a,0x6c8291];
+for(let i=0;i<22;i++){let z=45-i*9;building(-17-(i%3)*2,z,8+(i%2)*3,8,12+(i*13%27),colors[i%colors.length]);building(17+(i%3)*2,z-3,8+(i%2)*3,8,14+(i*9%25),colors[(i+2)%colors.length])}
+function makeCar(){let g=new THREE.Group();scene.add(g);box(g,2.15,.52,4.25,red,0,.85,0);box(g,1.65,.62,1.95,red,0,1.35,-.15);box(g,1.48,.45,1.55,glass,0,1.42,-.18);box(g,2.18,.12,1.0,black,0,1.12,1.55);for(let x of [-1.08,1.08])for(let z of [-1.35,1.35]){let wheel=new THREE.Mesh(new THREE.CylinderGeometry(.42,.42,.22,16),rubber);wheel.rotation.z=Math.PI/2;wheel.position.set(x,.48,z);wheel.castShadow=true;g.add(wheel)}for(let x of [-.7,.7]){box(g,.24,.18,.06,white,x,.95,2.14);box(g,.24,.18,.06,mat(0xff2738),x,.95,-2.14)}return g}
+const car=makeCar();car.position.set(2.5,0,4);car.rotation.y=Math.PI;
+function makePerson(){let g=new THREE.Group();scene.add(g);let skin=mat(0xc88e68),hood=mat(0x234f79),pants=mat(0x292b39);let body=new THREE.Mesh(new THREE.CapsuleGeometry(.38,.65,4,8),hood);body.position.y=1.35;g.add(body);let head=new THREE.Mesh(new THREE.SphereGeometry(.28,12,10),skin);head.position.y=2.12;g.add(head);let legs=box(g,.58,.75,.3,pants,0,.48,0);return g}
+const person=makePerson();person.position.set(-1.7,0,7);
+let driving=false,keys={},yaw=0,playerSpeed=0;
+document.querySelectorAll('[data-k]').forEach(b=>{let k=b.dataset.k;b.addEventListener('pointerdown',e=>{e.preventDefault();keys[k]=1;b.classList.add('pressed')});for(let ev of ['pointerup','pointercancel','pointerleave'])b.addEventListener(ev,()=>{keys[k]=0;b.classList.remove('pressed')})});
+addEventListener('keydown',e=>{let map={ArrowUp:'forward',w:'forward',ArrowDown:'back',s:'back',ArrowLeft:'left',a:'left',ArrowRight:'right',d:'right'};if(map[e.key])keys[map[e.key]]=1;if(e.key==='e')toggleDrive()});
+addEventListener('keyup',e=>{let map={ArrowUp:'forward',w:'forward',ArrowDown:'back',s:'back',ArrowLeft:'left',a:'left',ArrowRight:'right',d:'right'};if(map[e.key])keys[map[e.key]]=0});
+function toggleDrive(){let p=driving?car.position:person.position;if(!driving&&p.distanceTo(car.position)>5){document.getElementById('speed').textContent='اقترب من السيارة أولاً';return}driving=!driving;if(driving){person.visible=false;document.getElementById('speed').textContent='الوضع: قيادة'}else{person.visible=true;person.position.set(car.position.x-2,0,car.position.z+1.8);document.getElementById('speed').textContent='الوضع: مشي'}}
+document.getElementById('drive').onclick=toggleDrive;document.getElementById('switch').onclick=()=>{if(driving)toggleDrive()};
+let pointer=null,lastX=0;
+renderer.domElement.addEventListener('pointerdown',e=>{pointer=e.pointerId;lastX=e.clientX});
+renderer.domElement.addEventListener('pointermove',e=>{if(pointer===e.pointerId){yaw-=(e.clientX-lastX)*.006;lastX=e.clientX}});
+renderer.domElement.addEventListener('pointerup',()=>pointer=null);
+const clock=new THREE.Clock();
+function animate(){requestAnimationFrame(animate);let dt=Math.min(clock.getDelta(),.04);let f=(keys.forward?1:0)-(keys.back?1:0),s=(keys.right?1:0)-(keys.left?1:0);
+if(driving){playerSpeed+=(f*17-playerSpeed*1.2)*dt;if(!f)playerSpeed*=Math.pow(.88,dt*60);car.rotation.y+=s*dt*(.9+Math.abs(playerSpeed)*.025);car.translateZ(-playerSpeed*dt);car.position.x=THREE.MathUtils.clamp(car.position.x,-4.8,4.8);car.position.z=THREE.MathUtils.clamp(car.position.z,-130,55)}
+else{let dir=new THREE.Vector3(s,0,-f);if(dir.length()>0){dir.normalize().applyAxisAngle(new THREE.Vector3(0,1,0),yaw);person.position.addScaledVector(dir,dt*5);person.rotation.y=Math.atan2(dir.x,dir.z)}person.position.x=THREE.MathUtils.clamp(person.position.x,-35,35);person.position.z=THREE.MathUtils.clamp(person.position.z,-130,55);playerSpeed=0}
+let target=driving?car.position:person.position;let offset=driving?new THREE.Vector3(0,5.3,10):new THREE.Vector3(0,4.5,7);offset.applyAxisAngle(new THREE.Vector3(0,1,0),yaw+(driving?car.rotation.y-Math.PI:0));let desired=target.clone().add(offset);camera.position.lerp(desired,.09);camera.lookAt(target.x,target.y+(driving?1.1:1.4),target.z);
+document.getElementById('speed').textContent=driving?'السرعة: '+Math.round(Math.abs(playerSpeed)*8)+' كم/س':'الوضع: مشي';renderer.render(scene,camera)}
+addEventListener('resize',()=>{camera.aspect=innerWidth/innerHeight;camera.updateProjectionMatrix();renderer.setSize(innerWidth,innerHeight)});
+document.getElementById('start').onclick=()=>{document.getElementById('startscreen').style.display='none';animate()};
 </script>
 </body></html>
