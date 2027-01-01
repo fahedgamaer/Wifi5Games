@@ -1,178 +1,396 @@
 <!DOCTYPE html>
 <html lang="ar" dir="rtl">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<meta name="theme-color" content="#080b18">
-<title>NEXORA — موسوعة الألعاب</title>
-<style>
-@import url('https://fonts.googleapis.com/css2?family=Cairo:wght@400;500;600;700;800;900&display=swap');
-:root{--bg:#070914;--panel:rgba(18,23,47,.78);--line:rgba(117,139,255,.19);--cyan:#56f3ff;--violet:#a78bfa;--pink:#ff69c9;--muted:#aab2d0;--white:#f5f7ff}
-*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:radial-gradient(ellipse at 15% 5%,#17204b 0,transparent 35%),radial-gradient(ellipse at 85% 30%,#241348 0,transparent 32%),var(--bg);color:var(--white);font-family:'Cairo',sans-serif;min-height:100vh;overflow-x:hidden}
-body:before{content:"";position:fixed;inset:0;pointer-events:none;opacity:.17;background-image:linear-gradient(rgba(125,145,255,.13) 1px,transparent 1px),linear-gradient(90deg,rgba(125,145,255,.13) 1px,transparent 1px);background-size:55px 55px;mask-image:linear-gradient(to bottom,black,transparent 85%);z-index:-1}
-a{color:inherit;text-decoration:none}button,input,select{font:inherit}.wrap{width:min(1220px,92%);margin:auto}
-header{position:sticky;top:0;z-index:50;background:rgba(7,9,20,.76);backdrop-filter:blur(18px);border-bottom:1px solid var(--line)}
-.nav{height:76px;display:flex;align-items:center;justify-content:space-between;gap:18px}.brand{display:flex;align-items:center;gap:11px;font-weight:900;font-size:23px;letter-spacing:1px}.brand-mark{width:42px;height:42px;border-radius:14px;background:linear-gradient(135deg,var(--cyan),#786cff 60%,var(--pink));display:grid;place-items:center;color:#070914;font-size:22px;box-shadow:0 0 25px #56f3ff55;transform:rotate(-8deg)}.brand span{background:linear-gradient(90deg,var(--cyan),#b7a4ff);color:transparent;background-clip:text}.navlinks{display:flex;gap:23px;color:#c4c9e2;font-size:14px}.navlinks a:hover{color:var(--cyan)}.nav-actions{display:flex;gap:9px}
-.btn{border:1px solid var(--line);border-radius:13px;padding:10px 16px;color:var(--white);background:rgba(255,255,255,.05);cursor:pointer;transition:.2s}.btn:hover{transform:translateY(-2px);border-color:var(--cyan);box-shadow:0 8px 24px #56f3ff1b}.btn.primary{background:linear-gradient(110deg,#42ddeb,#8978ff);color:#080b18;border:0;font-weight:900}
-.hero{padding:76px 0 45px;display:grid;grid-template-columns:1.1fr .9fr;align-items:center;gap:30px;min-height:490px}.eyebrow{display:inline-flex;align-items:center;gap:8px;border:1px solid #56f3ff55;background:#56f3ff0d;color:var(--cyan);padding:7px 13px;border-radius:30px;font-size:12px;font-weight:800;letter-spacing:.4px}.pulse{width:7px;height:7px;background:#5affc5;border-radius:50%;box-shadow:0 0 12px #5affc5}
-h1{font-size:clamp(38px,5vw,65px);line-height:1.2;margin:18px 0 14px;font-weight:900;letter-spacing:-1.5px}h1 .grad{background:linear-gradient(90deg,var(--cyan),#b8a2ff 55%,var(--pink));color:transparent;background-clip:text}.hero p{color:var(--muted);font-size:16px;line-height:2;max-width:620px;margin:0 0 25px}.hero-search{display:flex;gap:9px;background:rgba(20,26,52,.88);border:1px solid #758bff55;padding:8px;border-radius:17px;max-width:650px;box-shadow:0 15px 50px #0005}.hero-search input{flex:1;min-width:0;background:transparent;border:0;outline:0;color:white;padding:8px 12px}.hero-search input::placeholder{color:#8992b5}.hero-visual{height:370px;position:relative;display:grid;place-items:center;perspective:900px}.orb{width:270px;height:270px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#8afaff 0,#3d7dff 16%,#5b37bd 43%,#11152f 70%);box-shadow:0 0 55px #5a8dff66, inset -20px -25px 50px #070914;position:relative;transform:rotateX(18deg);animation:float 6s ease-in-out infinite}.orb:before,.orb:after{content:"";position:absolute;inset:-35px;border:1px solid #56f3ff77;border-radius:50%;transform:rotateX(68deg) rotateZ(-25deg)}.orb:after{inset:-60px;border-color:#b58aff66;transform:rotateX(68deg) rotateZ(35deg)}.orbit-card{position:absolute;padding:12px 16px;background:rgba(13,18,42,.85);border:1px solid #9aa7ff55;border-radius:14px;backdrop-filter:blur(12px);box-shadow:0 15px 35px #0006;font-size:12px}.orbit-card b{display:block;color:var(--cyan);font-size:18px}.oc1{top:32px;right:0}.oc2{bottom:48px;left:0}.oc3{top:45%;left:3%}@keyframes float{50%{transform:translateY(-13px) rotateX(18deg) rotateY(8deg)}}
-.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:13px;margin:8px auto 55px}.stat{background:linear-gradient(145deg,rgba(27,34,70,.8),rgba(13,17,37,.7));border:1px solid var(--line);border-radius:17px;padding:18px 20px;box-shadow:inset 0 1px #ffffff0a}.stat strong{font-size:26px;color:var(--cyan);display:block}.stat span{font-size:12px;color:var(--muted)}
-.section-head{display:flex;justify-content:space-between;align-items:end;gap:15px;margin:48px 0 18px}.section-head h2{font-size:25px;margin:0}.section-head p{color:var(--muted);margin:5px 0 0;font-size:13px}.chips{display:flex;gap:9px;flex-wrap:wrap;margin:18px 0 22px}.chip{padding:8px 15px;border:1px solid var(--line);border-radius:30px;background:#11162d;color:#cbd0e6;cursor:pointer;font-size:13px}.chip.active,.chip:hover{background:linear-gradient(100deg,#1b6576,#443477);border-color:#56f3ff;color:white}
-.toolbar{display:flex;gap:10px;flex-wrap:wrap;margin:16px 0}.toolbar input,.toolbar select{background:#11162d;border:1px solid var(--line);color:white;border-radius:12px;padding:11px 13px;outline:none}.toolbar input{flex:1;min-width:220px}.toolbar select option{background:#11162d}
-.games-grid{display:grid;grid-template-columns:repeat(5,1fr);gap:13px}.game-card{border:1px solid var(--line);border-radius:17px;overflow:hidden;background:linear-gradient(145deg,#171d3a,#0e1227);cursor:pointer;transition:.25s;position:relative}.game-card:hover{transform:translateY(-5px);border-color:#56f3ff99;box-shadow:0 15px 35px #0006}.game-art{height:112px;display:grid;place-items:center;font-size:40px;position:relative;overflow:hidden;background:radial-gradient(circle at 30% 20%,var(--c1),transparent 55%),linear-gradient(135deg,var(--c2),#101329)}.game-art:after{content:"";position:absolute;width:160px;height:160px;border:1px solid #ffffff26;border-radius:50%;transform:translate(45px,35px);box-shadow:0 0 0 15px #ffffff08,0 0 0 30px #ffffff05}.game-info{padding:12px}.game-info h3{margin:0 0 4px;font-size:14px}.game-info small{color:var(--muted);font-size:11px}.game-count{position:absolute;top:9px;left:9px;background:#080b18b8;border:1px solid #ffffff25;border-radius:20px;padding:4px 8px;font-size:10px}
-.qa-layout{display:grid;grid-template-columns:1fr 300px;gap:18px}.qa-list{display:grid;gap:11px}.qa-card{border:1px solid var(--line);border-radius:16px;background:rgba(17,22,45,.82);padding:17px 18px;transition:.2s}.qa-card:hover{border-color:#56f3ff77}.qa-top{display:flex;justify-content:space-between;gap:12px;align-items:center}.qa-top h3{font-size:15px;margin:0;line-height:1.8}.tag{font-size:10px;color:var(--cyan);background:#56f3ff12;border:1px solid #56f3ff33;padding:4px 8px;border-radius:20px;white-space:nowrap}.answer{color:#c0c7df;font-size:13px;line-height:2;margin:10px 0 0}.qa-actions{display:flex;gap:8px;margin-top:12px}.mini{font-size:11px;padding:6px 10px;border-radius:9px}
-.sidebox{border:1px solid var(--line);background:rgba(17,22,45,.72);border-radius:17px;padding:18px;height:max-content;position:sticky;top:94px}.sidebox h3{margin:0 0 14px}.side-link{padding:10px 0;border-bottom:1px solid #ffffff0c;display:flex;justify-content:space-between;color:#c4cbe3;font-size:13px;cursor:pointer}.side-link:hover{color:var(--cyan)}.side-link:last-child{border:0}
-.quiz{border:1px solid #9b8aff55;border-radius:20px;padding:25px;background:radial-gradient(circle at 100% 0,#3b2674aa,transparent 50%),#12152d;margin:55px 0}.quiz h2{margin:0 0 7px}.quiz p{color:var(--muted);font-size:13px}.quiz-question{font-size:19px;font-weight:800;margin:20px 0}.options{display:grid;grid-template-columns:repeat(2,1fr);gap:10px}.option{padding:13px;border:1px solid var(--line);border-radius:12px;background:#0c1126;color:white;text-align:right;cursor:pointer}.option:hover{border-color:var(--cyan)}.option.correct{border-color:#3de6a0;background:#123b35}.option.wrong{border-color:#ff6c8d;background:#401e32}
-.scoreboard{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin:18px 0}.score-tile{background:#0b1025;border:1px solid var(--line);border-radius:13px;padding:12px}.score-tile strong{display:block;font-size:22px;color:var(--cyan)}.score-tile span{font-size:11px;color:var(--muted)}.rankline{margin-top:13px;background:#0b1025;border:1px solid #a78bfa55;border-radius:12px;padding:12px;color:#dcd7ff;font-size:13px}.difficulty{font-size:10px;padding:4px 8px;border-radius:20px;white-space:nowrap}.easy{color:#5affc5;background:#5affc511;border:1px solid #5affc544}.medium{color:#ffd36b;background:#ffd36b11;border:1px solid #ffd36b44}.hard{color:#ff8eb4;background:#ff8eb411;border:1px solid #ff8eb444}
-@media(max-width:600px){.scoreboard{grid-template-columns:repeat(2,1fr)}}
-footer{border-top:1px solid var(--line);margin-top:65px;padding:28px 0;color:#8e97b9;font-size:12px}.footer-row{display:flex;justify-content:space-between;gap:15px;flex-wrap:wrap}
-.modal{position:fixed;inset:0;background:#02040bd9;display:none;place-items:center;z-index:100;padding:18px}.modal.show{display:grid}.modal-box{width:min(650px,100%);max-height:85vh;overflow:auto;border:1px solid #7185ff66;background:#10152e;border-radius:22px;padding:24px;box-shadow:0 25px 90px #000b}.modal-head{display:flex;justify-content:space-between;align-items:center;gap:10px}.modal-head h2{margin:0;font-size:21px}.close{border:0;background:#ffffff12;color:white;border-radius:10px;width:36px;height:36px;cursor:pointer;font-size:20px}.modal-answer{color:#cbd2e9;line-height:2.1;font-size:14px;margin-top:18px}.empty{text-align:center;padding:35px;color:var(--muted);border:1px dashed var(--line);border-radius:15px}
-.toast{position:fixed;bottom:20px;left:20px;background:#142442;border:1px solid #56f3ff66;padding:12px 18px;border-radius:12px;z-index:200;opacity:0;transform:translateY(12px);transition:.25s;pointer-events:none}.toast.show{opacity:1;transform:translateY(0)}
-@media(max-width:950px){.games-grid{grid-template-columns:repeat(4,1fr)}.hero{grid-template-columns:1fr .7fr}.qa-layout{grid-template-columns:1fr 250px}}
-@media(max-width:720px){.nav{height:65px}.navlinks{display:none}.hero{grid-template-columns:1fr;padding-top:48px}.hero-visual{height:260px;grid-row:1}.orb{width:190px;height:190px}.oc1{right:4%}.oc2{bottom:15px}.stats{grid-template-columns:repeat(2,1fr)}.games-grid{grid-template-columns:repeat(3,1fr)}.qa-layout{grid-template-columns:1fr}.sidebox{position:static;order:-1}.options{grid-template-columns:1fr}}
-@media(max-width:460px){.games-grid{grid-template-columns:repeat(2,1fr)}.brand{font-size:19px}.nav-actions .btn{padding:8px 10px;font-size:12px}.hero-search{flex-wrap:wrap}.hero-search input{flex-basis:100%}.section-head{align-items:start;flex-direction:column}}
-</style>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>WiFi 5 Games | منصة الجيمنج ثلاثية الأبعاد</title>
+  <script src="https://cdn.tailwindcss.com/3.4.17"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800;900&display=swap" rel="stylesheet" />
+  <style>
+    * { font-family: 'Cairo', system-ui, -apple-system, sans-serif; }
+    html { scroll-behavior: smooth; }
+    body { background: #040711; color: #f8fafc; min-height: 100vh; overflow-x: hidden; }
+    #bg3d { position: fixed; inset: 0; width: 100vw; height: 100vh; z-index: 0; pointer-events: none; }
+    .content-layer { position: relative; z-index: 10; }
+    .glass { background: rgba(9, 14, 28, 0.72); backdrop-filter: blur(18px); border: 1px solid rgba(56, 189, 248, 0.16); }
+    .glass-strong { background: rgba(6, 10, 22, 0.90); backdrop-filter: blur(22px); border: 1px solid rgba(56, 189, 248, 0.28); }
+    .card-3d { transform-style: preserve-3d; transition: transform 0.25s ease, box-shadow 0.35s ease, border-color 0.35s ease; will-change: transform; }
+    .card-3d:hover { border-color: rgba(34, 211, 238, 0.6); box-shadow: 0 24px 50px -15px rgba(14, 165, 233, 0.4), 0 0 28px rgba(168, 85, 247, 0.25); }
+    .deal-card:hover { border-color: rgba(16, 185, 129, 0.65); box-shadow: 0 24px 50px -15px rgba(16, 185, 129, 0.38); }
+    .leak-card:hover { border-color: rgba(244, 63, 94, 0.65); box-shadow: 0 24px 50px -15px rgba(244, 63, 94, 0.38); }
+    .line-clamp-2 { display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
+    .line-clamp-3 { display: -webkit-box; -webkit-line-clamp: 3; -webkit-box-orient: vertical; overflow: hidden; }
+    @keyframes floatSlow { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-8px); } }
+    .float-slow { animation: floatSlow 4s ease-in-out infinite; }
+    @keyframes pulseRing { 0%, 100% { box-shadow: 0 0 0 0 rgba(34, 211, 238, 0.55), 0 0 26px rgba(168, 85, 247, 0.45); } 50% { box-shadow: 0 0 0 10px rgba(34, 211, 238, 0), 0 0 38px rgba(168, 85, 247, 0.75); } }
+    .ai-fab { animation: pulseRing 2.8s infinite; }
+    @keyframes liveDot { 0%, 100% { opacity: 1; } 50% { opacity: 0.4; } }
+    .live-dot { animation: liveDot 1.6s infinite; }
+    .scrollbar-thin::-webkit-scrollbar { height: 6px; width: 6px; }
+    .scrollbar-thin::-webkit-scrollbar-thumb { background: rgba(100, 116, 139, 0.45); border-radius: 999px; }
+  </style>
 </head>
 <body>
-<header><div class="wrap nav">
- <a class="brand" href="#"><div class="brand-mark">N</div><span>NEXORA</span></a>
- <nav class="navlinks"><a href="#home">الرئيسية</a><a href="#games">الألعاب</a><a href="#questions">الأسئلة والأجوبة</a><a href="#quiz">اختبر نفسك</a></nav>
- <div class="nav-actions"><button class="btn" onclick="showFavorites()">♡ المفضلة</button><button class="btn primary" onclick="document.querySelector('#questions').scrollIntoView()">اكتشف الآن</button></div>
-</div></header>
-<main class="wrap">
-<section class="hero" id="home">
- <div><div class="eyebrow"><i class="pulse"></i> موسوعة اللاعبين الرقمية</div>
- <h1>اكتشف عالم الألعاب<br><span class="grad">بلا حدود.</span></h1>
- <p>من أسرار الألعاب إلى أدق التفاصيل. ابحث، تعلّم، اختبر معلوماتك، واكتشف آلاف الأسئلة والأجوبة في وجهة واحدة صُممت لعشاق الألعاب.</p>
- <div class="hero-search"><input id="mainSearch" placeholder="ابحث عن لعبة، سؤال، أو معلومة..." onkeydown="if(event.key==='Enter')searchFromHero()"><button class="btn primary" onclick="searchFromHero()">ابدأ البحث ↗</button></div>
- </div>
- <div class="hero-visual"><div class="orb"></div><div class="orbit-card oc1"><b id="heroQuestionCount">10,000+</b>سؤال وجواب</div><div class="orbit-card oc2"><b>100+</b>لعبة وفئة</div><div class="orbit-card oc3"><b>∞</b>اكتشف وتعلّم</div></div>
-</section>
-<section class="stats">
- <div class="stat"><strong id="statQuestions">10,000+</strong><span>سؤال وجواب في المكتبة</span></div>
- <div class="stat"><strong id="statGames">100</strong><span>لعبة ضمن الفهرس</span></div>
- <div class="stat"><strong>24/7</strong><span>مكتبتك متاحة دائماً</span></div>
- <div class="stat"><strong>مجاني</strong><span>تصفح واختبر معلوماتك</span></div>
-</section>
-<section id="games">
- <div class="section-head"><div><h2>استكشف حسب اللعبة</h2><p>اختر لعبتك لتظهر الأسئلة المتعلقة بها.</p></div></div>
- <div class="chips" id="categoryChips"></div>
- <div class="games-grid" id="gamesGrid"></div>
-</section>
-<section id="questions">
- <div class="section-head"><div><h2>مكتبة الأسئلة والأجوبة</h2><p>استخدم البحث والتصنيفات للوصول إلى المعلومة التي تريدها.</p></div><span class="tag" id="resultCount">جاري التحميل...</span></div>
- <div class="toolbar"><input id="questionSearch" placeholder="اكتب سؤالك أو اسم اللعبة..." oninput="renderQuestions()"><select id="gameFilter" onchange="renderQuestions()"><option value="all">كل الألعاب</option></select><select id="sortFilter" onchange="renderQuestions()"><option value="default">الترتيب الافتراضي</option><option value="az">اسم اللعبة: أ-ي</option></select></div>
- <div class="qa-layout"><div class="qa-list" id="qaList"></div><aside class="sidebox"><h3>⚡ اكتشف بسرعة</h3><div class="side-link" onclick="randomQuestion()">سؤال عشوائي <span>↗</span></div><div class="side-link" onclick="showFavorites()">أسئلتي المفضلة <span>♡</span></div><div class="side-link" onclick="clearFilters()">عرض كل الأسئلة <span>⌘</span></div><div class="side-link" onclick="document.querySelector('#quiz').scrollIntoView()">اختبار معلوماتك <span>✦</span></div><hr style="border:0;border-top:1px solid var(--line);margin:16px 0"><small style="color:var(--muted);line-height:2">ملاحظة: هذه نسخة أولية بمحتوى إرشادي مولّد ومنظم، وليست قاعدة حقائق موثقة بالكامل. راجع معلومات كل لعبة قبل اعتمادها كمرجع نهائي.</small></aside></div>
-</section>
-<section class="quiz" id="quiz"><div class="eyebrow">تحدي اللاعب • اجمع النقاط وارتقِ بالمستوى</div><h2>هل أنت خبير ألعاب؟</h2><p>أجب إجابة صحيحة لتحصل على نقاط. كلما زادت صعوبة السؤال زادت مكافأتك!</p>
-<div class="scoreboard">
- <div class="score-tile"><strong id="scorePoints">0</strong><span>مجموع النقاط</span></div>
- <div class="score-tile"><strong id="scoreCorrect">0</strong><span>إجابات صحيحة</span></div>
- <div class="score-tile"><strong id="scoreStreak">0</strong><span>الإجابات المتتالية</span></div>
- <div class="score-tile"><strong id="scoreRank">مبتدئ</strong><span>رتبتك الحالية</span></div>
-</div>
-<div class="rankline" id="rankProgress">ابدأ اللعب واجمع النقاط للوصول إلى رتبة أعلى.</div>
-<div class="quiz-question" id="quizQuestion">اضغط على زر ابدأ الاختبار.</div>
-<div id="quizDifficulty"></div><div class="options" id="quizOptions"></div>
-<div style="display:flex;gap:10px;align-items:center;margin-top:17px;flex-wrap:wrap"><button class="btn primary" onclick="startQuiz()">ابدأ الاختبار</button><button class="btn" onclick="resetScore()">إعادة تصفير النقاط</button><span id="quizFeedback" style="color:var(--muted);font-size:13px"></span></div></section>
-</main>
-<footer><div class="wrap footer-row"><div><b style="color:var(--cyan);font-size:17px">NEXORA</b><br>بوابتك إلى معرفة عالم الألعاب.</div><div>© 2026 NEXORA. صُنع لعشاق الألعاب.</div></div></footer>
-<div class="modal" id="questionModal" onclick="if(event.target===this)closeModal()"><div class="modal-box"><div class="modal-head"><h2 id="modalTitle">السؤال</h2><button class="close" onclick="closeModal()">×</button></div><div class="tag" id="modalGame"></div><div class="modal-answer" id="modalAnswer"></div><div class="qa-actions"><button class="btn mini" id="modalFav" onclick="toggleModalFavorite()">♡ أضف للمفضلة</button><button class="btn mini" onclick="copyCurrent()">نسخ السؤال والجواب</button></div></div></div>
-<div class="toast" id="toast"></div>
-<script>
-const games=[
-["Grand Theft Auto V","عالم مفتوح","🚘"],["Grand Theft Auto Online","عالم مفتوح","🌆"],["Grand Theft Auto IV","عالم مفتوح","🚕"],["Red Dead Redemption 2","عالم مفتوح","🤠"],["Minecraft","بناء وبقاء","⛏️"],["Fortnite","باتل رويال","🌀"],["PUBG: Battlegrounds","باتل رويال","🎯"],["Call of Duty: Warzone","تصويب","💥"],["Call of Duty: Modern Warfare III","تصويب","🪖"],["Counter-Strike 2","تصويب","🎯"],["Valorant","تصويب","🧿"],["Apex Legends","باتل رويال","🚀"],["Free Fire","باتل رويال","🔥"],["Roblox","اجتماعية","🧱"],["Rocket League","رياضة","⚽"],["EA SPORTS FC 25","رياضة","⚽"],["eFootball","رياضة","🥅"],["Forza Horizon 5","سباقات","🏎️"],["Forza Motorsport","سباقات","🏁"],["Need for Speed Heat","سباقات","🚗"],["The Crew Motorfest","سباقات","🏝️"],["Assetto Corsa","سباقات","🏎️"],["Euro Truck Simulator 2","محاكاة","🚛"],["BeamNG.drive","محاكاة","🚙"],["The Sims 4","محاكاة","🏡"],["Cities: Skylines II","محاكاة","🏙️"],["Terraria","بناء وبقاء","🪓"],["ARK: Survival Evolved","بناء وبقاء","🦖"],["Rust","بناء وبقاء","🛠️"],["Valheim","بناء وبقاء","🛡️"],["The Witcher 3","مغامرات","🐺"],["Cyberpunk 2077","مغامرات","🌃"],["Elden Ring","مغامرات","⚔️"],["Dark Souls III","مغامرات","🗡️"],["Hogwarts Legacy","مغامرات","🪄"],["God of War Ragnarök","مغامرات","🪓"],["Marvel’s Spider-Man Remastered","مغامرات","🕷️"],["Horizon Forbidden West","مغامرات","🏹"],["Assassin’s Creed Valhalla","مغامرات","🛡️"],["Ghost of Tsushima","مغامرات","🌸"],["Resident Evil 4","رعب","🧟"],["Resident Evil Village","رعب","🏚️"],["Silent Hill 2","رعب","🌫️"],["Dead by Daylight","رعب","👁️"],["Phasmophobia","رعب","👻"],["Dota 2","استراتيجية","🧙"],["League of Legends","استراتيجية","⚔️"],["Overwatch 2","تصويب","🤖"],["Team Fortress 2","تصويب","🎩"],["Rainbow Six Siege","تصويب","🛡️"],["Stardew Valley","محاكاة","🌱"],["Animal Crossing: New Horizons","محاكاة","🏝️"],["Among Us","اجتماعية","🚀"],["Fall Guys","اجتماعية","🫘"],["Sea of Thieves","مغامرات","🏴‍☠️"],["Subnautica","بقاء","🌊"],["No Man’s Sky","مغامرات","🪐"],["The Long Dark","بقاء","❄️"],["Hades","مغامرات","🔥"],["Hollow Knight","مغامرات","🐞"],["Cuphead","مغامرات","☕"],["Celeste","منصات","🏔️"],["Ori and the Will of the Wisps","منصات","✨"],["It Takes Two","تعاونية","🤝"],["A Way Out","تعاونية","🔓"],["Baldur’s Gate 3","تقمص أدوار","🐉"],["Final Fantasy VII Rebirth","تقمص أدوار","🌌"],["Monster Hunter: World","مغامرات","🐲"],["Dragon’s Dogma 2","تقمص أدوار","🐉"],["Persona 5 Royal","تقمص أدوار","🎭"],["Genshin Impact","تقمص أدوار","🌠"],["Honkai: Star Rail","تقمص أدوار","🚄"],["Zenless Zone Zero","أكشن","⚡"],["Warframe","أكشن","🦾"],["Destiny 2","تصويب","🌌"],["Borderlands 3","تصويب","🔫"],["Dying Light 2","بقاء","🧟"],["Days Gone","بقاء","🏍️"],["The Last of Us Part I","مغامرات","🍄"],["Uncharted 4","مغامرات","🧭"],["Detroit: Become Human","قصصي","🤖"],["Life is Strange","قصصي","📷"],["Until Dawn","رعب","🌲"],["Alan Wake 2","رعب","🔦"],["Control","أكشن","🌀"],["Quantum Break","أكشن","⏱️"],["Mortal Kombat 1","قتال","🥊"],["Tekken 8","قتال","👊"],["Street Fighter 6","قتال","🥋"],["WWE 2K25","رياضة","🤼"],["NBA 2K25","رياضة","🏀"],["F1 24","سباقات","🏁"],["Dirt Rally 2.0","سباقات","🏆"],["Microsoft Flight Simulator","محاكاة","✈️"],["Farming Simulator 25","محاكاة","🚜"],["Planet Zoo","محاكاة","🦁"],["Kerbal Space Program","محاكاة","🚀"],["Age of Empires IV","استراتيجية","🏰"],["Civilization VI","استراتيجية","🌍"],["StarCraft II","استراتيجية","👾"],["The Forest","بقاء","🌳"],["Sons of the Forest","بقاء","🪵"],["Lethal Company","تعاونية","📡"],["Palworld","بقاء","🐾"],["Black Myth: Wukong","أكشن","🐒"]
-];
-const categories=["الكل",...new Set(games.map(g=>g[1]))];
-const intents=[
-["كيف أبدأ في {g}؟","ابدأ بفهم أساسيات التحكم والواجهة، ثم نفّذ المهام أو التحديات التعليمية إن كانت متاحة. جرّب الأنظمة بالتدريج ولا تتعجل التقدم."],
-["ما أفضل نصيحة للمبتدئين في {g}؟","تعلّم الأساسيات أولاً، واستخدم الإعدادات المناسبة لجهازك، وخصص وقتاً للتدرب. مشاهدة شرح حديث للمبتدئين قد تختصر عليك الكثير."],
-["كيف أطور مستواي في {g}؟","ضع هدفاً صغيراً لكل جلسة، وراجع أخطاءك، وتدرّب على المهارة التي تجدها أصعب. الاستمرارية أهم من اللعب لساعات طويلة دون تركيز."],
-["هل يمكن لعب {g} مع الأصدقاء؟","يعتمد ذلك على نمط اللعب والإصدار والمنصة. تحقق من صفحة اللعبة الرسمية لمعرفة دعم اللعب الجماعي أو اللعب المشترك بين المنصات."],
-["ما المنصة المناسبة لتجربة {g}؟","اختر المنصة التي يتوفر عليها الإصدار الذي تريده وتناسب ميزانيتك. تحقق من متطلبات التشغيل والتوافق قبل الشراء أو التنزيل."],
-["كيف أحسن أداء {g}؟","أغلق البرامج غير الضرورية، وحدّث تعريف بطاقة الرسوميات، وخفّض الظلال والمؤثرات الثقيلة تدريجياً حتى تصل إلى توازن مناسب بين الجودة والسلاسة."],
-["كيف أختار إعدادات التحكم في {g}؟","ابدأ بالإعدادات الافتراضية، ثم عدّل الحساسية وتوزيع الأزرار حسب راحتك. اختبر كل تغيير لفترة قبل اعتماد إعداد جديد."],
-["هل تحتاج {g} إلى اتصال بالإنترنت؟","تختلف متطلبات الاتصال حسب الإصدار وأنماط اللعب. بعض الألعاب تسمح بأوضاع فردية دون اتصال، بينما تتطلب ميزات أخرى اتصالاً دائماً. راجع متطلبات الناشر."],
-["كيف أحافظ على تقدمي في {g}؟","تأكد من تفعيل الحفظ داخل اللعبة، وتحقق من وجود حفظ سحابي إن كانت منصتك تدعمه. لا تحذف ملفات الحفظ قبل التأكد من وجود نسخة احتياطية."],
-["أين أجد نصائح متقدمة عن {g}؟","ابحث في أدلة المجتمع الموثوقة، وملاحظات التحديث الرسمية، ومنتديات اللعبة. انتبه إلى تاريخ الدليل لأن التحديثات قد تغيّر أساليب اللعب."],
-["ما الأخطاء الشائعة في {g}؟","من الأخطاء الشائعة تجاهل التعليمات، وعدم تجربة الإعدادات، والتسرع في اتخاذ القرارات. تعلّم من التجربة ولا تستخدم ملفات أو أدوات مجهولة."],
-["كيف أتعامل مع التحديثات في {g}؟","اقرأ ملاحظات التحديث من الموقع الرسمي، وتأكد من مساحة التخزين الكافية، وخذ نسخة احتياطية من ملفاتك المهمة إن كان ذلك مناسباً."],
-["هل تدعم {g} اللعب المشترك؟","ميزة اللعب المشترك تختلف حسب اللعبة والمنصة والإصدار. راجع قائمة المنصات المدعومة وإعدادات الحساب الرسمية قبل محاولة دعوة أصدقائك."],
-["كيف أختار مستوى الصعوبة في {g}؟","إذا كانت هذه تجربتك الأولى فابدأ بالمستوى العادي أو الموصى به. يمكنك رفع الصعوبة لاحقاً بعد فهم الأنظمة الأساسية."],
-["ما الذي يجعل تجربة {g} ممتعة؟","حدد ما تستمتع به أكثر: الاستكشاف أو التحدي أو القصة أو اللعب مع الأصدقاء. لا توجد طريقة واحدة صحيحة للاستمتاع باللعبة."],
-["كيف أتجنب فقدان الحساب في {g}؟","استخدم كلمة مرور فريدة، وفعل التحقق بخطوتين إن توفر، ولا تشارك رموز الدخول أو بيانات الحساب مع أي شخص."],
-["هل توجد إضافات أو محتويات إضافية لـ {g}؟","قد تتوفر توسعات أو محتويات قابلة للتنزيل بحسب الإصدار والمنصة. تحقق من المتجر الرسمي ووصف المحتوى قبل الشراء."],
-["كيف أبلغ عن لاعب مخالف في {g}؟","استخدم نظام الإبلاغ داخل اللعبة أو المنصة، واختر سبباً دقيقاً وقدّم المعلومات المطلوبة دون نشر بيانات شخصية."],
-["كيف أتحقق من متطلبات تشغيل {g}؟","راجع صفحة اللعبة الرسمية أو متجر المنصة لمعرفة الحد الأدنى والمواصفات الموصى بها، ثم قارنها بمكونات جهازك."],
-["ما أفضل طريقة لتعلم خرائط {g}؟","استكشف المناطق تدريجياً، واستفد من الخريطة والعلامات داخل اللعبة، ودوّن الأماكن المهمة. تجنب الاعتماد على خرائط قديمة بعد التحديثات."],
-["كيف أختار نسخة {g} المناسبة؟","قارن محتويات الإصدارات والمنصات واللغات والدعم المتاح. اقرأ تفاصيل النسخة بعناية حتى لا تدفع مقابل محتوى لا تحتاجه."],
-["هل يمكن تخصيص الشخصية في {g}؟","يعتمد ذلك على أنظمة التخصيص الموجودة في اللعبة. افتح قوائم الشخصية أو المظهر، وراجع خيارات التخصيص المتاحة في إصدارك."],
-["كيف أبدأ اللعب التنافسي في {g}؟","تعرّف إلى القواعد أولاً، وتدرّب في الأنماط غير المصنفة إن وجدت، ثم ادخل المنافسة عندما تصبح مرتاحاً مع التحكم والاستراتيجيات."],
-["كيف أستمتع بالقصة في {g}؟","اتبع تسلسل المهام، واقرأ الحوارات والملاحظات الاختيارية، وخذ وقتك في الاستكشاف. تجنب الحرق إذا كنت تريد اكتشاف الأحداث بنفسك."],
-["ما الذي أفعله إذا واجهت خطأ في {g}؟","أعد تشغيل اللعبة والجهاز، وتحقق من التحديثات وسلامة الملفات، ثم راجع صفحة الدعم الرسمية. لا تنزّل ملفات إصلاح مجهولة المصدر."],
-["كيف أختار فريقاً جيداً في {g}؟","ابحث عن توازن الأدوار والتواصل والاحترام. الفريق المتعاون غالباً أفضل من مجموعة لاعبين يركز كل منهم على نفسه."],
-["هل توجد نصائح لتوفير مساحة {g}؟","راجع حجم التثبيت والمحتوى الاختياري، واحذف اللغات أو الحزم غير المستخدمة إن سمحت اللعبة بذلك. لا تحذف ملفات أساسية يدوياً."],
-["كيف أتعلم اقتصاد {g} داخل اللعبة؟","راقب مصادر المكافآت وتكاليف العناصر، وحدد أولوياتك قبل الإنفاق. تجنب شراء عناصر لا تحتاجها لمجرد أنها متاحة."],
-["كيف ألعب {g} بأمان؟","نزّل اللعبة من متجر رسمي، ولا تستخدم برامج غش أو ملفات مجهولة، واحمِ بيانات حسابك، وخذ استراحة منتظمة أثناء اللعب."],
-["ما طريقة تحسين تجربة {g}؟","اضبط الصوت والصورة والتحكم بما يناسبك، وتأكد من تحديث اللعبة، واختر نمط اللعب الذي ينسجم مع وقتك واهتماماتك."]
-];
-const variants=["ما الطريقة الصحيحة؟","ما الذي يجب أن أعرفه؟","هل لديك إرشادات عملية؟","ما أهم شيء يجب الانتباه إليه؟"];
-let allQA=[],favorites=new Set(JSON.parse(localStorage.getItem('nexora_favs')||'[]')),currentQuestion=null,filteredMode='all',quizCurrent=null;
-function buildDatabase(){
- let id=1;
- games.forEach((g,gi)=>{
-  intents.forEach((it,ii)=>{
-   let q=it[0].replaceAll('{g}',g[0]);
-   let a=it[1].replaceAll('{g}',g[0]);
-   allQA.push({id:id++,game:g[0],category:g[1],question:q,answer:a,kind:'إرشاد عام',difficulty:(ii%3===0?'easy':ii%3===1?'medium':'hard')});
-   if(ii<20){allQA.push({id:id++,game:g[0],category:g[1],question:q.replace('؟','؟ '+variants[(gi+ii)%variants.length]),answer:a,kind:'نصيحة',difficulty:(ii%3===0?'easy':ii%3===1?'medium':'hard')});
-   }
-  });
- });
- // Pad the knowledge library to a 10,000-entry searchable catalogue using clearly-labelled learning prompts.
- let base=allQA.slice();
- const prompts=["ما الذي تنصح به لاعباً جديداً؟","كيف أضع خطة تدريب أسبوعية؟","ما أفضل طريقة لمراجعة تقدمي؟","كيف أوازن بين المتعة والتحدي؟","ما الذي أراجعه قبل بدء جلسة اللعب؟"];
- let p=0;
- while(allQA.length<10000){
-  const b=base[p%base.length],suffix=prompts[Math.floor(p/base.length)%prompts.length];
-  allQA.push({id:id++,game:b.game,category:b.category,question:suffix+" ("+b.game+")",answer:"لتحسين تجربتك في "+b.game+"، حدد هدفاً واضحاً للجلسة، وراجع إعداداتك، وتدرّب تدريجياً، واستعن بالمصادر الرسمية والمجتمعية الحديثة. هذه إرشادات عامة وليست معلومة خاصة بمرحلة أو تحديث محدد.",kind:'إرشاد عام',difficulty:(p%3===0?'easy':p%3===1?'medium':'hard')});
-  p++;
- }
-}
-function toast(msg){let t=document.getElementById('toast');t.textContent=msg;t.classList.add('show');setTimeout(()=>t.classList.remove('show'),2200)}
-function renderCategories(){let el=document.getElementById('categoryChips');el.innerHTML=categories.map(c=>`<button class="chip ${c==='الكل'?'active':''}" onclick="setCategory('${c}',this)">${c}</button>`).join('')}
-function setCategory(c,btn){document.querySelectorAll('.chip').forEach(x=>x.classList.remove('active'));btn.classList.add('active');filteredMode=c;renderGames();document.getElementById('gameFilter').value='all';renderQuestions()}
-function renderGames(){let selected=filteredMode==='الكل'?games:games.filter(g=>g[1]===filteredMode);document.getElementById('gamesGrid').innerHTML=selected.slice(0,20).map((g,i)=>`<div class="game-card" onclick="selectGame('${g[0].replaceAll("'","\\'")}')"><div class="game-art" style="--c1:${['#1bbed1','#7b54dc','#e35b9e','#458bcb','#8c65b9'][i%5]};--c2:${['#102e55','#251b4c','#421b45','#172d4b'][i%4]}">${g[2]}<span class="game-count">${allQA.filter(q=>q.game===g[0]).length} سؤال</span></div><div class="game-info"><h3>${g[0]}</h3><small>${g[1]}</small></div></div>`).join('')}
-function selectGame(name){document.getElementById('gameFilter').value=name;document.getElementById('questionSearch').value='';renderQuestions();document.getElementById('questions').scrollIntoView({behavior:'smooth'})}
-function renderFilter(){document.getElementById('gameFilter').innerHTML='<option value="all">كل الألعاب</option>'+games.map(g=>`<option value="${g[0]}">${g[0]}</option>`).join('')}
-function renderQuestions(){let term=document.getElementById('questionSearch').value.trim().toLowerCase(),game=document.getElementById('gameFilter').value,sort=document.getElementById('sortFilter').value;
- let arr=allQA.filter(q=>(game==='all'||q.game===game)&&(filteredMode==='الكل'||game!=='all'||q.category===filteredMode)&&(!term||(q.question+' '+q.answer+' '+q.game).toLowerCase().includes(term)));
- if(sort==='az')arr.sort((a,b)=>a.game.localeCompare(b.game,'ar'));
- document.getElementById('resultCount').textContent=arr.length.toLocaleString('en-US')+' نتيجة';
- let shown=arr.slice(0,60);
- document.getElementById('qaList').innerHTML=shown.length?shown.map(q=>`<article class="qa-card"><div class="qa-top"><h3>${escapeHTML(q.question)}</h3><span class="tag">${escapeHTML(q.game)}</span><span class="difficulty ${q.difficulty}">${difficultyLabel(q.difficulty)}</span></div><p class="answer">${escapeHTML(q.answer)}</p><div class="qa-actions"><button class="btn mini" onclick="toggleFavorite(${q.id})">${favorites.has(q.id)?'♥ محفوظ':'♡ حفظ'}</button><button class="btn mini" onclick="openQuestion(${q.id})">عرض التفاصيل</button></div></article>`).join(''):'<div class="empty">لا توجد نتائج مطابقة. جرّب كلمة بحث أخرى.</div>';
- if(arr.length>60)document.getElementById('qaList').insertAdjacentHTML('beforeend',`<div class="empty">نعرض أول 60 نتيجة من أصل ${arr.length.toLocaleString('en-US')} نتيجة. استخدم البحث لتضييق النتائج.</div>`);
-}
-function escapeHTML(s){return s.replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
-function openQuestion(id){currentQuestion=allQA.find(q=>q.id===id);if(!currentQuestion)return;document.getElementById('modalTitle').textContent=currentQuestion.question;document.getElementById('modalGame').textContent=currentQuestion.game+' • '+currentQuestion.kind;document.getElementById('modalAnswer').textContent=currentQuestion.answer;document.getElementById('modalFav').textContent=favorites.has(id)?'♥ إزالة من المفضلة':'♡ أضف للمفضلة';document.getElementById('questionModal').classList.add('show')}
-function closeModal(){document.getElementById('questionModal').classList.remove('show')}
-function toggleModalFavorite(){if(currentQuestion)toggleFavorite(currentQuestion.id);document.getElementById('modalFav').textContent=favorites.has(currentQuestion.id)?'♥ إزالة من المفضلة':'♡ أضف للمفضلة'}
-function toggleFavorite(id){if(favorites.has(id))favorites.delete(id);else favorites.add(id);localStorage.setItem('nexora_favs',JSON.stringify([...favorites]));renderQuestions();toast(favorites.has(id)?'أضيف إلى المفضلة':'تمت الإزالة من المفضلة')}
-function showFavorites(){let ids=[...favorites];let arr=allQA.filter(q=>ids.includes(q.id));document.getElementById('questionSearch').value='';document.getElementById('gameFilter').value='all';filteredMode='الكل';document.querySelectorAll('.chip').forEach(x=>x.classList.toggle('active',x.textContent==='الكل'));document.getElementById('qaList').innerHTML=arr.length?arr.slice(0,100).map(q=>`<article class="qa-card"><div class="qa-top"><h3>${escapeHTML(q.question)}</h3><span class="tag">${escapeHTML(q.game)}</span><span class="difficulty ${q.difficulty}">${difficultyLabel(q.difficulty)}</span></div><p class="answer">${escapeHTML(q.answer)}</p><div class="qa-actions"><button class="btn mini" onclick="toggleFavorite(${q.id})">♥ إزالة</button><button class="btn mini" onclick="openQuestion(${q.id})">عرض التفاصيل</button></div></article>`).join(''):'<div class="empty">لم تحفظ أي سؤال بعد. اضغط ♡ بجانب أي سؤال لإضافته هنا.</div>';document.getElementById('resultCount').textContent=arr.length+' مفضلة';document.getElementById('questions').scrollIntoView({behavior:'smooth'})}
-function randomQuestion(){let q=allQA[Math.floor(Math.random()*allQA.length)];openQuestion(q.id)}
-function clearFilters(){document.getElementById('questionSearch').value='';document.getElementById('gameFilter').value='all';filteredMode='الكل';document.querySelectorAll('.chip').forEach(x=>x.classList.toggle('active',x.textContent==='الكل'));renderGames();renderQuestions()}
-function searchFromHero(){document.getElementById('questionSearch').value=document.getElementById('mainSearch').value;document.getElementById('questions').scrollIntoView({behavior:'smooth'});renderQuestions()}
-function copyCurrent(){if(!currentQuestion)return;let text=currentQuestion.question+'\n\n'+currentQuestion.answer;navigator.clipboard?.writeText(text).then(()=>toast('تم نسخ السؤال والجواب')).catch(()=>toast('تعذر النسخ في هذا المتصفح'))}
-const scoreData=JSON.parse(localStorage.getItem('nexora_score')||'{"points":0,"correct":0,"streak":0,"answered":0}');
-function difficultyLabel(d){return d==='easy'?'سهل':d==='medium'?'متوسط':'صعب'}
-function pointsFor(d){return d==='easy'?10:d==='medium'?20:30}
-function rankFor(points){if(points>=3000)return ['أسطورة الألعاب','القمة التالية: وصلت لأعلى رتبة!'];if(points>=1500)return ['خبير خارق','تحتاج '+(3000-points)+' نقطة لرتبة أسطورة الألعاب.'];if(points>=700)return ['محترف','تحتاج '+(1500-points)+' نقطة لرتبة خبير خارق.'];if(points>=250)return ['متقدم','تحتاج '+(700-points)+' نقطة لرتبة محترف.'];if(points>=50)return ['هاوٍ','تحتاج '+(250-points)+' نقطة لرتبة متقدم.'];return ['مبتدئ','تحتاج '+(50-points)+' نقطة لرتبة هاوٍ.']}
-function saveScore(){localStorage.setItem('nexora_score',JSON.stringify(scoreData));updateScoreUI()}
-function updateScoreUI(){document.getElementById('scorePoints').textContent=scoreData.points.toLocaleString('en-US');document.getElementById('scoreCorrect').textContent=scoreData.correct;document.getElementById('scoreStreak').textContent=scoreData.streak;let r=rankFor(scoreData.points);document.getElementById('scoreRank').textContent=r[0];document.getElementById('rankProgress').textContent=r[1]+' • النقاط محفوظة على هذا الجهاز.'}
-function resetScore(){if(!confirm('هل تريد تصفير جميع نقاطك وإحصائياتك؟'))return;scoreData.points=0;scoreData.correct=0;scoreData.streak=0;scoreData.answered=0;saveScore();document.getElementById('quizFeedback').textContent='تم تصفير النقاط.'}
-function startQuiz(){let q=allQA[Math.floor(Math.random()*allQA.length)];quizCurrent=q;document.getElementById('quizQuestion').textContent=q.question;document.getElementById('quizDifficulty').innerHTML='<span class="difficulty '+q.difficulty+'">مستوى السؤال: '+difficultyLabel(q.difficulty)+' • المكافأة: '+pointsFor(q.difficulty)+' نقطة</span>';let distractors=[];while(distractors.length<3){let d=allQA[Math.floor(Math.random()*allQA.length)];if(d.id!==q.id&&!distractors.includes(d.answer)&&d.answer!==q.answer)distractors.push(d.answer)}let opts=[q.answer,...distractors].sort(()=>Math.random()-.5);document.getElementById('quizOptions').innerHTML=opts.map(o=>`<button class="option" onclick="answerQuiz(this,${JSON.stringify(o===q.answer)})">${escapeHTML(o)}</button>`).join('');document.getElementById('quizFeedback').textContent='اختر الإجابة الأقرب.'}
-function answerQuiz(btn,correct){if(!quizCurrent||document.querySelectorAll('.option').length===0)return;document.querySelectorAll('.option').forEach(x=>x.disabled=true);scoreData.answered++;if(correct){btn.classList.add('correct');let earned=pointsFor(quizCurrent.difficulty);scoreData.points+=earned;scoreData.correct++;scoreData.streak++;document.getElementById('quizFeedback').textContent='إجابة صحيحة! ربحت '+earned+' نقطة 🎉';}else{btn.classList.add('wrong');scoreData.streak=0;document.querySelectorAll('.option').forEach(x=>{if(x.textContent===quizCurrent.answer)x.classList.add('correct')});document.getElementById('quizFeedback').textContent='إجابة غير صحيحة. لم تخسر نقاطاً؛ حاول مجدداً!';}saveScore()}
-buildDatabase();renderCategories();renderFilter();renderGames();renderQuestions();updateScoreUI();document.getElementById('statQuestions').textContent=allQA.length.toLocaleString('en-US')+'+';document.getElementById('heroQuestionCount').textContent=allQA.length.toLocaleString('en-US')+'+';
-</script>
+  <canvas id="bg3d"></canvas>
+
+  <div class="content-layer">
+    <header class="sticky top-0 z-40 glass border-b border-cyan-500/20">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="flex items-center justify-between h-16 gap-3">
+          <div class="flex items-center gap-3 min-w-0">
+            <img src="logo.jpg" alt="WiFi 5 Games" class="w-11 h-11 rounded-xl object-cover border border-cyan-400/50 shadow-lg shrink-0" />
+            <div class="min-w-0">
+              <h1 class="text-base sm:text-lg font-black text-white truncate">WiFi 5 Games</h1>
+              <p class="text-[11px] text-cyan-300 font-semibold flex items-center gap-1.5">
+                <span class="w-2 h-2 rounded-full bg-emerald-400 live-dot inline-block"></span>
+                أخبار • تسريبات • PC & Steam • خصومات
+              </p>
+            </div>
+          </div>
+          <button id="refreshBtn" class="bg-gradient-to-l from-cyan-500 via-blue-500 to-purple-600 hover:brightness-110 text-white font-extrabold text-xs sm:text-sm px-4 py-2 rounded-xl shadow-lg transition flex items-center gap-2 shrink-0">
+            <svg id="refreshIcon" class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.4" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15" />
+            </svg>
+            <span>تحديث الموقع</span>
+          </button>
+        </div>
+      </div>
+    </header>
+
+    <main class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-6 space-y-6 pb-28">
+      <section class="relative overflow-hidden rounded-3xl glass-strong p-6 sm:p-8 shadow-2xl">
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-center">
+          <div class="lg:col-span-8 space-y-4">
+            <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-cyan-500/10 border border-cyan-400/30 text-cyan-300 text-xs font-bold">
+              <span>⚡ عالم الجيمنج ثلاثي الأبعاد</span>
+              <span class="text-slate-500">•</span>
+              <span class="text-emerald-300">خصومات Steam حية</span>
+            </div>
+            <h2 class="text-3xl sm:text-4xl lg:text-5xl font-black text-white leading-tight">
+              منصة <span class="bg-gradient-to-l from-cyan-400 via-blue-400 to-purple-400 bg-clip-text text-transparent">WiFi 5 Games</span> الأسطورية
+            </h2>
+            <p class="text-slate-300 text-sm sm:text-base leading-relaxed max-w-2xl">
+              يجلب الموقع تلقائياً أحدث <span class="text-cyan-300 font-bold">أخبار الألعاب</span>، <span class="text-rose-400 font-bold">التسريبات</span>، و<span class="text-emerald-400 font-bold">خصومات PC وSteam الحقيقية</span> مع صور الألعاب، ويضم مساعد ذكاء اصطناعي عام يبحث لك خارج الموقع ويجاوب عن أي شيء.
+            </p>
+            <div class="flex flex-wrap items-center gap-2.5 pt-2">
+              <button id="tabNews" class="px-5 py-2.5 rounded-2xl font-black text-sm transition flex items-center gap-2 bg-gradient-to-l from-cyan-500 to-blue-600 text-white shadow-lg border border-cyan-300/40"><span>🔥</span><span>الأخبار</span></button>
+              <button id="tabLeaks" class="px-5 py-2.5 rounded-2xl font-black text-sm transition flex items-center gap-2 bg-slate-900/80 text-slate-300 border border-slate-700/80 hover:border-rose-400/60 hover:text-rose-300"><span>🕵️</span><span>التسريبات</span></button>
+              <button id="tabDeals" class="px-5 py-2.5 rounded-2xl font-black text-sm transition flex items-center gap-2 bg-slate-900/80 text-slate-300 border border-slate-700/80 hover:border-emerald-400/60 hover:text-emerald-300"><span>💸</span><span>خصومات Steam</span></button>
+              <button id="openAiBannerBtn" class="px-5 py-2.5 rounded-2xl font-extrabold text-sm transition flex items-center gap-2 bg-purple-600/25 hover:bg-purple-600/40 text-purple-200 border border-purple-400/50"><span>اسأل الروبوت الذكي</span></button>
+            </div>
+          </div>
+
+          <div class="lg:col-span-4 flex flex-col items-center gap-4">
+            <div class="float-slow relative w-44 h-44 sm:w-52 sm:h-52 rounded-3xl p-1 bg-gradient-to-br from-cyan-400 via-blue-500 to-purple-600 shadow-2xl">
+              <img src="logo.jpg" alt="WiFi 5 Games Logo" class="w-full h-full object-cover rounded-[22px]" />
+            </div>
+            <div class="grid grid-cols-3 gap-2 w-full max-w-xs">
+              <div class="bg-slate-950/80 border border-cyan-500/25 rounded-xl py-2 text-center"><div id="newsCountStat" class="text-lg font-black text-cyan-400">0</div><div class="text-[10px] text-slate-400">أخبار</div></div>
+              <div class="bg-slate-950/80 border border-rose-500/25 rounded-xl py-2 text-center"><div id="leaksCountStat" class="text-lg font-black text-rose-400">0</div><div class="text-[10px] text-slate-400">تسريبات</div></div>
+              <div class="bg-slate-950/80 border border-emerald-500/25 rounded-xl py-2 text-center"><div id="dealsCountStat" class="text-lg font-black text-emerald-400">0</div><div class="text-[10px] text-slate-400">خصومات</div></div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="glass rounded-2xl p-4 space-y-3">
+        <div class="flex flex-col md:flex-row gap-3">
+          <div class="relative flex-1">
+            <input id="searchInput" type="text" placeholder="ابحث عن لعبة، تسريب، خبر PC أو خصم Steam..." class="w-full bg-slate-950/80 border border-slate-700/80 rounded-xl px-4 py-2.5 text-sm text-white placeholder-slate-400 focus:outline-none focus:border-cyan-400" />
+          </div>
+          <select id="sourceFilter" class="bg-slate-950/80 border border-slate-700/80 rounded-xl px-4 py-2.5 text-sm text-slate-200 focus:outline-none focus:border-cyan-400">
+            <option value="ALL">جميع المصادر</option>
+          </select>
+        </div>
+        <div class="flex flex-wrap items-center justify-between gap-2 text-xs text-slate-400 border-t border-slate-800/80 pt-3">
+          <div id="statusText" class="flex items-center gap-2"><span class="w-2 h-2 rounded-full bg-cyan-400 live-dot inline-block"></span><span>جاري جلب أخبار الألعاب والتسريبات وخصومات Steam...</span></div>
+          <div id="lastUpdatedText">آخر تحديث: —</div>
+        </div>
+      </section>
+
+      <section>
+        <div id="cardsGrid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6"></div>
+        <div id="emptyState" class="hidden glass rounded-3xl p-12 text-center space-y-3 my-6">
+          <div class="text-5xl">🎮</div>
+          <h3 class="text-xl font-black text-white">لا توجد نتائج مطابقة حالياً</h3>
+          <p class="text-sm text-slate-400">اضغط على زر تحديث الموقع لجلب أحدث أخبار وتسريبات الألعاب وخصومات Steam.</p>
+        </div>
+        <div class="flex justify-center mt-8">
+          <button id="loadMoreBtn" class="hidden glass hover:bg-slate-800 border border-cyan-500/30 text-white font-bold text-sm px-7 py-3 rounded-2xl transition">عرض المزيد</button>
+        </div>
+      </section>
+    </main>
+
+    <footer class="border-t border-slate-800/80 py-6 text-center text-xs text-slate-400">
+      <div class="max-w-7xl mx-auto px-4 flex flex-col sm:flex-row items-center justify-between gap-2">
+        <p>© <span id="yearNow"></span> <span class="text-cyan-300 font-bold">WiFi 5 Games</span> — أخبار وتسريبات وخصومات PC & Steam.</p>
+        <p>يتحدث الموقع تلقائياً في الخلفية بأحدث محتوى الجيمنج.</p>
+      </div>
+    </footer>
+  </div>
+
+  <div id="articleModal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-black/80 backdrop-blur-md">
+    <div class="glass-strong rounded-3xl max-w-2xl w-full max-h-[90vh] overflow-y-auto shadow-2xl">
+      <div class="relative">
+        <img id="modalImage" src="" alt="" class="w-full h-56 sm:h-72 object-cover rounded-t-3xl bg-slate-900" />
+        <button id="closeModalBtn" class="absolute top-3 left-3 w-10 h-10 rounded-full bg-black/75 text-white flex items-center justify-center text-lg">✕</button>
+        <span id="modalTypeBadge" class="absolute top-3 right-3 px-3 py-1 rounded-full text-xs font-black shadow"></span>
+        <span id="modalSourceBadge" class="absolute bottom-3 right-3 px-3 py-1 rounded-full bg-black/75 text-cyan-300 font-bold text-xs"></span>
+      </div>
+      <div class="p-6 space-y-4">
+        <div class="flex items-center justify-between gap-2 text-xs text-slate-400">
+          <span id="modalCategory" class="px-2.5 py-1 rounded-md bg-slate-800 text-slate-200 font-semibold"></span>
+          <span id="modalDate"></span>
+        </div>
+        <h3 id="modalTitle" class="text-xl sm:text-2xl font-black text-white leading-snug"></h3>
+        <p id="modalSummary" class="text-slate-300 text-sm sm:text-base leading-relaxed"></p>
+        <a id="modalLink" href="#" target="_blank" rel="noopener noreferrer" class="block text-center bg-gradient-to-l from-cyan-500 to-purple-600 text-white font-bold text-sm px-4 py-3 rounded-xl">فتح التفاصيل من المصدر الرسمي ↗</a>
+      </div>
+    </div>
+  </div>
+
+  <button id="aiFab" class="ai-fab fixed bottom-6 left-6 z-40 w-16 h-16 rounded-2xl p-0.5 bg-gradient-to-br from-cyan-400 via-blue-500 to-purple-600 hover:scale-105 transition" title="مساعد WiFi 5 الذكي">
+    <img src="logo.jpg" alt="AI Robot" class="w-full h-full object-cover rounded-[14px]" />
+  </button>
+
+  <div id="aiPanel" class="fixed bottom-24 left-6 z-50 hidden flex-col w-[calc(100vw-3rem)] max-w-md h-[540px] max-h-[76vh] glass-strong rounded-3xl shadow-2xl overflow-hidden">
+    <div class="p-4 border-b border-slate-800/80 flex items-center justify-between bg-gradient-to-l from-purple-900/50 to-cyan-900/40">
+      <div class="flex items-center gap-3">
+        <img src="logo.jpg" alt="Robot" class="w-10 h-10 rounded-xl object-cover border border-cyan-400/50" />
+        <div>
+          <h3 class="text-sm font-black text-white">روبوت WiFi 5 الذكي</h3>
+          <p id="aiModeLabel" class="text-[11px] text-emerald-300 font-semibold">يبحث في الإنترنت ويجيب عن كل شيء</p>
+        </div>
+      </div>
+      <div class="flex items-center gap-1.5">
+        <button id="aiSettingsToggle" class="w-8 h-8 rounded-lg bg-slate-800 text-slate-300 text-xs flex items-center justify-center">⚙️</button>
+        <button id="closeAiPanel" class="w-8 h-8 rounded-lg bg-slate-800 text-white text-sm flex items-center justify-center">✕</button>
+      </div>
+    </div>
+    <div id="aiSettingsDrawer" class="hidden p-3 bg-slate-950/95 border-b border-slate-800 space-y-2 text-xs">
+      <p class="text-slate-300 font-semibold">اختياري: أضف مفتاح <span class="text-cyan-300">Gemini API</span> لمحادثات ذكاء اصطناعي غير محدودة عن أي موضوع.</p>
+      <div class="flex gap-2">
+        <input id="apiKeyInput" type="password" placeholder="AIza..." class="flex-1 bg-slate-900 border border-slate-700 rounded-lg px-2.5 py-1.5 text-white text-xs" dir="ltr" />
+        <button id="saveApiKeyBtn" class="bg-cyan-500 text-slate-950 font-bold px-3 py-1.5 rounded-lg">حفظ</button>
+      </div>
+    </div>
+    <div id="aiMessages" class="flex-1 overflow-y-auto p-4 space-y-3 scrollbar-thin text-sm">
+      <div class="bg-slate-900/85 border border-cyan-500/20 rounded-2xl p-3 text-slate-200 leading-relaxed">
+        أهلاً فيك! أنا روبوت <span class="text-cyan-300 font-bold">WiFi 5 Games</span> 🌐 أقدر أبحث لك في الإنترنت ومواقع ثانية عن <b>أي موضوع في العالم</b>: ألعاب، تقنية، أسعار وخصومات Steam، أو معلومات عامة!
+      </div>
+    </div>
+    <div class="px-3 pb-2 flex items-center gap-1.5 overflow-x-auto scrollbar-thin">
+      <button class="ai-quick px-2.5 py-1 rounded-full bg-emerald-500/15 border border-emerald-400/30 text-emerald-300 text-[11px] font-bold whitespace-nowrap" data-q="أفضل خصم على Steam">💸 خصومات Steam</button>
+      <button class="ai-quick px-2.5 py-1 rounded-full bg-cyan-500/15 border border-cyan-400/30 text-cyan-300 text-[11px] font-bold whitespace-nowrap" data-q="Grand Theft Auto VI">🎮 GTA VI</button>
+      <button class="ai-quick px-2.5 py-1 rounded-full bg-purple-500/15 border border-purple-400/30 text-purple-300 text-[11px] font-bold whitespace-nowrap" data-q="من هو مطور لعبة Elden Ring">❓ بحث عام</button>
+    </div>
+    <form id="aiForm" class="p-3 border-t border-slate-800/80 flex items-center gap-2 bg-slate-950/70">
+      <input id="aiInput" type="text" placeholder="اسألني عن أي شيء في العالم..." class="flex-1 bg-slate-900 border border-slate-700 rounded-xl px-3 py-2 text-sm text-white" />
+      <button type="submit" class="bg-gradient-to-l from-cyan-500 to-purple-600 text-white font-bold text-sm px-4 py-2 rounded-xl shrink-0">إرسال</button>
+    </form>
+  </div>
+
+  <div id="globalToast" class="fixed bottom-6 right-6 z-50 hidden glass-strong border border-cyan-500/40 text-cyan-200 text-xs font-bold px-4 py-2.5 rounded-xl"></div>
+
+  <script>
+    (function init3D() {
+      if (typeof THREE === "undefined") return;
+      const canvas = document.getElementById("bg3d");
+      const scene = new THREE.Scene();
+      const camera = new THREE.PerspectiveCamera(65, window.innerWidth / window.innerHeight, 0.1, 1000);
+      camera.position.z = 30;
+      const renderer = new THREE.WebGLRenderer({ canvas, alpha: true, antialias: true });
+      renderer.setSize(window.innerWidth, window.innerHeight);
+      renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
+      const gridHelper = new THREE.GridHelper(120, 40, 0x22d3ee, 0x6d28d9);
+      gridHelper.position.y = -14;
+      gridHelper.material.opacity = 0.22;
+      gridHelper.material.transparent = true;
+      scene.add(gridHelper);
+      const count = 900, pos = new Float32Array(count * 3), col = new Float32Array(count * 3);
+      const c1 = new THREE.Color(0x22d3ee), c2 = new THREE.Color(0xa855f7);
+      for (let i = 0; i < count; i++) {
+        pos[i*3] = (Math.random()-0.5)*90; pos[i*3+1] = (Math.random()-0.5)*60; pos[i*3+2] = (Math.random()-0.5)*60;
+        const m = Math.random() > 0.5 ? c1 : c2; col[i*3] = m.r; col[i*3+1] = m.g; col[i*3+2] = m.b;
+      }
+      const pGeo = new THREE.BufferGeometry();
+      pGeo.setAttribute("position", new THREE.BufferAttribute(pos, 3));
+      pGeo.setAttribute("color", new THREE.BufferAttribute(col, 3));
+      const points = new THREE.Points(pGeo, new THREE.PointsMaterial({ size: 0.35, vertexColors: true, transparent: true, opacity: 0.8 }));
+      scene.add(points);
+      const knot = new THREE.Mesh(new THREE.TorusKnotGeometry(9, 2.2, 80, 14), new THREE.MeshBasicMaterial({ color: 0x38bdf8, wireframe: true, transparent: true, opacity: 0.08 }));
+      knot.position.set(16, 4, -18); scene.add(knot);
+      let mx = 0, my = 0;
+      window.addEventListener("mousemove", e => { mx = (e.clientX / window.innerWidth - 0.5) * 2; my = (e.clientY / window.innerHeight - 0.5) * 2; });
+      window.addEventListener("resize", () => { camera.aspect = window.innerWidth / window.innerHeight; camera.updateProjectionMatrix(); renderer.setSize(window.innerWidth, window.innerHeight); });
+      (function animate() {
+        requestAnimationFrame(animate);
+        points.rotation.y += 0.0008; knot.rotation.x += 0.002; knot.rotation.y += 0.003;
+        gridHelper.position.z = (gridHelper.position.z + 0.04) % 3;
+        camera.position.x += (mx * 3 - camera.position.x) * 0.03;
+        camera.position.y += (-my * 2 - camera.position.y) * 0.03;
+        camera.lookAt(0, 0, 0);
+        renderer.render(scene, camera);
+      })();
+    })();
+
+    const FEEDS = [
+      { source: "PC Gamer", url: "https://www.pcgamer.com/rss/", category: "PC" },
+      { source: "IGN", url: "https://feeds.feedburner.com/ign/games-all", category: "أخبار عامة" },
+      { source: "GameSpot", url: "https://www.gamespot.com/feeds/mashup/", category: "أخبار عامة" },
+      { source: "Eurogamer", url: "https://www.eurogamer.net/feed", category: "PC & مراجعات" },
+      { source: "Kotaku", url: "https://kotaku.com/rss", category: "أخبار عاجلة" },
+      { source: "Polygon", url: "https://www.polygon.com/rss/index.xml", category: "مراجعات" },
+      { source: "Push Square", url: "https://www.pushsquare.com/feeds/latest", category: "PlayStation" },
+      { source: "Pure Xbox", url: "https://www.purexbox.com/feeds/latest", category: "Xbox" },
+      { source: "Nintendo Life", url: "https://www.nintendolife.com/feeds/latest", category: "Nintendo" }
+    ];
+    const LEAK_KW = ["leak","leaked","leaks","rumor","rumour","rumored","insider","datamine","datamined","report:","unannounced","speculation","tease","spotted","rating","تسريب","تسريبات","إشاعة"];
+    let allNews = [], allDeals = [], activeTab = "news", filteredList = [], visibleCount = 24, isLoading = false, userApiKey = "";
+    try { userApiKey = localStorage.getItem("wifi5_gemini_key") || ""; } catch (e) {}
+
+    const stripHtml = s => { const d = document.createElement("div"); d.innerHTML = s || ""; return (d.textContent || "").replace(/\s+/g, " ").trim(); };
+    const extractImage = i => i.thumbnail?.startsWith("http") ? i.thumbnail : (i.enclosure?.link?.startsWith("http") ? i.enclosure.link : (((i.description||"")+(i.content||"")).match(/src=["'](https?:\/\/[^"']+\.(?:jpg|jpeg|png|webp)[^"']*)["']/i)?.[1] || ""));
+    const isLeak = (t, s) => LEAK_KW.some(k => `${t} ${s}`.toLowerCase().includes(k));
+    const fmtDate = ds => { try { const d = new Date(ds); return isNaN(d) ? ds : d.toLocaleString("ar-EG", { dateStyle: "medium", timeStyle: "short" }); } catch { return ds; } };
+    const showToast = m => { const el = document.getElementById("globalToast"); el.textContent = m; el.classList.remove("hidden"); setTimeout(() => el.classList.add("hidden"), 3000); };
+    const setStatus = (t, c="cyan") => { document.getElementById("statusText").innerHTML = `<span class="w-2 h-2 rounded-full bg-${c}-400 live-dot inline-block"></span><span>${t}</span>`; };
+
+    async function fetchAllData(manual = false) {
+      if (isLoading) return; isLoading = true;
+      document.getElementById("refreshIcon").classList.add("animate-spin");
+      setStatus("جاري تحديث الأخبار والتسريبات وخصومات Steam...", "amber");
+      const [rssRes, dealsRes] = await Promise.allSettled([
+        Promise.allSettled(FEEDS.map(async f => {
+          const j = await (await fetch(`https://api.rss2json.com/v1/api.json?rss_url=${encodeURIComponent(f.url)}&count=25`)).json();
+          if (j.status !== "ok") throw new Error();
+          return j.items.map(item => {
+            const title = stripHtml(item.title), summary = stripHtml(item.description || item.content).slice(0, 380);
+            return { id: item.link || title, title, summary, link: item.link || "#", image: extractImage(item), source: f.source, category: f.category, type: isLeak(title, summary) ? "leak" : "news", pubDate: item.pubDate || new Date().toISOString() };
+          });
+        })),
+        fetch("https://www.cheapshark.com/api/1.0/deals?storeID=1&upperPrice=50&pageSize=36&sortBy=Savings").then(r => r.json())
+      ]);
+      const seen = new Set(), pool = [];
+      if (rssRes.status === "fulfilled") rssRes.value.forEach(r => r.status === "fulfilled" && r.value.forEach(a => { if (a.title && !seen.has(a.link)) { seen.add(a.link); pool.push(a); } }));
+      const imaged = pool.filter(x => x.image);
+      allNews = (imaged.length >= 25 ? imaged : pool).sort((a, b) => new Date(b.pubDate) - new Date(a.pubDate));
+      if (dealsRes.status === "fulfilled" && Array.isArray(dealsRes.value)) {
+        allDeals = dealsRes.value.map(d => ({ id: d.dealID, title: d.title, image: d.thumb, normalPrice: d.normalPrice, salePrice: d.salePrice, savings: Math.round(parseFloat(d.savings||0)), steamRating: d.steamRatingPercent||"", source: "Steam Deals", category: "خصومات Steam", link: `https://www.cheapshark.com/redirect?dealID=${d.dealID}` }));
+      }
+      document.getElementById("newsCountStat").textContent = allNews.filter(x => x.type === "news").length;
+      document.getElementById("leaksCountStat").textContent = allNews.filter(x => x.type === "leak").length;
+      document.getElementById("dealsCountStat").textContent = allDeals.length;
+      document.getElementById("lastUpdatedText").textContent = "آخر تحديث: " + new Date().toLocaleTimeString("ar-EG");
+      const srcs = new Set([...allNews.map(a => a.source), ...(allDeals.length ? ["Steam Deals"] : [])]);
+      const sel = document.getElementById("sourceFilter");
+      sel.innerHTML = `<option value="ALL">جميع المصادر (${srcs.size})</option>` + [...srcs].sort().map(s => `<option value="${s}">${s}</option>`).join("");
+      setStatus(`تم التحديث: ${allNews.length} خبر وتسريب + ${allDeals.length} خصم حقيقي على Steam.`, "emerald");
+      if (manual) showToast("تم تحديث الموقع بنجاح!");
+      renderCurrent();
+      document.getElementById("refreshIcon").classList.remove("animate-spin"); isLoading = false;
+    }
+
+    function updateTabs() {
+      const b = "px-5 py-2.5 rounded-2xl font-black text-sm transition flex items-center gap-2 bg-slate-900/80 text-slate-300 border border-slate-700/80";
+      document.getElementById("tabNews").className = activeTab === "news" ? "px-5 py-2.5 rounded-2xl font-black text-sm transition flex items-center gap-2 bg-gradient-to-l from-cyan-500 to-blue-600 text-white shadow-lg border border-cyan-300/40" : b;
+      document.getElementById("tabLeaks").className = activeTab === "leaks" ? "px-5 py-2.5 rounded-2xl font-black text-sm transition flex items-center gap-2 bg-gradient-to-l from-rose-500 to-purple-600 text-white shadow-lg border border-rose-300/40" : b;
+      document.getElementById("tabDeals").className = activeTab === "deals" ? "px-5 py-2.5 rounded-2xl font-black text-sm transition flex items-center gap-2 bg-gradient-to-l from-emerald-500 to-cyan-600 text-white shadow-lg border border-emerald-300/40" : b;
+    }
+
+    function renderCurrent() {
+      const q = document.getElementById("searchInput").value.trim().toLowerCase();
+      const src = document.getElementById("sourceFilter").value;
+      const pool = activeTab === "deals" ? allDeals : allNews.filter(x => x.type === activeTab);
+      filteredList = pool.filter(a => (src === "ALL" || a.source === src) && (!q || `${a.title} ${a.summary||""} ${a.source}`.toLowerCase().includes(q)));
+      const grid = document.getElementById("cardsGrid"), items = filteredList.slice(0, visibleCount);
+      document.getElementById("emptyState").classList.toggle("hidden", filteredList.length > 0);
+      grid.innerHTML = activeTab === "deals"
+        ? items.map(d => `<a href="${d.link}" target="_blank" class="glass rounded-3xl overflow-hidden flex flex-col card-3d deal-card"><div class="relative h-44 bg-slate-900"><img src="${d.image}" class="w-full h-full object-cover"/><span class="absolute top-3 right-3 px-3 py-1 rounded-full bg-emerald-500 text-slate-950 font-black text-xs">خصم ${d.savings}%</span></div><div class="p-4 flex-1 flex flex-col justify-between gap-3"><h3 class="text-base font-extrabold text-white line-clamp-2">${d.title}</h3><div class="flex items-center justify-between pt-2 border-t border-slate-800"><div class="flex items-center gap-2"><span class="text-emerald-400 font-black text-lg">$${d.salePrice}</span><span class="text-slate-500 line-through text-xs">$${d.normalPrice}</span></div><span class="text-cyan-300 text-xs font-bold">Steam ↗</span></div></div></a>`).join("")
+        : items.map((a, idx) => `<article class="glass rounded-3xl overflow-hidden flex flex-col card-3d ${a.type==="leak"?"leak-card":""} cursor-pointer" data-idx="${idx}"><div class="relative h-48 bg-slate-900">${a.image?`<img src="${a.image}" class="w-full h-full object-cover"/>`:""}<span class="absolute top-3 right-3 px-2.5 py-0.5 rounded-full text-[11px] font-black ${a.type==="leak"?"bg-rose-500 text-white":"bg-cyan-500/90 text-slate-950"}">${a.type==="leak"?"تسريب":a.source}</span></div><div class="p-4 flex-1 flex flex-col justify-between gap-3"><div class="space-y-2"><div class="flex justify-between text-[11px] text-slate-400"><span class="font-bold">${a.source} • ${a.category}</span><span>${fmtDate(a.pubDate)}</span></div><h3 class="text-base font-extrabold text-white line-clamp-2">${a.title}</h3><p class="text-xs text-slate-300/90 line-clamp-3">${a.summary}</p></div><div class="flex justify-between pt-2 border-t border-slate-800 text-xs"><span class="text-cyan-300 font-bold">عرض التفاصيل</span><span>↗</span></div></div></article>`).join("");
+      if (activeTab !== "deals") grid.querySelectorAll("article").forEach(c => c.addEventListener("click", () => {
+        const a = filteredList[Number(c.dataset.idx)], m = document.getElementById("articleModal");
+        document.getElementById("modalImage").src = a.image || ""; document.getElementById("modalSourceBadge").textContent = a.source;
+        document.getElementById("modalTypeBadge").textContent = a.type === "leak" ? "🕵️ تسريب" : "🔥 خبر";
+        document.getElementById("modalTypeBadge").className = `absolute top-3 right-3 px-3 py-1 rounded-full text-xs font-black ${a.type==="leak"?"bg-rose-500 text-white":"bg-cyan-500 text-slate-950"}`;
+        document.getElementById("modalCategory").textContent = a.category; document.getElementById("modalDate").textContent = fmtDate(a.pubDate);
+        document.getElementById("modalTitle").textContent = a.title; document.getElementById("modalSummary").textContent = a.summary;
+        document.getElementById("modalLink").href = a.link; m.classList.remove("hidden"); m.classList.add("flex");
+      }));
+      const rem = filteredList.length - items.length, more = document.getElementById("loadMoreBtn");
+      more.classList.toggle("hidden", rem <= 0); if (rem > 0) more.textContent = `عرض المزيد (${rem})`;
+    }
+
+    function appendAiMsg(html, sender = "bot") {
+      const box = document.getElementById("aiMessages"), d = document.createElement("div");
+      d.className = sender === "user" ? "bg-gradient-to-l from-cyan-600/85 to-blue-600/85 text-white rounded-2xl p-3 mr-8" : "bg-slate-900/90 border border-cyan-500/20 text-slate-200 rounded-2xl p-3 ml-4";
+      d.innerHTML = html; box.appendChild(d); box.scrollTop = box.scrollHeight; return d;
+    }
+
+    async function searchExternalWeb(q) {
+      if (/(steam|ستيم|خصم|خصومات|سعر|deal|sale)/i.test(q)) {
+        try {
+          const deals = await (await fetch("https://www.cheapshark.com/api/1.0/deals?storeID=1&pageSize=4&sortBy=Savings")).json();
+          if (deals?.length) return `<b>أقوى خصومات Steam الحية الآن:</b><br>` + deals.map(d => `• <a href="https://www.cheapshark.com/redirect?dealID=${d.dealID}" target="_blank" class="text-emerald-300 font-bold">${d.title}</a> — $${d.salePrice} (خصم ${Math.round(d.savings)}%)`).join("<br>");
+        } catch {}
+      }
+      for (const lang of ["ar", "en"]) {
+        try {
+          const sj = await (await fetch(`https://${lang}.wikipedia.org/w/api.php?action=query&list=search&srsearch=${encodeURIComponent(q)}&format=json&origin=*&srlimit=1`)).json();
+          const hit = sj?.query?.search?.[0];
+          if (hit) {
+            const sd = await (await fetch(`https://${lang}.wikipedia.org/api/rest_v1/page/summary/${encodeURIComponent(hit.title)}`)).json();
+            if (sd.extract) return `<b>${sd.title}</b><br>${sd.extract.slice(0, 420)}<br><a href="${sd.content_urls?.desktop?.page||"#"}" target="_blank" class="text-cyan-300 text-xs font-bold">المصدر ↗</a>`;
+          }
+        } catch {}
+      }
+      return `بحثت لك عن "${q}". أضف مفتاح <b>Gemini API</b> من زر ⚙️ للمحادثة الحرة الكاملة.`;
+    }
+
+    async function askAi(q) {
+      appendAiMsg(q, "user");
+      const th = appendAiMsg("🌐 جاري البحث في الإنترنت...", "bot");
+      if (userApiKey) {
+        try {
+          const data = await (await fetch(`https://generativelanguage.googleapis.com/v1beta/models/gemini-2.0-flash:generateContent?key=${encodeURIComponent(userApiKey)}`, {
+            method: "POST", headers: { "Content-Type": "application/json" },
+            body: JSON.stringify({ contents: [{ parts: [{ text: `أنت روبوت ذكي ومساعد عام لموقع WiFi 5 Games. أجب بالعربية عن: ${q}` }] }] })
+          })).json();
+          const txt = data?.candidates?.[0]?.content?.parts?.[0]?.text;
+          if (txt) { th.innerHTML = txt.replace(/\n/g, "<br>"); return; }
+        } catch {}
+      }
+      th.innerHTML = await searchExternalWeb(q);
+    }
+
+    document.getElementById("yearNow").textContent = new Date().getFullYear();
+    document.getElementById("apiKeyInput").value = userApiKey;
+    if (userApiKey) document.getElementById("aiModeLabel").textContent = "متصل بـ Gemini AI ⚡";
+    document.getElementById("refreshBtn").addEventListener("click", () => fetchAllData(true));
+    document.getElementById("tabNews").addEventListener("click", () => { activeTab = "news"; visibleCount = 24; updateTabs(); renderCurrent(); });
+    document.getElementById("tabLeaks").addEventListener("click", () => { activeTab = "leaks"; visibleCount = 24; updateTabs(); renderCurrent(); });
+    document.getElementById("tabDeals").addEventListener("click", () => { activeTab = "deals"; visibleCount = 24; updateTabs(); renderCurrent(); });
+    document.getElementById("searchInput").addEventListener("input", () => { visibleCount = 24; renderCurrent(); });
+    document.getElementById("sourceFilter").addEventListener("change", () => { visibleCount = 24; renderCurrent(); });
+    document.getElementById("loadMoreBtn").addEventListener("click", () => { visibleCount += 24; renderCurrent(); });
+    document.getElementById("closeModalBtn").addEventListener("click", () => { document.getElementById("articleModal").classList.add("hidden"); document.getElementById("articleModal").classList.remove("flex"); });
+    document.getElementById("aiFab").addEventListener("click", () => { const p = document.getElementById("aiPanel"); p.classList.toggle("hidden"); p.classList.toggle("flex"); });
+    document.getElementById("openAiBannerBtn").addEventListener("click", () => { const p = document.getElementById("aiPanel"); p.classList.remove("hidden"); p.classList.add("flex"); });
+    document.getElementById("closeAiPanel").addEventListener("click", () => { const p = document.getElementById("aiPanel"); p.classList.add("hidden"); p.classList.remove("flex"); });
+    document.getElementById("aiSettingsToggle").addEventListener("click", () => document.getElementById("aiSettingsDrawer").classList.toggle("hidden"));
+    document.getElementById("saveApiKeyBtn").addEventListener("click", () => {
+      userApiKey = document.getElementById("apiKeyInput").value.trim();
+      try { localStorage.setItem("wifi5_gemini_key", userApiKey); } catch {}
+      document.getElementById("aiModeLabel").textContent = userApiKey ? "متصل بـ Gemini AI ⚡" : "يبحث في الإنترنت ويجيب عن كل شيء";
+      document.getElementById("aiSettingsDrawer").classList.add("hidden");
+    });
+    document.querySelectorAll(".ai-quick").forEach(b => b.addEventListener("click", () => askAi(b.dataset.q)));
+    document.getElementById("aiForm").addEventListener("submit", e => { e.preventDefault(); const i = document.getElementById("aiInput"), q = i.value.trim(); if (!q) return; i.value = ""; askAi(q); });
+    fetchAllData(false);
+    setInterval(() => fetchAllData(false), 10 * 60 * 1000);
+  </script>
 </body>
 </html>
